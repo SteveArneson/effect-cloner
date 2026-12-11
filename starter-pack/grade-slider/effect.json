@@ -1,0 +1,134 @@
+{
+ "id": "grade-slider",
+ "name": "Grade slider",
+ "what": "A before/after split line with a round handle springs in, the right side shows a color grade, then the line sweeps off and the whole frame stays graded.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "treatment",
+ "tags": [
+  "treatment",
+  "color-grade",
+  "before-after",
+  "split",
+  "wipe",
+  "reveal",
+  "ui"
+ ],
+ "fps": 30,
+ "duration_s": 1.0917,
+ "duration_from_params": "0.2083 + hold + 0.1583 + tail",
+ "needs": [
+  "video"
+ ],
+ "trigger": {
+  "kind": "word",
+  "offset_s": 0.0,
+  "note": "In the reference the line starts moving 0.07 s before the key word (whisper time). Use word start + 0.10 s to land on the spoken word."
+ },
+ "params": {
+  "split_x": {
+   "type": "number",
+   "default": 0.4763,
+   "min": 0.15,
+   "max": 0.85,
+   "label": "Where the split line rests (fraction of frame width)"
+  },
+  "drift": {
+   "type": "number",
+   "default": -0.0097,
+   "min": -0.1,
+   "max": 0.1,
+   "label": "How far the line creeps while resting (fraction of width)"
+  },
+  "overshoot": {
+   "type": "number",
+   "default": -0.0444,
+   "min": -0.2,
+   "max": 0.2,
+   "label": "How far past the rest point the line slides before settling (fraction of width)"
+  },
+  "hold": {
+   "type": "number",
+   "default": 0.3833,
+   "min": 0.1,
+   "max": 5,
+   "unit": "s",
+   "label": "How long the line rests before sweeping off"
+  },
+  "tail": {
+   "type": "number",
+   "default": 0.3417,
+   "min": 0,
+   "max": 10,
+   "unit": "s",
+   "label": "How long the full-frame grade stays after the sweep"
+  },
+  "handle_y": {
+   "type": "number",
+   "default": 0.637,
+   "min": 0.1,
+   "max": 0.9,
+   "label": "Handle height (fraction of frame height)"
+  },
+  "label_before": {
+   "type": "string",
+   "default": "BEFORE",
+   "label": "Left tag"
+  },
+  "label_after": {
+   "type": "string",
+   "default": "AFTER",
+   "label": "Right tag"
+  },
+  "grade": {
+   "type": "json",
+   "default": {
+    "intensity": 1,
+    "lut": {
+     "src": "{{ASSET}}/warm-lift.cube",
+     "intensity": 1
+    }
+   },
+   "label": "HyperFrames color grading payload for the AFTER side. Default: warm lift measured from the original. Any preset works, e.g. {\"preset\":\"bright-pop\",\"intensity\":1}"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-primary",
+   "original": "#1c3423",
+   "used_for": "handle fill"
+  },
+  {
+   "var": "--brand-surface",
+   "original": "#f2efe2",
+   "used_for": "split line, handle ring, tag text"
+  },
+  {
+   "var": "--brand-accent",
+   "original": "#cfe8da",
+   "used_for": "handle chevrons"
+  },
+  {
+   "var": "--brand-font-mono",
+   "original": "JetBrains Mono (closest match to the original mono)",
+   "used_for": "BEFORE / AFTER tags"
+  }
+ ],
+ "layers": [
+  "graded copy of the clip (clipped right of the line)",
+  "BEFORE tag (clipped left)",
+  "AFTER tag (clipped right)",
+  "line + handle"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 18,
+  "metrics": 18,
+  "failed": []
+ },
+ "variants": []
+}

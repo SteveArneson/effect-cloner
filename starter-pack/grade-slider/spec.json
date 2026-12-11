@@ -1,0 +1,46 @@
+{
+ "effect": "grade-slider",
+ "fps": 30,
+ "frames": {"start": 302, "end": 334, "refs": [302, 334, 335]},
+ "trigger": {"kind": "word", "word": "slider", "offset_s": -0.07, "reuse_offset_s": 0.10, "refs": [302, 304]},
+ "sound": {"cue": null, "note": "speech only, no separate sound effect", "refs": [304, 311, 321]},
+ "keyframes": [
+  {"what": "line x", "f0": 301.75, "f1": 304.75, "v0": 1.0, "v1": 0.4319, "ease": "sine.out", "rmse": 0.0017, "refs": [303, 304, 305]},
+  {"what": "line x", "f0": 305.5, "f1": 307.0, "v0": 0.4319, "v1": 0.4763, "ease": "power1.out", "rmse": 0.0009, "refs": [305, 306, 307]},
+  {"what": "line x", "f0": 308.0, "f1": 319.5, "v0": 0.4763, "v1": 0.4666, "ease": "none", "rmse": 0.0004, "refs": [308, 314, 320]},
+  {"what": "line x", "f0": 320.5, "f1": 324.25, "v0": 0.4666, "v1": -0.0173, "ease": "sine.in", "rmse": 0.009, "refs": [321, 322, 323, 324]},
+  {"what": "BEFORE opacity", "f0": 306.93, "f1": 308.43, "v0": 0, "v1": 1, "ease": "none", "refs": [306, 307, 309]},
+  {"what": "AFTER opacity", "f0": 307.75, "f1": 309.3, "v0": 0, "v1": 1, "ease": "none", "refs": [308, 309, 310]},
+  {"what": "AFTER opacity", "f0": 324.8, "f1": 327.0, "v0": 1, "v1": 0, "ease": "none", "refs": [325, 326, 327]},
+  {"what": "full-frame grade", "f0": 325, "f1": 334, "note": "hard cut off at f335", "refs": [325, 334, 335]}
+ ],
+ "layers": [
+  {"order": 1, "what": "ungraded clip", "refs": [310]},
+  {"order": 2, "what": "graded clip, clipped right of line", "refs": [310, 328]},
+  {"order": 3, "what": "BEFORE tag, clipped left of line", "refs": [321, 322, 323]},
+  {"order": 4, "what": "AFTER tag, clipped right of line", "refs": [314]},
+  {"order": 5, "what": "line + handle", "refs": [306]}
+ ],
+ "geometry": {
+  "line": {"width_w": 0.0042, "refs": [310]},
+  "handle": {"y": 0.637, "diameter_h": 0.0348, "refs": [304, 310, 322]},
+  "tag_before": {"x0": 0.275, "x1": 0.424, "y0": 0.630, "y1": 0.654, "refs": [314]},
+  "tag_after": {"x0": 0.531, "x1": 0.657, "y0": 0.630, "y1": 0.654, "refs": [314]}
+ },
+ "colors": {
+  "line": {"hex": "#f2efe2", "refs": [310]},
+  "handle_fill": {"hex": "#1c3423", "refs": [310]},
+  "handle_ring": {"hex": "#efe9d8", "refs": [310]},
+  "chevrons": {"hex": "#cfe8da", "refs": [310]},
+  "tag_bg": {"rgba": "rgba(36,36,32,0.68)", "refs": [314]},
+  "tag_text": {"hex": "#ece9dc", "refs": [314]}
+ },
+ "font": {"guess": "JetBrains Mono", "weight": 500, "tracking_em": 0.2, "uppercase": true, "confidence": "inferred", "refs": [314]},
+ "grade": {"asset": "warm-lift.cube", "median_de_static": 3.1, "median_de_cross": 3.9, "ungraded_de": 6.8, "refs": [309, 310, 311, 328, 331]},
+ "brand_slots": [
+  {"var": "--brand-primary", "role": "handle fill", "refs": [310]},
+  {"var": "--brand-surface", "role": "line, ring, tag text", "refs": [310, 314]},
+  {"var": "--brand-accent", "role": "chevrons", "refs": [310]},
+  {"var": "--brand-font-mono", "role": "tag font", "refs": [314]}
+ ]
+}

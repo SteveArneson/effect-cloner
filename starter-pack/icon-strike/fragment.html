@@ -1,0 +1,127 @@
+<style>
+  /* sizes are fractions of the frame: x and widths of W, y and heights of H (measured on the original, see spec.md) */
+  #{{UID}}-root { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  [data-fx="{{UID}}"] .fall { position: absolute; transform-origin: 50% 50%; }
+  [data-fx="{{UID}}"] .pop { position: absolute; inset: 0; transform-origin: 50% 83%; }
+  [data-fx="{{UID}}"] .body { position: absolute; inset: 0; }
+  [data-fx="{{UID}}"] .tile { position: absolute; inset: 0; overflow: hidden; }
+  [data-fx="{{UID}}"] .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  [data-fx="{{UID}}"] .lab { position: absolute; left: -60%; right: -60%; text-align: center; white-space: nowrap;
+    font: 600 calc({{H}}px * 0.0133) var(--brand-font-body, "Inter"), sans-serif; line-height: 1; letter-spacing: -0.01em;
+    color: var(--brand-text-inverse, #fffef2); }
+  [data-fx="{{UID}}"] .stk { position: absolute; overflow: visible; }
+  /* the word slides up out of a window whose bottom edge sits just under its baseline */
+  #{{UID}}-win { position: absolute; overflow: hidden; }
+  #{{UID}}-word { position: absolute; left: 0; white-space: nowrap; line-height: 1;
+    font: italic 400 calc({{H}}px * {{P.word_size}}) var(--brand-font-serif, "Playfair Display"), serif;
+    color: var(--brand-text-inverse, #fbf8ec); }
+</style>
+<div id="{{UID}}-root" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}">
+  <div id="{{UID}}-icons"></div>
+  <div id="{{UID}}-win"><div id="{{UID}}-word">{{P.word}}</div></div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // t = 0 is original frame 163. F(n) = time of original frame n (spec.md has every number with its frames).
+  var W = U.W, H = U.H, f = U.f;
+  var F = function (n) { return f(n - 163); };
+  var hold = Math.max(0, +P.hold || 0);
+  var G = function (n) { return F(n) + hold; };            // times after the icons' hold
+  var icons = (P.icons && P.icons.length) ? P.icons.slice(0, 6) : ['{{ASSET}}/icon-a.svg', '{{ASSET}}/icon-b.svg'];
+  var labels = P.labels || [];
+  var N = icons.length;
+  var S = W * P.size, gap = W * P.gap, cy = H * P.y;
+  // per-icon pattern, alternating like the original's two icons (icon 1, icon 2)
+  var TILT = [-6.5, 4.4],
+      POP = [{ s0: 0.3, at: 0, dur: 8.5 }, { s0: 0.5, at: 0.75, dur: 7.25 }],   // icon 2: starts bigger, a bit later, quicker
+      DRIFT = [-0.0358, 0.0387], SPIN = [-24.2, 19.0];
+  // strike centre lines (cubic Bezier) in units of the icon size, centred on the icon: down-right, then up-right
+  // (traced on f183 / f185, then stretched 3.8% about the centre so the red ink's length matches)
+  var PATHS = [[[-0.5152, -0.227], [-0.138, -0.1577], [0.1375, 0.1493], [0.4987, 0.2517]],
+               [[-0.5122, 0.2187], [-0.1429, 0.1138], [0.1359, -0.1824], [0.5032, -0.2873]]];
+  var STRETCH = 1.038;
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+  // Long text shrinks or wraps to fit (see title-card). Width is estimated from the character count, never measured, so
+  // every frame renders the same whatever font has loaded. Icon names wrap onto two lines inside the space between icons
+  // (and inside the frame for the outer icons); past two lines they shrink, then are cut with an ellipsis.
+  var LEM = H * 0.0133, LPER = 0.52;
+  function labelFit(str, cx) {
+    var room = 2 * Math.min(N > 1 ? gap * 0.47 : 1e9, cx - 0.02 * W, W - cx - 0.02 * W);
+    var est = str.length * LPER * LEM;
+    if (est <= room) return null;                                   // fits on one line: keep the original single line
+    var lines = 2, k = Math.min(1, room * lines * 0.85 / est);
+    if (k < 0.7) { k = 0.7; str = str.slice(0, Math.max(1, Math.floor(room * lines * 0.85 / (LPER * LEM * k)) - 1)).replace(/\s+$/, '') + '\u2026'; }
+    return { s: str, k: k, room: room };
+  }
+  var lf, box = U.$('icons'), html = '';
+  for (var i = 0; i < N; i++) {
+    var p = PATHS[i % 2], c = 100 * STRETCH, d = 'M' + (p[0][0] * c).toFixed(2) + ' ' + (p[0][1] * c).toFixed(2) + ' C' + [1, 2, 3].map(function (k) {
+      return (p[k][0] * c).toFixed(2) + ' ' + (p[k][1] * c).toFixed(2); }).join(', ');
+    var lab = labels[i] == null ? '' : String(labels[i]);
+    html += '<div class="fall" id="' + U.uid + '-f' + i + '" style="left:' + (W * P.x + i * gap - S / 2).toFixed(2) + 'px;top:' +
+      (cy - S / 2).toFixed(2) + 'px;width:' + S.toFixed(2) + 'px;height:' + S.toFixed(2) + 'px">' +
+      '<div class="pop" id="' + U.uid + '-p' + i + '"><div class="body" id="' + U.uid + '-b' + i + '">' +
+      '<div class="tile" style="border-radius:' + (S * P.corner).toFixed(2) + 'px"><img src="' + esc(icons[i]) + '"></div>' +
+      (lab ? (lf = labelFit(lab, W * P.x + i * gap)) ?
+        '<div class="lab" style="top:' + (S * 1.084).toFixed(2) + 'px;left:' + ((S - lf.room) / 2).toFixed(2) + 'px;right:auto;width:' + lf.room.toFixed(2) +
+          'px;white-space:normal;overflow-wrap:anywhere;line-height:1.15;font-size:' + (LEM * lf.k).toFixed(2) + 'px">' + esc(lf.s) + '</div>' :
+        '<div class="lab" style="top:' + (S * 1.084).toFixed(2) + 'px">' + esc(lab) + '</div>' : '') +
+      '</div></div>' +
+      '<svg class="stk" viewBox="-70 -70 140 140" style="left:' + (-0.2 * S).toFixed(2) + 'px;top:' + (-0.2 * S).toFixed(2) +
+      'px;width:' + (1.4 * S).toFixed(2) + 'px;height:' + (1.4 * S).toFixed(2) + 'px">' +
+      '<path id="' + U.uid + '-w' + i + '" d="' + d + '" pathLength="1" fill="none" stroke="var(--brand-surface, #f2ebe4)" stroke-width="10.3" stroke-linecap="round" stroke-dasharray="0 2" visibility="hidden"/>' +
+      '<path id="' + U.uid + '-r' + i + '" d="' + d + '" pathLength="1" fill="none" stroke="var(--brand-alert, #c4263d)" stroke-width="7.4" stroke-linecap="round" stroke-dasharray="0 2" visibility="hidden"/>' +
+      '</svg></div>';
+  }
+  box.innerHTML = html;
+
+  // stagger: the original's gaps (pop 3 f, draw 2 f, fall 2 f) are spread evenly from the first to the last icon
+  var k = function (i) { return N > 1 ? i / (N - 1) : 0; };
+  for (i = 0; i < N; i++) {
+    var fl = U.$('f' + i), pp = U.$('p' + i), bd = U.$('b' + i), wp = U.$('w' + i), rp = U.$('r' + i);
+    var a = i % 2, o = 3 * k(i), g = 2 * k(i);
+    // ---- POP IN: scale 0.3 -> 1 with a tilt that settles (back.out 1.7, f163.5 -> f172; icon 2: 0.5 -> 1,
+    // f167.25 -> f174.5), fade in (power1.out f164 -> f167.25). Each next icon starts 3 f later
+    tl.fromTo(pp, { scale: POP[a].s0, rotation: TILT[a] }, { scale: 1, rotation: 0, duration: f(POP[a].dur), ease: 'back.out(1.7)',
+      immediateRender: true }, F(163.5 + o + POP[a].at));
+    tl.fromTo(pp, { opacity: 0 }, { opacity: 1, duration: F(167.25) - F(164), ease: 'power1.out', immediateRender: true }, F(164 + o));
+    // ---- STRIKE: a light stroke draws left to right (linear, 1.05 f), the red stroke follows right behind it (1 f)
+    var dw = { v: 0 }, dr = { v: 0 };
+    (function (wp, rp, dw, dr) {
+      tl.set(wp, { attr: { visibility: 'visible' } }, G(179.74 + g));
+      tl.fromTo(dw, { v: 0 }, { v: 1, duration: f(1.05), ease: 'none', immediateRender: false,
+        onUpdate: function () { wp.setAttribute('stroke-dasharray', dw.v.toFixed(4) + ' 2'); } }, G(179.74 + g));
+      tl.set(rp, { attr: { visibility: 'visible' } }, G(180.79 + g));
+      tl.fromTo(dr, { v: 0 }, { v: 1, duration: f(1), ease: 'none', immediateRender: false,
+        onUpdate: function () { rp.setAttribute('stroke-dasharray', dr.v.toFixed(4) + ' 2'); } }, G(180.79 + g));
+    })(wp, rp, dw, dr);
+    // the struck icons dim to 84% (circ.out f181.25 -> f185, all icons together)
+    tl.fromTo(bd, { opacity: 1 }, { opacity: 0.84, duration: F(185) - F(181.25), ease: 'circ.out', immediateRender: false }, G(181.25));
+    // ---- FALL: straight down to the bottom edge with gravity (power1.in, 6.25 f), drifting out and spinning
+    var fd = F(189) - F(182.75);
+    tl.fromTo(fl, { x: 0, y: 0, rotation: 0 }, { x: W * DRIFT[a], y: H * P.floor - cy, rotation: SPIN[a], duration: fd,
+      ease: 'power1.in', immediateRender: false }, G(182.75 + g));
+  }
+  // they lie on the bottom edge, then cut out together 2 frames after the last one lands (orig: gone at f193)
+  tl.set(box, { display: 'none' }, G(192.5));
+
+  // ---- WORD: slides up out of its window (circ.out f186.25 -> f189), holds, slides back down (power1.in f194 -> f196)
+  var win = U.$('win'), word = U.$('word'), fs = H * P.word_size;
+  // long words shrink to fit between the word's left edge and 98% of the frame (italic serif, ~0.46 em per letter)
+  var wStr = String(P.word), wRoom = W * 0.98 - W * P.word_x, wk = wStr.length ? Math.min(1, wRoom / (wStr.length * 0.46 * fs)) : 1;
+  if (wk < 0.6) { wk = 0.6; word.textContent = wStr.slice(0, Math.max(1, Math.floor(wRoom / (0.46 * fs * wk)) - 1)).replace(/\s+$/, '') + '\u2026'; }
+  var fsA = fs * wk;
+  if (wk < 1) word.style.fontSize = fsA.toFixed(2) + 'px';
+  // ink offsets inside the text box, as fractions of the font size (Playfair Display Italic: left bearing, ascender top)
+  var BX = 0.0, BY = 0.292;
+  var inkTop = H * P.word_y, winBot = inkTop + H * 0.0648, drop = H * 0.0797;
+  win.style.left = (W * P.word_x - fs * 0.6).toFixed(2) + 'px';
+  win.style.width = (W * 0.98 - (W * P.word_x - fs * 0.6)).toFixed(2) + 'px';
+  win.style.top = (inkTop - fs * 0.6).toFixed(2) + 'px';
+  win.style.height = (winBot - (inkTop - fs * 0.6)).toFixed(2) + 'px';
+  word.style.left = (fs * 0.6 + fs * -BX).toFixed(2) + 'px';
+  word.style.top = (fs * 0.6 - fsA * BY).toFixed(2) + 'px';
+  tl.fromTo(word, { y: drop }, { y: 0, duration: F(189) - F(186.25), ease: 'circ.out', immediateRender: true }, G(186.25));
+  tl.to(word, { y: drop, duration: F(196) - F(194), ease: 'power1.in' }, G(194));
+});
+</script>

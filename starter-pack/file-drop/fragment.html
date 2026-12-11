@@ -1,0 +1,222 @@
+<style>
+  /* every size is a fraction of the frame (measured on the original, see spec.md); the script places the boxes */
+  #{{UID}}-root, #{{UID}}-over { position: absolute; inset: 0; pointer-events: none; }
+  [data-fx="{{UID}}"] .ab { position: absolute; box-sizing: border-box; }
+  /* drop panel */
+  #{{UID}}-panel { transform-origin: 50% 50%; opacity: 0; }
+  #{{UID}}-fill, #{{UID}}-cream { inset: 0; border-radius: calc({{W}}px * 0.0222); }
+  #{{UID}}-fill { background: var(--brand-primary, #173626); }
+  #{{UID}}-cream { background: var(--brand-surface, #f0ebdd); }
+  #{{UID}}-lines { left: 0; top: 0; overflow: visible; }
+  #{{UID}}-dash { fill: none; stroke: color-mix(in srgb, var(--brand-text-inverse, #e4fae6) 58%, var(--brand-primary, #173626)); }
+  #{{UID}}-gold { fill: none; stroke: var(--brand-accent, #c4c28c); stroke-opacity: 0.82; visibility: hidden; }
+  #{{UID}}-content { inset: 0; opacity: 0; }
+  #{{UID}}-icon { overflow: visible; }
+  #{{UID}}-icon path { fill: none; stroke: var(--brand-accent, #c4c28c); stroke-linecap: round; stroke-linejoin: round; }
+  #{{UID}}-ptext { left: 0; right: 0; text-align: center; white-space: pre; line-height: 1;
+    font: 500 calc({{H}}px * 0.0178) var(--brand-font-body, "Inter"), sans-serif; letter-spacing: -0.02em;
+    color: var(--brand-text-inverse, #e4fae6); }
+  /* file chip */
+  #{{UID}}-chip { background: #fdfdfd; border-radius: calc({{W}}px * 0.0111); opacity: 0;
+    box-shadow: 0 calc({{H}}px * 0.004) calc({{H}}px * 0.012) rgba(0, 0, 0, 0.22); }
+  #{{UID}}-name { white-space: normal; overflow-wrap: anywhere; line-height: calc({{H}}px * 0.0172);
+    font: 700 calc({{H}}px * 0.0148)/calc({{H}}px * 0.0172) var(--brand-font-body, "Inter"), sans-serif; letter-spacing: -0.01em;
+    color: var(--brand-text, #0a0a08); }
+  #{{UID}}-meta { white-space: pre; line-height: 1;
+    font: 400 calc({{H}}px * 0.0101) var(--brand-font-mono, "JetBrains Mono"), monospace;
+    color: var(--brand-muted, #5c5c5c); }
+  /* card video (the clip itself, scaled into the thumbnail and then the card) */
+  #{{UID}}-card { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px; object-fit: cover;
+    transform-origin: 50% 50%; opacity: 0; }
+  /* card outline, RAW tag, caption */
+  #{{UID}}-frame { border: calc({{W}}px * 0.0028) solid #ffffee; opacity: 0;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 calc({{H}}px * 0.006) calc({{H}}px * 0.02) rgba(0, 0, 0, 0.25); }
+  #{{UID}}-tag { background: rgba(14, 10, 4, 0.88); display: flex; align-items: center; justify-content: center;
+    font-family: var(--brand-font-mono, "JetBrains Mono"), monospace; font-weight: 700; letter-spacing: 0.08em;
+    color: #e6e1d8; opacity: 0; white-space: pre; }
+  #{{UID}}-label { background: #fdfdf8; display: flex; align-items: center; justify-content: center; opacity: 0;
+    border-radius: calc({{W}}px * 0.0111); white-space: pre; transform-origin: 50% 50%;
+    font: 700 calc({{H}}px * 0.0195) var(--brand-font-body, "Inter"), sans-serif; letter-spacing: -0.035em;
+    color: var(--brand-text, #0a0a08); }
+  #{{UID}}-ltime { color: var(--brand-secondary, #a0606f); margin-right: 0.22em; }
+</style>
+<div id="{{UID}}-root" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}">
+  <div id="{{UID}}-panel" class="ab">
+    <div id="{{UID}}-fill" class="ab"></div>
+    <svg id="{{UID}}-lines" class="ab" xmlns="http://www.w3.org/2000/svg">
+      <rect id="{{UID}}-dash"></rect><rect id="{{UID}}-gold"></rect>
+    </svg>
+    <div id="{{UID}}-cream" class="ab"></div>
+    <div id="{{UID}}-content" class="ab">
+      <svg id="{{UID}}-icon" class="ab" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 2.5 V17.5"/><path d="M8.5 11.5 L15 18 L21.5 11.5"/><path d="M2 20.5 V27.5 H28 V20.5"/>
+      </svg>
+      <div id="{{UID}}-ptext" class="ab">{{P.prompt}}</div>
+    </div>
+  </div>
+  <div id="{{UID}}-chip" class="ab">
+    <div id="{{UID}}-name" class="ab">{{P.file_name}}</div>
+    <div id="{{UID}}-meta" class="ab">{{P.file_meta}}</div>
+  </div>
+</div>
+<video id="{{UID}}-card" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}"
+  data-track-index="{{TRACK1}}" muted playsinline></video>
+<div id="{{UID}}-over" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK2}}">
+  <div id="{{UID}}-frame" class="ab"></div>
+  <div id="{{UID}}-tag" class="ab">{{P.tag}}</div>
+  <div id="{{UID}}-label" class="ab"><span id="{{UID}}-ltime">{{P.caption_time}}</span><span>{{P.caption}}</span></div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // Measured on the original at 30 fps (spec.md). Effect frame 0 = original f196; F(n) below = original frame n.
+  // Everything is a pure function of the effect time, drawn by one tween that spans the effect (seek-safe).
+  var W = U.W, H = U.H, fps = U.fps;
+  var E = function (n) { return gsap.parseEase(n); };
+  var eExpoOut = E('expo.out'), eP3Out = E('power3.out'), eP1Out = E('power1.out'), eSineOut = E('sine.out'),
+      eP2In = E('power2.in'), eP1In = E('power1.in'), eP2IO = E('power2.inOut'), eP2Out = E('power2.out');
+  function seg(t, t0, t1, v0, v1, ez) {
+    if (t <= t0) return v0; if (t >= t1) return v1;
+    return v0 + (v1 - v0) * (ez ? ez((t - t0) / (t1 - t0)) : (t - t0) / (t1 - t0));
+  }
+  function keys(t, ks) {
+    if (t <= ks[0][0]) return ks[0][1];
+    for (var k = 1; k < ks.length; k++) if (t <= ks[k][0]) {
+      var a = ks[k - 1], b = ks[k]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
+    }
+    return ks[ks.length - 1][1];
+  }
+  var hold = Math.max(0, +P.hold || 0) * fps;        // extra frames the card stays up
+
+  // ---- geometry (px). Panel centre = (P.x, P.y); the rest is placed from it.
+  var cx = P.x * W, cy = P.y * H;
+  var pw = 0.5722 * W, ph = 0.3430 * H;               // panel 412 x 439 at 720x1280
+  var chW = 0.5458 * W, chH = 0.0984 * H;             // chip 393 x 126
+  var chX = cx + 0.0003 * W - chW / 2, chY = cy - 0.0008 * H - chH / 2;
+  var thS = 0.0847, cardS = 0.3153;                   // thumbnail and card size as a share of the frame
+  var thX = chX + 0.0556 * W, thY = chY + chH / 2;    // thumbnail centre at rest (in the chip)
+  var cdX = cx + 0.0010 * W, cdY = cy - 0.0012 * H;   // card centre
+  var R0 = 0.0528 * W;                                // card corner radius at full frame size (scales with the card)
+
+  var panel = U.$('panel'), cream = U.$('cream'), content = U.$('content'), lines = U.$('lines');
+  var dash = U.$('dash'), gold = U.$('gold'), icon = U.$('icon'), ptext = U.$('ptext');
+  var chip = U.$('chip'), name = U.$('name'), meta = U.$('meta');
+  var card = U.$('card'), frame = U.$('frame'), tag = U.$('tag'), label = U.$('label');
+
+  // static layout
+  panel.style.left = (cx - pw / 2) + 'px'; panel.style.top = (cy - ph / 2) + 'px';
+  panel.style.width = pw + 'px'; panel.style.height = ph + 'px';
+  lines.setAttribute('width', pw); lines.setAttribute('height', ph);
+  var ins = 0.0153 * W, sw = 0.0028 * W;
+  [dash, gold].forEach(function (r) {
+    r.setAttribute('x', ins); r.setAttribute('y', ins); r.setAttribute('width', pw - 2 * ins); r.setAttribute('height', ph - 2 * ins);
+    r.setAttribute('rx', 0.0139 * W); r.setAttribute('ry', 0.0139 * W);
+  });
+  dash.setAttribute('stroke-width', 0.0030 * W); dash.setAttribute('stroke-dasharray', (0.0174 * W) + ' ' + (0.0104 * W));
+  gold.setAttribute('stroke-width', 0.0024 * W);
+  var isz = 0.0417 * W;
+  icon.style.width = isz + 'px'; icon.style.height = isz + 'px';
+  icon.style.left = (pw / 2 + 0.0010 * W - isz / 2) + 'px'; icon.style.top = (ph / 2 - 0.0195 * H - isz / 2) + 'px';
+  icon.querySelectorAll('path').forEach(function (p) { p.setAttribute('stroke-width', 2.3); });
+  ptext.style.top = (ph / 2 + 0.0070 * H) + 'px';
+  chip.style.left = chX + 'px'; chip.style.top = chY + 'px'; chip.style.width = chW + 'px'; chip.style.height = chH + 'px';
+  name.style.left = (0.1188 * W) + 'px'; name.style.top = (0.0182 * H) + 'px'; name.style.width = (0.347 * W) + 'px';
+  meta.style.left = (0.1188 * W) + 'px'; meta.style.top = (0.0601 * H) + 'px';
+  var lw = 0.3625 * W, lh = 0.0359 * H;
+  // Long text shrinks to fit (see title-card). Width is estimated from the character count, never measured, so every
+  // frame renders the same whatever font has loaded. Below the floor the text is cut with an ellipsis instead.
+  function fit(str, em, perEm, room, floor) {
+    str = String(str == null ? '' : str);
+    var k = str.length ? Math.min(1, room / (str.length * perEm * em)) : 1;
+    if (k < floor) { k = floor; str = str.slice(0, Math.max(1, Math.floor(room / (perEm * em * k)) - 1)).replace(/\s+$/, '') + '\u2026'; }
+    return { s: str, k: k };
+  }
+  // drop zone text: one line inside the dashed panel
+  var fp = fit(P.prompt, H * 0.0178, 0.5, pw - 2 * ins - 0.02 * W, 0.6);
+  if (fp.k < 1) ptext.style.fontSize = (H * 0.0178 * fp.k).toFixed(2) + 'px';
+  ptext.textContent = fp.s;
+  // file name: two lines of about 20 characters fit the chip. Longer names keep their extension and cut the middle
+  var fnm = String(P.file_name), nmax = 40;
+  if (fnm.length > nmax) {
+    var dot = fnm.lastIndexOf('.'), ext = dot > 0 && fnm.length - dot <= 6 ? fnm.slice(dot) : '';
+    fnm = fnm.slice(0, nmax - ext.length - 1).replace(/\s+$/, '') + '\u2026' + ext;
+  }
+  name.textContent = fnm;
+  // details line: one line under the name
+  var fm = fit(P.file_meta, H * 0.0101, 0.6, chW - 0.1188 * W - 0.03 * W, 0.6);
+  if (fm.k < 1) meta.style.fontSize = (H * 0.0101 * fm.k).toFixed(2) + 'px';
+  meta.textContent = fm.s;
+  // caption pill: grows with its text (never narrower than the original) and shrinks the text if it would pass 90% of the room either side of the card
+  var capEm = H * 0.0195, capPad = 0.0296 * W, capRoomMax = 2 * Math.min(cdX, W - cdX) * 0.9;
+  var capStr = String(P.caption_time) + (P.caption_time ? ' ' : '') + String(P.caption), capEst = capStr.length * 0.5 * capEm;
+  var capK = 1;
+  if (capEst + capPad > lw) {
+    lw = Math.min(capEst + capPad, capRoomMax);
+    if (capEst + capPad > capRoomMax) capK = Math.max(0.6, (capRoomMax - capPad) / capEst);
+  }
+  label.style.width = lw + 'px'; label.style.height = lh + 'px';
+  if (capK <= 0.6 && capEst * capK + capPad > capRoomMax) {      // still too long at 60%: cut the caption itself
+    var keep = Math.max(1, Math.floor((capRoomMax - capPad) / (0.5 * capEm * 0.6)) - String(P.caption_time).length - 2);
+    label.lastChild.textContent = String(P.caption).slice(0, keep).replace(/\s+$/, '') + '\u2026';
+  }
+  if (capK < 1) label.style.fontSize = (capEm * capK).toFixed(2) + 'px';
+  var tagK = Math.min(1, 0.88 * 0.176 / (Math.max(1, String(P.tag).length) * 0.68 * 0.050));
+
+  function draw(t) {
+    var fr = Math.round(t * fps * 1e4) / 1e4;         // effect frame; rounded so whole frames land exactly
+    var o = fr + 196;                                 // original frame number
+    var ex = o - hold;                                // card exit runs on the original clock after the hold
+    // ---- panel: a cream line opens to the full panel (expo.out), the cream fades to green (power3.out)
+    var sy = o < 196.95 ? 0 : seg(o, 197, 202.5, 0.057, 1, eExpoOut);
+    // press when the chip lands (f212), then shrink + fade out as the card takes over (power1.in)
+    sy *= keys(o, [[211, 1], [212, 0.97], [213, 0.984], [214, 1]]);
+    var sx = keys(o, [[211, 1], [212, 0.985], [213, 0.995], [214, 1]]);
+    var q = seg(o, 216, 220.5, 0, 1, eP1In), ps = 1 - 0.1 * q;
+    panel.style.opacity = o < 196.95 || q >= 1 ? 0 : (1 - q);
+    panel.style.transform = 'scale(' + (sx * ps).toFixed(4) + ',' + (sy * ps).toFixed(4) + ')';
+    cream.style.opacity = 1 - seg(o, 198, 203, 0, 1, eP3Out);
+    content.style.opacity = o < 207 ? seg(o, 199.5, 200.75, 0, 1, eP1Out) : seg(o, 207, 210.25, 1, 0, eSineOut);
+    var landed = o >= 210.9;                            // dashed outline turns solid gold on landing (hard switch)
+    dash.style.visibility = landed ? 'hidden' : 'visible';
+    gold.style.visibility = landed ? 'visible' : 'hidden';
+    // ---- chip: falls from above the frame (power2.in), lands at f211, small rebound, fades f215-f218
+    var dy;
+    if (o < 211) dy = seg(o, 206.25, 211, -(chY + chH + 0.0078 * H), -0.0008 * H, eP2In);
+    else dy = keys(o, [[211, -0.0008], [212, -0.0047], [213, -0.0047], [214, 0]]) * H;
+    var cop = o < 206.25 ? 0 : seg(o, 214.95, 217.95, 1, 0);
+    chip.style.opacity = cop;
+    chip.style.transform = 'translateY(' + dy.toFixed(2) + 'px)';
+    // ---- card: the clip, first as the chip's thumbnail, then growing into the portrait card (power2.inOut)
+    var g = seg(o, 214.75, 219.75, 0, 1, eP2IO);
+    var e = seg(ex, 226.8, 229, 0, 1, eP1In);         // exit: fade + slight shrink (power1.in)
+    var s = (thS + (cardS - thS) * g) * (1 - 0.07 * e);
+    var ccx = thX + (cdX - thX) * g, ccy = (thY + dy * (1 - g)) + (cdY - thY) * g;
+    var vis = o >= 206.25 && e < 1;
+    card.style.opacity = vis ? (1 - e) : 0;
+    card.style.transform = 'translate(' + (ccx - W / 2).toFixed(2) + 'px,' + (ccy - H / 2).toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';
+    card.style.clipPath = 'inset(0px round ' + (R0).toFixed(2) + 'px)';
+    var bw = s * W, bh = s * H;
+    frame.style.left = (ccx - bw / 2) + 'px'; frame.style.top = (ccy - bh / 2) + 'px';
+    frame.style.width = bw + 'px'; frame.style.height = bh + 'px';
+    frame.style.borderRadius = (R0 * s) + 'px';
+    frame.style.opacity = vis ? seg(o, 215.7, 217.7, 0, 1) * (1 - e) : 0;
+    // RAW tag: top right of the card, fades in f220.3-f222.5
+    var tw = 0.176 * bw, th = 0.101 * bw;
+    tag.style.left = (ccx + bw / 2 - 0.057 * bw - tw) + 'px'; tag.style.top = (ccy - bh / 2 + 0.048 * bw) + 'px';
+    tag.style.width = tw + 'px'; tag.style.height = th + 'px'; tag.style.borderRadius = (0.018 * bw) + 'px';
+    tag.style.fontSize = (0.050 * bw * tagK) + 'px';
+    tag.style.opacity = vis ? seg(o, 220.3, 222.5, 0, 1) * (1 - e) : 0;
+    // caption pill under the card: rises 6 px, grows from 0.92 and fades in (power2.out); leaves up with the card
+    var p = seg(o, 219.4, 221, 0, 1, eP2Out);
+    label.style.left = (cdX - lw / 2) + 'px';
+    label.style.top = (cdY + cardS * H / 2 + 0.0250 * H) + 'px';
+    label.style.opacity = vis ? p * (1 - e) : 0;
+    label.style.transform = 'translateY(' + ((1 - p) * 0.0047 * H - e * 0.012 * H).toFixed(2) + 'px) scale(' +
+      ((0.92 + 0.08 * p) * (1 - 0.12 * e)).toFixed(4) + ')';
+  }
+  var cur = 0;
+  var S = { t: function (v) { if (arguments.length) { cur = v; draw(v); } return cur; } };
+  var DUR = {{DUR}};
+  draw(0);
+  tl.fromTo(S, { t: 0 }, { t: DUR, duration: DUR, ease: 'none', immediateRender: false }, 0);
+});
+</script>

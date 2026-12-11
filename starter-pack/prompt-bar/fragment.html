@@ -1,0 +1,149 @@
+<style>
+  /* sizes are fractions of the frame: x and widths of W, y and heights of H (measured on the original, see spec.md) */
+  #{{UID}}-root { position: absolute; inset: 0; pointer-events: none; }
+  #{{UID}}-bar { position: absolute; box-sizing: border-box; overflow: hidden;
+    left: calc({{W}}px * {{P.x}}); top: calc({{H}}px * {{P.y}});
+    width: calc({{W}}px * {{P.width}}); height: calc({{H}}px * 0.0773);
+    background: var(--brand-surface, #eeeade); border-radius: calc({{W}}px * 0.0361); opacity: 0; }
+  [data-fx="{{UID}}"] .ab { position: absolute; }
+  /* status label: a 20 px slot that clips the rolling words */
+  #{{UID}}-lslot { left: calc({{W}}px * 0.0431); right: calc({{W}}px * 0.15); top: calc({{H}}px * 0.0129);
+    height: calc({{H}}px * 0.0156); overflow: hidden; }
+  [data-fx="{{UID}}"] .lab { left: 0; top: 0; height: 100%; display: flex; align-items: center; white-space: nowrap;
+    font: 500 calc({{H}}px * 0.0113) var(--brand-font-mono, "JetBrains Mono"), monospace; letter-spacing: 0.10em;
+    color: var(--brand-muted, #7f7c6f); text-transform: uppercase; }
+  [data-fx="{{UID}}"] .dot { display: inline-block; width: calc({{W}}px * 0.0069); height: calc({{W}}px * 0.0069);
+    border-radius: 50%; background: var(--brand-accent, #abad7f); margin-right: calc({{W}}px * 0.0118); flex: none;
+    transform: translate(calc({{W}}px * 0.0014), calc({{H}}px * 0.0012)); }
+  /* text line: a 46 px window that clips the roll from typed text to done text */
+  #{{UID}}-tslot { left: calc({{W}}px * 0.0431); right: calc({{W}}px * 0.12); top: calc({{H}}px * 0.0301);
+    height: calc({{H}}px * 0.0359); overflow: hidden; }
+  #{{UID}}-typed { left: 0; top: 0; height: 100%; display: flex; align-items: center; white-space: pre;
+    font: 400 calc({{H}}px * 0.0234) var(--brand-font-body, "Inter"), sans-serif; letter-spacing: -0.04em;
+    color: var(--brand-text, #0a0805); }
+  #{{UID}}-caret { display: inline-block; width: calc({{W}}px * 0.0035); height: calc({{H}}px * 0.0258);
+    background: var(--brand-text, #0a0805); margin-left: calc({{W}}px * 0.0021); flex: none; }
+  #{{UID}}-done { left: 0; top: calc({{H}}px * -0.0020); height: 100%; display: flex; align-items: center; white-space: pre;
+    font: italic 400 calc({{H}}px * 0.0338) var(--brand-font-serif, "EB Garamond"), serif; letter-spacing: -0.01em;
+    color: var(--brand-text, #2d2f22); }
+  /* send button */
+  #{{UID}}-btn { right: calc({{W}}px * 0.0309); top: calc({{H}}px * 0.0167); width: calc({{W}}px * 0.0776);
+    height: calc({{W}}px * 0.0776); border-radius: 50%; background: var(--brand-primary, #193527); overflow: hidden; }
+  #{{UID}}-btn svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* progress strip on the bar's bottom edge */
+  #{{UID}}-strip { left: 0; right: 0; bottom: 0; height: calc({{H}}px * 0.0035); background: var(--brand-primary, #193527);
+    transform-origin: 0 50%; transform: scaleX(0); }
+</style>
+<div id="{{UID}}-root" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}">
+  <div id="{{UID}}-bar">
+    <div id="{{UID}}-lslot" class="ab">
+      <div id="{{UID}}-l0" class="ab lab">{{P.label}}</div>
+      <div id="{{UID}}-l1" class="ab lab"><span class="dot"></span>{{P.sent_label}}</div>
+      <div id="{{UID}}-l2" class="ab lab"><span class="dot"></span>{{P.done_label}}</div>
+    </div>
+    <div id="{{UID}}-tslot" class="ab">
+      <div id="{{UID}}-typed" class="ab"><span id="{{UID}}-tx"></span><span id="{{UID}}-caret"></span></div>
+      <div id="{{UID}}-done" class="ab"></div>
+    </div>
+    <div id="{{UID}}-btn" class="ab">
+      <svg id="{{UID}}-arrow" viewBox="0 0 56 56"><g fill="none" stroke="var(--brand-text-inverse, #edfcf1)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M28 38.6 V17.8"/><path d="M19.5 26.3 L28 17.8 L36.5 26.3"/></g></svg>
+      <svg id="{{UID}}-check" viewBox="0 0 56 56" style="transform: scale(0)"><path d="M19 29 L25.5 35.4 L38.4 22" fill="none"
+        stroke="var(--brand-text-inverse, #edfcf1)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div id="{{UID}}-strip" class="ab"></div>
+  </div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // t = 0 is original frame 97 (spec.md). F(n) = time of original frame n.
+  var W = U.W, H = U.H, f = U.f;
+  var F = function (n) { return f(n - 97); };
+  var hold = Math.max(0, +P.hold || 0), C = F(122.5) + hold;   // C = exit start
+  var bar = U.$('bar'), tx = U.$('tx'), caret = U.$('caret'), done = U.$('done');
+  var text = String(P.text), endText = (P.done_text === '' || P.done_text == null) ? text : String(P.done_text);
+  // Long text shrinks to fit the bar (see title-card). Width is estimated from the character count, never measured, so
+  // every frame renders the same whatever font has loaded. Below 60% size the text is cut with an ellipsis instead.
+  function fit(str, em, perEm, room, floor) {
+    var k = str.length ? Math.min(1, room / (str.length * perEm * em)) : 1;
+    if (k < floor) { k = floor; str = str.slice(0, Math.max(1, Math.floor(room / (perEm * em * k)) - 1)).replace(/\s+$/, '') + '\u2026'; }
+    return { s: str, k: k };
+  }
+  var roomT = W * (P.width - 0.0431 - 0.12) - W * 0.0056;      // typed / done text window, minus the caret
+  var ft = fit(text, H * 0.0234, 0.5, roomT, 0.6), fd = fit(endText, H * 0.0338, 0.45, roomT, 0.6);
+  text = ft.s; endText = fd.s;
+  if (ft.k < 1) U.$('typed').style.fontSize = (H * 0.0234 * ft.k).toFixed(2) + 'px';
+  if (fd.k < 1) done.style.fontSize = (H * 0.0338 * fd.k).toFixed(2) + 'px';
+  done.textContent = endText;
+  // status labels (mono caps, 0.7 em per letter incl. spacing) shrink the same way; the dot labels have less room
+  [['l0', P.label, 0], ['l1', P.sent_label, 0.0187], ['l2', P.done_label, 0.0187]].forEach(function (a) {
+    var el = U.$(a[0]), fl = fit(String(a[1] == null ? '' : a[1]), H * 0.0113, 0.7, W * (P.width - 0.0431 - 0.15 - a[2]), 0.7);
+    if (fl.k < 1) { el.style.fontSize = (H * 0.0113 * fl.k).toFixed(2) + 'px'; }
+    if (fl.s !== String(a[1])) el.lastChild.nodeValue = fl.s;
+  });
+  var R = Math.round(H * 0.0156), R2 = H * 0.0359;              // roll distances = slot heights
+  var bw = W * P.width, rad = W * 0.0361;
+  var clip = function (frac) { return 'inset(0px ' + (bw * (1 - frac)).toFixed(2) + 'px 0px 0px round ' + rad.toFixed(2) + 'px)'; };
+
+  // ---- typing: first char at f99.95, last char at f99.95 + type_s. Keystrokes are evenly spaced, and each space
+  // adds `space_pause` extra keystrokes of waiting (original: 0.65 frames per key, 3.4 frames after the space)
+  var T0 = F(99.95), typeS = Math.max(0.05, +P.type_s), sp = Math.max(0, +P.space_pause);
+  var units = 0, i;
+  for (i = 0; i < text.length - 1; i++) units += 1 + (text[i] === ' ' ? sp : 0);
+  var unit = units > 0 ? typeS / units : 0, times = [], t = T0;
+  for (i = 0; i < text.length; i++) { times.push(t); t += unit * (1 + (text[i] === ' ' ? sp : 0)); }
+  var S = typeS - 0.30833;                                       // shift of everything after typing (0 at the default)
+  var st = { t: 0 }, shown = -1;
+  function draw() {
+    var n = 0;
+    while (n < times.length && times[n] <= st.t + 1e-6) n++;
+    if (n !== shown) { tx.textContent = text.slice(0, n); shown = n; }
+  }
+  tl.set(bar, { opacity: 0, y: H * 0.0055, clipPath: clip(0.5) }, 0);
+  tl.fromTo(st, { t: 0 }, { t: C + f(2), duration: C + f(2), ease: 'none', immediateRender: true, onUpdate: draw }, 0);
+  draw();
+
+  // ---- ENTER: fade (circ.out), rise 7 px (power1.out), width 50% -> 100% revealed from the left (expo.out)
+  tl.fromTo(bar, { opacity: 0 }, { opacity: 1, duration: F(100.25) - F(97.25), ease: 'circ.out', immediateRender: true }, F(97.25));
+  tl.fromTo(bar, { y: H * 0.0055 }, { y: 0, duration: F(100.25) - F(97.25), ease: 'power1.out', immediateRender: true }, F(97.25));
+  var wv = { p: 0.5 };
+  tl.fromTo(wv, { p: 0.5 }, { p: 1, duration: F(105.25) - F(97.4), ease: 'expo.out', immediateRender: true,
+    onUpdate: function () { bar.style.clipPath = clip(wv.p); } }, F(97.4));
+
+  // ---- caret: on while typing, off just before the send
+  tl.set(caret, { opacity: 1 }, 0);
+  tl.set(caret, { opacity: 0 }, F(111.5) + S);
+
+  // ---- label roll 1: PROMPT up and out, SENT (with dot) up and in (power1.inOut)
+  var l0 = U.$('l0'), l1 = U.$('l1'), l2 = U.$('l2');
+  tl.set([l1, l2], { y: R }, 0);
+  var d1 = F(113.67) - F(111.5);
+  tl.fromTo(l0, { y: 0 }, { y: -R, duration: d1, ease: 'power1.inOut', immediateRender: false }, F(111.5) + S);
+  tl.fromTo(l1, { y: R }, { y: 0, duration: d1, ease: 'power1.inOut', immediateRender: false }, F(111.5) + S);
+
+  // ---- press: button squashes to 0.849 (circ.in), springs back (back.out 1.7); arrow flies up out of it
+  var btn = U.$('btn'), arrow = U.$('arrow'), check = U.$('check');
+  tl.fromTo(btn, { scale: 1 }, { scale: 0.849, duration: F(114) - F(112), ease: 'circ.in', immediateRender: false }, F(112) + S);
+  tl.fromTo(btn, { scale: 0.849 }, { scale: 1, duration: F(119.5) - F(114), ease: 'back.out(1.7)', immediateRender: false }, F(114) + S);
+  tl.fromTo(arrow, { y: 0 }, { y: -W * 0.0776, duration: f(2), ease: 'power1.in', immediateRender: false }, F(112.5) + S);
+  // progress strip sweeps left to right along the bottom edge
+  tl.fromTo(U.$('strip'), { scaleX: 0 }, { scaleX: 1, duration: F(115.08) - F(113.65), ease: 'none', immediateRender: false }, F(113.65) + S);
+
+  // ---- done: typed text rolls up and out, then the italic done text rolls up into place; label SENT -> DONE
+  var typed = U.$('typed');
+  tl.set(done, { y: R2 }, 0);
+  tl.fromTo(typed, { y: 0 }, { y: -R2, duration: F(116.2) - F(114.6), ease: 'power1.in', immediateRender: false }, F(114.6) + S);
+  tl.fromTo(done, { y: R2 }, { y: 0, duration: F(117.8) - F(116.2), ease: 'power1.out', immediateRender: false }, F(116.2) + S);
+  tl.fromTo(l1, { y: 0 }, { y: -R, duration: d1, ease: 'power1.inOut', immediateRender: false }, F(114.9) + S);
+  tl.fromTo(l2, { y: R }, { y: 0, duration: d1, ease: 'power1.inOut', immediateRender: false }, F(114.9) + S);
+  // check mark pops in (back.out 1.2)
+  tl.fromTo(check, { scale: 0 }, { scale: 1, duration: F(120) - F(116), ease: 'back.out(1.2)', immediateRender: false,
+    transformOrigin: '50% 50%' }, F(116) + S);
+
+  // ---- EXIT (C = f122.5 + hold): fade, rise 12 px, right edge pulls in 3.5% (linear)
+  var ex = { p: 1 };
+  tl.to(bar, { opacity: 0, y: -H * 0.0094, duration: f(1.5), ease: 'none' }, C + S);
+  tl.fromTo(ex, { p: 1 }, { p: 0.965, duration: f(1.5), ease: 'none', immediateRender: false,
+    onUpdate: function () { bar.style.clipPath = clip(ex.p); } }, C + S);
+});
+</script>

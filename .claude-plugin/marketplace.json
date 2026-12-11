@@ -1,0 +1,8 @@
+{
+ "name": "effect-cloner-marketplace",
+ "description": "Effect Cloner: copy motion effects from reels and put them on your own clips.",
+ "owner": {"name": "Effect Cloner contributors"},
+ "plugins": [
+  {"name": "effect-cloner", "source": "./", "description": "Copy the motion effects from any reel you like, then put them on your clips in your brand.", "category": "media"}
+ ]
+}

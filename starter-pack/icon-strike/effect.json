@@ -1,0 +1,164 @@
+{
+ "id": "icon-strike",
+ "name": "Icon strike",
+ "what": "A row of app icons pops in at the top, a red marker line strikes through each one, the icons dim and drop to the bottom of the frame with gravity, and an italic word slides up where they were.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "overlay",
+ "tags": [
+  "overlay",
+  "icons",
+  "app-icons",
+  "strike",
+  "strikethrough",
+  "marker",
+  "gravity",
+  "drop",
+  "italic",
+  "word",
+  "list"
+ ],
+ "fps": 30,
+ "duration_s": 1.1,
+ "duration_from_params": "1.1 + hold",
+ "needs": [],
+ "trigger": {
+  "kind": "word",
+  "offset_s": -0.007,
+  "note": "In the reference the first icon fades in at f164, right on the word that names the icons (5.44 s, f163.2), and the strikes draw on the next key word (f178). The effect's t = 0 is original f163, so place it at the start of the word that names the icons. Use hold to push the strikes onto a later word."
+ },
+ "params": {
+  "icons": {
+   "type": "list",
+   "default": [],
+   "label": "Your own icon images (paths), left to right, up to 6. Empty = two neutral placeholder icons. Paths must be inside the render project, e.g. assets/..."
+  },
+  "labels": {
+   "type": "list",
+   "default": [
+    "App one",
+    "App two"
+   ],
+   "label": "Small name under each icon, left to right (empty string = no name)"
+  },
+  "word": {
+   "type": "string",
+   "default": "strike.",
+   "label": "Italic word that slides up after the icons fall"
+  },
+  "x": {
+   "type": "number",
+   "default": 0.1528,
+   "min": 0.05,
+   "max": 0.95,
+   "label": "Centre of the first icon (fraction of frame width)"
+  },
+  "y": {
+   "type": "number",
+   "default": 0.2031,
+   "min": 0.05,
+   "max": 0.8,
+   "label": "Centre of the icon row (fraction of frame height)"
+  },
+  "size": {
+   "type": "number",
+   "default": 0.1688,
+   "min": 0.06,
+   "max": 0.4,
+   "label": "Icon size (fraction of frame width)"
+  },
+  "gap": {
+   "type": "number",
+   "default": 0.2035,
+   "min": 0.05,
+   "max": 0.5,
+   "label": "Distance between icon centres (fraction of frame width)"
+  },
+  "corner": {
+   "type": "number",
+   "default": 0.225,
+   "min": 0,
+   "max": 0.5,
+   "label": "Icon corner radius (fraction of the icon size). 0 = use your images' own shape"
+  },
+  "floor": {
+   "type": "number",
+   "default": 0.9842,
+   "min": 0.6,
+   "max": 1.2,
+   "label": "Where the icon centres land (fraction of frame height). 1 = half under the bottom edge"
+  },
+  "word_x": {
+   "type": "number",
+   "default": 0.2028,
+   "min": 0,
+   "max": 0.9,
+   "label": "Left edge of the word's ink (fraction of frame width)"
+  },
+  "word_y": {
+   "type": "number",
+   "default": 0.1781,
+   "min": 0,
+   "max": 0.9,
+   "label": "Top of the word's ink (fraction of frame height)"
+  },
+  "word_size": {
+   "type": "number",
+   "default": 0.0562,
+   "min": 0.02,
+   "max": 0.2,
+   "label": "Word font size (fraction of frame height)"
+  },
+  "hold": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "unit": "s",
+   "label": "Extra time the icons sit at the top before the strikes draw"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-alert",
+   "original": "#c4263d",
+   "used_for": "red strike line"
+  },
+  {
+   "var": "--brand-surface",
+   "original": "#f2ebe4",
+   "used_for": "light leading stroke and the thin light edge around the red line"
+  },
+  {
+   "var": "--brand-text-inverse",
+   "original": "#fbf8ec",
+   "used_for": "italic word and icon names (names fall back to #fffef2)"
+  },
+  {
+   "var": "--brand-font-serif",
+   "original": "Playfair Display Italic (closest bundled match)",
+   "used_for": "italic word"
+  },
+  {
+   "var": "--brand-font-body",
+   "original": "Inter SemiBold (closest bundled match to the phone's icon-name font)",
+   "used_for": "icon names"
+  }
+ ],
+ "layers": [
+  "icon row: each icon is a rounded tile (your image) with its name under it",
+  "strike per icon: light stroke drawn first, red stroke drawn right behind it",
+  "italic word in a window that hides it below its baseline"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 52,
+  "metrics": 52,
+  "failed": []
+ },
+ "variants": []
+}

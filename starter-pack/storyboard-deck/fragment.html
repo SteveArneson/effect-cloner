@@ -1,0 +1,143 @@
+<style>
+  /* every size is a fraction of the frame: x and widths of W, y and heights of H (measured on the original, see spec.md) */
+  #{{UID}}-root { position: absolute; inset: 0; pointer-events: none; }
+  #{{UID}}-row { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  [data-fx="{{UID}}"] .sd-slot { position: absolute; width: 0; height: 0; }
+  [data-fx="{{UID}}"] .sd-card, [data-fx="{{UID}}"] .sd-pop, [data-fx="{{UID}}"] .sd-flip { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  [data-fx="{{UID}}"] .sd-box { position: absolute; box-sizing: border-box; overflow: hidden;
+    background: var(--brand-surface, #efebdf); border-radius: calc({{W}}px * 0.003);
+    box-shadow: 0 0 calc({{W}}px * 0.003) rgba(0, 0, 0, 0.28); }
+  /* front: picture, dark strip (label + timecode), caption */
+  [data-fx="{{UID}}"] .sd-img { position: absolute; left: 2.9%; right: 2.9%; top: 1.25%; height: 85.1%;
+    background-color: #39403b; background-size: cover; background-position: 50% 50%; }
+  [data-fx="{{UID}}"] .sd-strip { position: absolute; left: 2.9%; right: 2.9%; top: 87.1%; height: 3.5%;
+    background: var(--brand-primary, #253c2c); display: flex; align-items: center; justify-content: space-between;
+    box-sizing: border-box; padding: 0 4%; font-family: var(--brand-font-mono, "JetBrains Mono"), monospace;
+    font-size: calc({{H}}px * 0.0036); line-height: 1; color: #d9e3d6; white-space: nowrap; }
+  [data-fx="{{UID}}"] .sd-cap { position: absolute; left: 5%; right: 5%; top: 91.6%; height: 7.4%; overflow: hidden;
+    font-family: var(--brand-font-serif, "EB Garamond"), serif; font-style: italic;
+    font-size: calc({{H}}px * 0.0046); line-height: 1.15; color: var(--brand-text, #3b3a33); }
+  /* back (the deck): header bar, script title, note, button */
+  [data-fx="{{UID}}"] .sd-back { background: #f2eee2; border: calc({{W}}px * 0.003) solid #bdb8a9;
+    box-shadow: 0 0 calc({{W}}px * 0.003) rgba(0, 0, 0, 0.4); }
+  [data-fx="{{UID}}"] .sd-hdr { position: absolute; left: 0; right: 0; top: 0; height: 6%;
+    background: var(--brand-primary, #263f2e); display: flex; align-items: center; justify-content: space-between;
+    box-sizing: border-box; padding: 0 5%; font-family: var(--brand-font-mono, "JetBrains Mono"), monospace;
+    font-size: calc({{H}}px * 0.0036); line-height: 1; color: #d9e3d6; white-space: nowrap; overflow: hidden; }
+  [data-fx="{{UID}}"] .sd-title { position: absolute; left: 7%; right: 7%; top: 9.5%;
+    font-family: var(--brand-font-serif, "EB Garamond"), serif; font-style: italic;
+    font-size: calc({{H}}px * 0.0072); line-height: 1.1; color: #2d2c26; }
+  [data-fx="{{UID}}"] .sd-note { position: absolute; left: 7%; right: 7%; top: 24%;
+    font-family: var(--brand-font-serif, "EB Garamond"), serif; font-size: calc({{H}}px * 0.0046); line-height: 1.6; color: #3b3a33; }
+  [data-fx="{{UID}}"] .sd-btn { position: absolute; left: 7%; bottom: 4.5%; padding: 2.5% 6%;
+    border: calc({{H}}px * 0.0006) solid #b9b5a6; border-radius: 999px;
+    font-family: var(--brand-font-body, "Inter"), sans-serif; font-size: calc({{H}}px * 0.0036); color: #3b3a33; white-space: nowrap; }
+</style>
+<div id="{{UID}}-root" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}">
+  <div id="{{UID}}-row"></div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // t = 0 is original frame 124.5 (spec.md). F(n) = time of original frame n.
+  var W = U.W, H = U.H, f = U.f;
+  var F = function (n) { return f(n - 124.5); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var at = function (list, i, dflt) { return (list && list.length) ? list[i % list.length] : dflt; };
+
+  var imgs = (P.images && P.images.length) ? P.images : ['{{ASSET}}/card1.svg'];
+  var n = Math.max(1, Math.min(8, Math.round(P.count || imgs.length)));
+  var size = P.size;
+  var CW = 0.1425 * size * W, CH = 0.157 * size * H, PITCH = 0.1726 * size * W;
+  var RX = P.x * W, RY = P.y * H;
+  // slots left to right; the first item in the lists is dealt first and lands in the rightmost slot
+  var slotX = function (s) { return RX + (s - (n - 1) / 2) * PITCH; };
+  var deckX = slotX(0) + 0.004 * W, deckRot = -3;
+
+  // Long text shrinks to fit its slot (see title-card). Width is estimated from the character count, never measured, so
+  // every frame renders the same whatever font has loaded. Below the floor the text is cut with an ellipsis instead.
+  // fit() returns the (maybe cut) text and a style that sets the font size; `lines` is how many lines the slot holds.
+  function fit(str, em, perEm, room, lines, floor) {
+    str = String(str == null ? '' : str);
+    var k = str.length ? Math.min(1, room * lines * 0.9 / (str.length * perEm * em)) : 1;
+    if (k < floor) { k = floor; str = str.slice(0, Math.max(1, Math.floor(room * lines * 0.9 / (perEm * em * k)) - 1)).replace(/\s+$/, '') + '\u2026'; }
+    return { s: str, st: k < 1 ? ' style="font-size:' + (em * k).toFixed(3) + 'px"' : '' };
+  }
+  // one line holding a label at the left and a timecode at the right (the strip and the deck header), 0.6 em per mono letter
+  function pair(a, b, room) {
+    var em = H * 0.0036, n = a.length + b.length + 2, k = Math.min(1, room / (n * 0.6 * em));
+    if (k < 0.6) { k = 0.6; a = a.slice(0, Math.max(1, Math.floor(room / (0.6 * em * k)) - b.length - 3)).replace(/\s+$/, '') + '\u2026'; }
+    return { a: a, b: b, st: k < 1 ? ' style="font-size:' + (em * k).toFixed(3) + 'px"' : '' };
+  }
+  var row = U.$('row'), html = '';
+  function box(cls, inner) {
+    return '<div class="sd-box ' + cls + '" style="left:' + (-CW / 2) + 'px;top:' + (-CH / 2) + 'px;width:' + CW + 'px;height:' + CH + 'px">' + inner + '</div>';
+  }
+  // deck: one back per card, the next card to deal on top
+  for (var j = n - 1; j >= 0; j--) {
+    var hp = pair(String(at(P.labels, j, '')), String(at(P.timecodes, j, '')), CW * 0.9);
+    var ti = fit(at(P.scripts, j, ''), H * 0.0072, 0.42, CW * 0.86, 2, 0.6);       // title: 2 lines fit above the note
+    var no = fit(at(P.notes, j, ''), H * 0.0046, 0.42, CW * 0.86, 11, 0.6);        // note: about 11 lines fit above the button
+    var bt = fit(P.button, H * 0.0036, 0.55, CW * 0.7, 1, 0.6);
+    html += '<div class="sd-slot" id="{{UID}}-b' + j + '" style="left:' + deckX + 'px;top:' + RY + 'px">' +
+      box('sd-back', '<div class="sd-hdr"' + hp.st + '><span>' + esc(hp.a) + '</span><span>' + esc(hp.b) + '</span></div>' +
+        '<div class="sd-title"' + ti.st + '>' + esc(ti.s) + '</div><div class="sd-note"' + no.st + '>' + esc(no.s) + '</div>' +
+        '<div class="sd-btn"' + bt.st + '>' + esc(bt.s) + '</div>') + '</div>';
+  }
+  // fronts
+  for (j = 0; j < n; j++) {
+    var s = n - 1 - j;
+    var sp = pair(String(at(P.labels, j, '')), String(at(P.timecodes, j, '')), CW * 0.942 * 0.92);
+    var ca = fit(at(P.captions, j, ''), H * 0.0046, 0.42, CW * 0.9, 2, 0.6);        // caption: 2 lines fit under the strip
+    html += '<div class="sd-slot" id="{{UID}}-c' + j + '" style="left:' + slotX(s) + 'px;top:' + RY + 'px;visibility:hidden">' +
+      '<div class="sd-card"><div class="sd-pop"><div class="sd-flip">' +
+      box('sd-front', '<div class="sd-img" style="background-image:url(\'' + esc(at(imgs, j, '')) + '\')"></div>' +
+        '<div class="sd-strip"' + sp.st + '><span>' + esc(sp.a) + '</span><span>' + esc(sp.b) + '</span></div>' +
+        '<div class="sd-cap"' + ca.st + '>' + esc(ca.s) + '</div>') + '</div></div></div></div>';
+  }
+  row.innerHTML = html;
+  var q = function (el, sel) { return el.querySelector(sel); };
+
+  // DECK slides in from the left edge (power4.out f126.25 -> f130.5), tilted -3 deg
+  var backs = [];
+  for (j = 0; j < n; j++) backs.push(U.$('b' + j));
+  tl.set(backs, { rotation: deckRot }, 0);
+  tl.fromTo(backs, { x: -(deckX + CW / 2) }, { x: 0, duration: F(130.5) - F(126.25), ease: 'power4.out', immediateRender: true }, F(126.25));
+
+  // DEAL: cards 0..n-2 fly from the deck to their slots, the last one flips in place on the deck.
+  // Card times are relative to its edge-on frame D (f127, f130, f133, f136 in the original).
+  var span = 9, gap = n > 2 ? span / (n - 2) : 0;
+  for (j = 0; j < n; j++) {
+    var c = U.$('c' + j), card = q(c, '.sd-card'), pop = q(c, '.sd-pop'), flip = q(c, '.sd-flip');
+    if (j < n - 1) {
+      var D = 127 + j * gap, dx = deckX - slotX(n - 1 - j);
+      // the top back slides out a little before it turns: 0.019 W, 0.015 W, 0.007 W for the 2nd, 3rd, 4th deal (less each time)
+      var nud = n > 2 ? 0.019 - 0.012 * (j - 1) / Math.max(1, n - 3) : 0.019;
+      if (j > 0) tl.fromTo(backs[j], { x: 0 }, { x: nud * W, duration: f(0.5), ease: 'none', immediateRender: false }, F(D - 1.5));
+      tl.set(backs[j], { visibility: 'hidden' }, F(D - 0.5));
+      tl.set(c, { visibility: 'visible' }, F(D - 0.5));
+      tl.fromTo(card, { x: dx }, { x: 0, duration: f(6), ease: 'power3.out', immediateRender: true }, F(D - 1));
+      tl.fromTo(card, { rotation: 12 }, { rotation: -1, duration: f(3.75), ease: 'power3.inOut', immediateRender: true }, F(D - 0.25));
+      tl.to(card, { rotation: 0, duration: f(1), ease: 'none' }, F(D + 4));
+      tl.fromTo(card, { scale: 1.04 }, { scale: 1, duration: f(3), ease: 'sine.in', immediateRender: true }, F(D + 1.5));
+      tl.fromTo(flip, { scaleX: 0.001 }, { scaleX: 1, duration: f(5.25), ease: 'expo.inOut', immediateRender: true }, F(D - 2));
+    } else {
+      // last card: the deck's top card turns over where it lies and pops up (origin near its bottom left), then drops into place
+      tl.set(backs[j], { visibility: 'hidden' }, F(142.5));
+      tl.set(c, { visibility: 'visible' }, F(142.5));
+      tl.set(pop, { transformOrigin: (-0.3 * CW) + 'px ' + (0.5 * CH) + 'px' }, 0);   // 20% in from the card's left, on its bottom edge
+      tl.fromTo(pop, { scale: 1 }, { scale: 1.23, duration: F(144) - F(142.25), ease: 'power2.out', immediateRender: true }, F(142.25));
+      tl.fromTo(flip, { scaleX: 0.7 }, { scaleX: 1, duration: F(144) - F(142.5), ease: 'power2.out', immediateRender: true }, F(142.5));
+      tl.to(pop, { scale: 1, duration: F(147) - F(145.75), ease: 'power2.in' }, F(145.75));
+    }
+  }
+  // the row gives a small bump as the last card lands (scale about the row centre)
+  tl.set(row, { transformOrigin: RX + 'px ' + RY + 'px' }, 0);
+  tl.to(row, { scale: 1.016, duration: f(1), ease: 'power1.out' }, F(147));
+  tl.to(row, { scale: 1, duration: f(3), ease: 'sine.inOut' }, F(149));
+
+  // EXIT: the whole row drops off the bottom (power3.in), gone at f161
+  var E = F(147) + Math.max(0, P.hold);            // f157 with the default hold (0.3333 s)
+  tl.to(row, { y: 0.8 * H, duration: f(4.25), ease: 'power3.in' }, E);
+  tl.set(row, { visibility: 'hidden' }, E + f(4));
+});
+</script>

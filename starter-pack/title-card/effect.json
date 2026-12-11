@@ -1,0 +1,158 @@
+{
+ "id": "title-card",
+ "name": "Title card",
+ "what": "A hard cut to a flat dark green card with a small running timecode, where a big serif first line rises up through a mask, then a second line rises under it and a short gold underline grows out from its centre.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "overlay",
+ "tags": [
+  "overlay",
+  "title",
+  "title-card",
+  "chapter",
+  "kinetic-type",
+  "text",
+  "mask-reveal",
+  "rise",
+  "timecode",
+  "underline",
+  "two-line",
+  "full-frame"
+ ],
+ "fps": 30,
+ "duration_s": 0.6333,
+ "duration_from_params": "card_at + tail",
+ "needs": [],
+ "trigger": {
+  "kind": "word",
+  "offset_s": 0.56,
+  "note": "In the reference the card cuts in 0.56 s after the whisper start of the first word (f391) and line 1 starts rising at f409.75 (a whoosh hit at f411). Line 2 starts rising 0.17 s after the start of the second word (f415). Set card_at to the gap between the two words plus about 0.12 s."
+ },
+ "params": {
+  "line1": {
+   "type": "string",
+   "default": "TITLE",
+   "label": "First (top) line"
+  },
+  "line2": {
+   "type": "string",
+   "default": "CARD",
+   "label": "Second line"
+  },
+  "timecode": {
+   "type": "string",
+   "default": "00:00:14:09",
+   "label": "Running timecode at the first frame (HH:MM:SS:FF, counts up one frame per frame; empty hides it; any other text shows as-is)"
+  },
+  "underline": {
+   "type": "bool",
+   "default": true,
+   "label": "Show the short underline under line 2"
+  },
+  "cx": {
+   "type": "number",
+   "default": 0.5,
+   "min": 0.1,
+   "max": 0.9,
+   "label": "Centre of the text column (fraction of frame width; 0.5 centres it)"
+  },
+  "y": {
+   "type": "number",
+   "default": 0.2828,
+   "min": 0.05,
+   "max": 0.7,
+   "label": "Top of line 1's capitals (fraction of frame height)"
+  },
+  "size": {
+   "type": "number",
+   "default": 0.0875,
+   "min": 0.03,
+   "max": 0.2,
+   "label": "Capital height of the big lines (fraction of frame height); the timecode, gaps and underline scale with it"
+  },
+  "rise": {
+   "type": "number",
+   "default": 1.4857,
+   "min": 1.25,
+   "max": 4,
+   "label": "How far each line rises through its mask (in capital heights)"
+  },
+  "rise_s": {
+   "type": "number",
+   "default": 0.1583,
+   "min": 0.05,
+   "max": 1,
+   "unit": "s",
+   "label": "How long each rise takes"
+  },
+  "title_at": {
+   "type": "number",
+   "default": 0.0583,
+   "min": 0,
+   "max": 3,
+   "unit": "s",
+   "label": "When line 1 starts rising, after the cut"
+  },
+  "card_at": {
+   "type": "number",
+   "default": 0.3917,
+   "min": 0.1,
+   "max": 5,
+   "unit": "s",
+   "label": "When line 2 starts rising, after the cut (the underline follows 0.04 s later)"
+  },
+  "tail": {
+   "type": "number",
+   "default": 0.2416,
+   "min": 0.18,
+   "max": 10,
+   "unit": "s",
+   "label": "How long the card stays after line 2 starts rising"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-primary",
+   "original": "#173626",
+   "used_for": "the full-frame card"
+  },
+  {
+   "var": "--brand-surface",
+   "original": "#f0f5ea",
+   "used_for": "the two big lines"
+  },
+  {
+   "var": "--brand-accent",
+   "original": "#afa97b",
+   "used_for": "timecode and underline (reads as about #b0b689 / #bdbf97 after the render)"
+  },
+  {
+   "var": "--brand-font-serif",
+   "original": "EB Garamond 400, squeezed to 68% width (closest bundled match to the original condensed serif)",
+   "used_for": "the two big lines"
+  },
+  {
+   "var": "--brand-font-mono",
+   "original": "JetBrains Mono (closest bundled match to the original mono)",
+   "used_for": "timecode"
+  }
+ ],
+ "layers": [
+  "flat full-frame card (brand primary), hard cut in and out",
+  "small gold running timecode",
+  "line 1: big cream serif, rises through a mask whose bottom edge sits just under its final baseline",
+  "line 2: same, one line lower, 10 frames later",
+  "short gold underline that grows out from its centre"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 36,
+  "metrics": 36,
+  "failed": []
+ },
+ "variants": []
+}

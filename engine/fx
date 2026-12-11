@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# One door into the engine:  fx <tool> [args]   e.g.  fx apply --clip talk.mov --effect title-card --at 2
+# Tools: doctor setup py fetch transcribe scan compare library gallery apply render matte serve
+# Runs Python tools with the private Python in ~/.effect-cloner (made by setup), so it works from any folder.
+ENGINE="$(cd "$(dirname "$0")" && pwd)"
+HOME_DIR="${EFFECT_CLONER_HOME:-$HOME/.effect-cloner}"
+export EFFECT_CLONER_ENGINE="$ENGINE"
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+t="${1:-}"; shift || true
+PY="$HOME_DIR/venv/bin/python"
+case "$t" in
+  ""|-h|--help) sed -n 2,4p "$0"; exit 0 ;;
+  doctor) exec bash "$ENGINE/doctor.sh" "$@" ;;
+  py) [ -x "$PY" ] || { echo "fx: run /effects-setup first." >&2; exit 3; }; exec "$PY" "$@" ;;
+esac
+[ -f "$ENGINE/scripts/$t.py" ] || { echo "fx: no tool called '$t'. Tools: doctor setup fetch transcribe scan compare library gallery apply render matte serve" >&2; exit 2; }
+[ -x "$PY" ] || { echo "fx: the private Python isn't set up yet. Run /effects-setup first." >&2; exit 3; }
+exec "$PY" "$ENGINE/scripts/$t.py" "$@"

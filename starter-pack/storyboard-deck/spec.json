@@ -1,0 +1,53 @@
+{
+ "effect": "storyboard-deck",
+ "fps": 30,
+ "frames": {"start": 126, "end": 160, "t0": 124.5, "refs": [126, 127, 160, 161]},
+ "trigger": {"kind": "word", "word": "storyboard", "word_start_s": 4.24, "offset_s": -0.03, "reuse_offset_s": -0.09, "refs": [126, 127]},
+ "sound": {"cue": null, "note": "speech only, audio hits in the window are 1.0 to 2.1", "refs": [128, 132, 140, 146, 153]},
+ "keyframes": [
+  {"what": "deck right edge x", "f0": 126.25, "f1": 130.5, "v0": 0.0, "v1": 0.185, "ease": "power4.out", "rmse": 0.0018, "refs": [127, 128, 130]},
+  {"what": "deck top card nudge x (2nd, 3rd, 4th deal)", "rel_f0": -1.5, "rel_f1": -1.0, "v0": 0.0, "v1": [0.019, 0.015, 0.007], "ease": "none", "refs": [129, 132, 135]},
+  {"what": "flying card visible (relative to its edge-on frame D)", "rel_f": -0.5, "D": [127, 130, 133, 136], "refs": [127, 130, 133, 136]},
+  {"what": "flying card x share of deck-to-slot", "rel_f0": -1, "rel_f1": 5, "v0": 0, "v1": 1, "ease": "power3.out", "rmse": 0.0032, "refs": [128, 131, 134, 137]},
+  {"what": "flying card visible width ratio", "rel_f0": -2, "rel_f1": 3.25, "v0": 0, "v1": 1, "ease": "expo.inOut", "rmse": 0.0065, "refs": [128, 131, 134, 137]},
+  {"what": "flying card tilt deg", "rel_f0": -0.25, "rel_f1": 3.5, "v0": 12, "v1": -1, "ease": "power3.inOut", "rmse": 0.05, "refs": [129, 132, 135, 138]},
+  {"what": "flying card tilt deg", "rel_f0": 4, "rel_f1": 5, "v0": -1, "v1": 0, "ease": "none", "refs": [131, 132, 141, 142]},
+  {"what": "flying card scale", "rel_f0": 1.5, "rel_f1": 4.5, "v0": 1.04, "v1": 1.0, "ease": "sine.in", "rmse": 0.0051, "refs": [129, 130, 131, 132]},
+  {"what": "last card visible, deck hidden", "f": 142.5, "refs": [142, 143]},
+  {"what": "last card scale (origin 20% 100%)", "f0": 142.25, "f1": 144, "v0": 1.0, "v1": 1.23, "ease": "power2.out", "refs": [143, 144]},
+  {"what": "last card width ratio", "f0": 142.5, "f1": 144, "v0": 0.7, "v1": 1.0, "ease": "power2.out", "refs": [143, 144]},
+  {"what": "last card scale", "f0": 145.75, "f1": 147, "v0": 1.23, "v1": 1.0, "ease": "power2.in", "refs": [146, 147]},
+  {"what": "row scale bump", "f0": 147, "f1": 148, "v0": 1.0, "v1": 1.016, "ease": "power1.out", "refs": [147, 148]},
+  {"what": "row scale bump", "f0": 149, "f1": 152, "v0": 1.016, "v1": 1.0, "ease": "sine.inOut", "refs": [149, 150, 152]},
+  {"what": "row drop y", "f0": 157, "f1": 161.25, "v0": 0.0, "v1": 0.8, "ease": "power3.in", "rmse": 0.0009, "note": "ease past f160 inferred", "refs": [158, 159, 160, 161]}
+ ],
+ "layers": [
+  {"order": 1, "what": "footage, untouched", "refs": [150]},
+  {"order": 2, "what": "deck of card backs on the leftmost slot, tilt -3 deg", "refs": [140]},
+  {"order": 3, "what": "card fronts, later cards on top", "refs": [137, 143]}
+ ],
+ "geometry": {
+  "slots_x": {"values": [0.111, 0.283, 0.456, 0.628, 0.801], "pitch_w": 0.1726, "centre_x": 0.4558, "refs": [152, 155]},
+  "row_y": {"value": 0.684, "refs": [155]},
+  "card": {"w_w": 0.1425, "h_h": 0.157, "refs": [150, 155]},
+  "picture": {"inset_x_pct": 2.9, "top_pct": 1.25, "h_pct": 85.1, "refs": [150]},
+  "strip": {"top_pct": 87.1, "h_pct": 3.5, "refs": [150]},
+  "deck": {"x0": 0.046, "x1": 0.185, "tilt_deg": -3, "header_h_pct": 6, "refs": [130, 140, 142]},
+  "edge_on_x": {"values": {"127": 0.409, "130": 0.392, "133": 0.297, "136": 0.204}, "note": "by eye on zoomed crops", "refs": [127, 130, 133, 136]}
+ },
+ "colors": {
+  "card_paper": {"hex": "#efebdf", "refs": [150]},
+  "deck_paper": {"hex": "#f2eee2", "refs": [140]},
+  "strip": {"hex": "#253c2c", "refs": [150]},
+  "deck_header": {"hex": "#263f2e", "refs": [140]},
+  "caption_ink": {"hex": "#3b3a33", "confidence": "inferred", "refs": [150]}
+ },
+ "font": {"caption": "EB Garamond italic", "labels": "JetBrains Mono", "confidence": "inferred", "refs": [140, 150]},
+ "brand_slots": [
+  {"var": "--brand-surface", "original": "#efebdf", "refs": [150]},
+  {"var": "--brand-primary", "original": "#253c2c", "refs": [140, 150]},
+  {"var": "--brand-text", "original": "#3b3a33", "refs": [150]},
+  {"var": "--brand-font-serif", "original": "EB Garamond italic", "refs": [140, 150]},
+  {"var": "--brand-font-mono", "original": "JetBrains Mono", "refs": [150]}
+ ]
+}

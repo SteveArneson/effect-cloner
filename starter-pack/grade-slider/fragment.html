@@ -1,0 +1,64 @@
+<style>
+  #{{UID}}-before, #{{UID}}-after, #{{UID}}-ui { position: absolute; inset: 0; pointer-events: none; }
+  #{{UID}}-mover { position: absolute; left: 0; top: 0; width: 0; height: 100%; will-change: transform; }
+  #{{UID}}-line { position: absolute; top: 0; bottom: 0; left: calc({{W}}px * -0.0021); width: calc({{W}}px * 0.0042);
+    background: var(--brand-surface, #f2efe2); }
+  #{{UID}}-handle { position: absolute; left: calc({{W}}px * -0.03585); top: calc({{H}}px * {{P.handle_y}} - {{W}}px * 0.03585);
+    width: calc({{W}}px * 0.0717); height: calc({{W}}px * 0.0717); box-sizing: border-box; border-radius: 50%;
+    background: var(--brand-primary, #1c3423); border: calc({{W}}px * 0.0028) solid var(--brand-surface, #efe9d8);
+    display: flex; align-items: center; justify-content: center; }
+  #{{UID}}-handle svg { width: 46%; height: 46%; display: block; }
+  #{{UID}}-handle path { fill: none; stroke: var(--brand-accent, #cfe8da); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  [data-fx="{{UID}}"] .pill { position: absolute; top: calc({{H}}px * ({{P.handle_y}} - 0.007)); height: calc({{H}}px * 0.024);
+    box-sizing: border-box; padding: 0 calc({{W}}px * 0.0155) 0 calc({{W}}px * 0.0175); border-radius: calc({{W}}px * 0.0055);
+    background: rgba(36, 36, 32, 0.68); color: var(--brand-surface, #ece9dc);
+    font: 500 calc({{H}}px * 0.0138)/calc({{H}}px * 0.024) var(--brand-font-mono, "JetBrains Mono"), monospace;
+    letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; opacity: 0; }
+  #{{UID}}-lb { right: calc({{W}}px * (1 - {{P.split_x}} + 0.0496)); }
+  #{{UID}}-la { left: calc({{W}}px * ({{P.split_x}} + 0.0574)); }
+</style>
+<video id="{{UID}}-graded" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}"
+  data-track-index="{{TRACK0}}" muted playsinline data-color-grading='{{P.grade}}'
+  style="clip-path: polygon({{W}}px 0px, {{W}}px 0px, {{W}}px {{H}}px, {{W}}px {{H}}px)"></video>
+<div id="{{UID}}-before" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK1}}">
+  <div class="pill" id="{{UID}}-lb">{{P.label_before}}</div>
+</div>
+<div id="{{UID}}-after" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK2}}">
+  <div class="pill" id="{{UID}}-la">{{P.label_after}}</div>
+</div>
+<div id="{{UID}}-ui" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK3}}">
+  <div id="{{UID}}-mover">
+    <div id="{{UID}}-line"></div>
+    <div id="{{UID}}-handle"><svg viewBox="0 0 24 24"><path d="M9.5 6.5 4 12l5.5 5.5"/><path d="M14.5 6.5 20 12l-5.5 5.5"/></svg></div>
+  </div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // Timings measured on the original at 30 fps (spec.md). t = 0 is the frame before the line enters.
+  var W = U.W, H = U.H, f = U.f;
+  var rest = P.split_x, drift = P.drift, out = -0.0173;
+  var afterPoly = function (x) { x = x * W; return 'polygon(' + x + 'px 0px, ' + W + 'px 0px, ' + W + 'px ' + H + 'px, ' + x + 'px ' + H + 'px)'; };
+  var beforePoly = function (x) { x = x * W; return 'polygon(0px 0px, ' + x + 'px 0px, ' + x + 'px ' + H + 'px, 0px ' + H + 'px)'; };
+  var graded = U.$('graded'), after = U.$('after'), before = U.$('before'), mover = U.$('mover');
+  // move the split: the line, the graded layer, and both label layers follow one path
+  function seg(t, d, x0, x1, ease) {
+    tl.fromTo(mover, { x: x0 * W }, { x: x1 * W, duration: d, ease: ease, immediateRender: t === 0 }, t);
+    tl.fromTo(graded, { clipPath: afterPoly(x0) }, { clipPath: afterPoly(x1), duration: d, ease: ease, immediateRender: t === 0 }, t);
+    tl.fromTo(after, { clipPath: afterPoly(x0) }, { clipPath: afterPoly(x1), duration: d, ease: ease, immediateRender: t === 0 }, t);
+    tl.fromTo(before, { clipPath: beforePoly(x0) }, { clipPath: beforePoly(x1), duration: d, ease: ease, immediateRender: t === 0 }, t);
+  }
+  // F(n) = time of original frame n (the effect starts at original frame 301.75)
+  var F = function (n) { return f(n - 301.75); };
+  var hold = P.hold, over = rest + P.overshoot;
+  var exitStart = F(308) + hold + f(1), exitDur = f(3.75), exitEnd = exitStart + exitDur;
+  seg(0, F(304.75), 1.0, over, 'sine.out');                      // f301.75 -> f304.75 slide in past the rest point
+  seg(F(305.5), f(1.5), over, rest, 'power1.out');               // f305.5 -> f307 settle back
+  seg(F(308), hold, rest, rest + drift, 'none');                 // f308 -> f319.5 slow creep left
+  seg(exitStart, exitDur, rest + drift, out, 'sine.in');         // f320.5 -> f324.25 off the left edge
+  tl.set(mover, { opacity: 0 }, exitEnd + f(0.25));
+  // labels: BEFORE lives on the original side, AFTER on the graded side (each clipped by its layer)
+  tl.fromTo(U.$('lb'), { opacity: 0 }, { opacity: 1, duration: f(1.5), ease: 'none' }, F(306.93));
+  tl.fromTo(U.$('la'), { opacity: 0 }, { opacity: 1, duration: f(1.55), ease: 'none' }, F(307.75));
+  tl.to(U.$('la'), { opacity: 0, duration: f(2.2), ease: 'none' }, exitEnd + f(0.55));
+});
+</script>

@@ -1,0 +1,71 @@
+<style>
+  /* --s = cap height of the big lines. Every other size and gap is a multiple of it (measured on the original, spec.md) */
+  [data-fx="{{UID}}"] { --s: calc({{H}}px * {{P.size}}); --y: calc({{H}}px * {{P.y}}); --cx: calc({{W}}px * {{P.cx}}); }
+  #{{UID}}-bg { position: absolute; inset: 0; background: var(--brand-primary, #173626); }
+  #{{UID}}-wrap { position: absolute; inset: 0; pointer-events: none; }
+  /* a line = a full-width box centred on cx whose bottom edge is the mask; nothing is clipped at the top */
+  [data-fx="{{UID}}"] .line { position: absolute; top: 0; left: calc(var(--cx) - {{W}}px); width: calc({{W}}px * 2); overflow: hidden; }
+  #{{UID}}-l1 { height: calc(var(--y) + var(--s) * 1.2229); }
+  #{{UID}}-l2 { height: calc(var(--y) + var(--s) * 2.5806); }
+  [data-fx="{{UID}}"] .line span { position: absolute; left: 0; right: 0; text-align: center; white-space: pre;
+    font-family: var(--brand-font-serif, "EB Garamond"), serif; font-weight: 400; line-height: 1;
+    font-size: calc(var(--s) * 1.426); letter-spacing: 0.06em; color: var(--brand-surface, #f0f5ea); }
+  #{{UID}}-t1 { top: calc(var(--y) - var(--s) * 0.2282); }
+  #{{UID}}-t2 { top: calc(var(--y) + var(--s) * 1.3577 - var(--s) * 0.2282); }
+  [data-fx="{{UID}}"] .line i { display: inline-block; font-style: normal; padding-left: 0.06em; transform: scaleX(0.68); transform-origin: 50% 50%; }
+  #{{UID}}-tc { position: absolute; left: calc(var(--cx) - {{W}}px); width: calc({{W}}px * 2); text-align: center; white-space: pre;
+    top: calc(var(--y) - var(--s) * 0.5623 - var(--s) * 0.0217); line-height: 1;
+    font: 400 calc(var(--s) * 0.183)/1 var(--brand-font-mono, "JetBrains Mono"), monospace; letter-spacing: 0.19em;
+    text-indent: 0.19em; color: var(--brand-accent, #afa97b); }
+  #{{UID}}-rule { position: absolute; left: calc(var(--cx) - var(--s) * 0.4199); width: calc(var(--s) * 0.8925);
+    top: calc(var(--y) + var(--s) * 2.7909 - var(--s) * 0.0085); height: calc(var(--s) * 0.017);
+    background: var(--brand-accent, #afa97b); transform: scaleX(0); transform-origin: 50% 50%; }
+</style>
+<div id="{{UID}}-bg" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}"></div>
+<div id="{{UID}}-wrap" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK1}}">
+  <div id="{{UID}}-tc"></div>
+  <div class="line" id="{{UID}}-l1"><span id="{{UID}}-t1"><i>{{P.line1}}</i></span></div>
+  <div class="line" id="{{UID}}-l2"><span id="{{UID}}-t2"><i>{{P.line2}}</i></span></div>
+  <div id="{{UID}}-rule"></div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // Measured on the original at 30 fps (spec.md). t = 0 is original f408 (the hard cut to the card).
+  var H = U.H, f = U.f, s = H * P.size;
+  var t1 = U.$('t1'), t2 = U.$('t2'), rule = U.$('rule'), tc = U.$('tc');
+  // 0. Long titles shrink to fit the frame. Width is estimated from the character count (not measured), so every
+  //    frame renders the same whatever font has loaded. ~0.5 em per condensed capital, 90% of the room either side of cx.
+  var room = 2 * Math.min(P.cx, 1 - P.cx) * U.W * 0.9, em = s * 1.426;
+  [[t1, P.line1], [t2, P.line2]].forEach(function (pair) {
+    var n = String(pair[1] || '').length, k = n ? Math.min(1, room / (n * 0.5 * em)) : 1;
+    if (k < 1) {
+      var i = pair[0].querySelector('i');
+      pair[0].style.left = '-300%'; pair[0].style.right = '-300%';   // wide box, same centre, so long text can't push off-centre
+      i.style.transformOrigin = '50% 80%'; i.style.transform = 'scale(' + (0.68 * k) + ',' + k + ')';
+    }
+  });
+  // 1. Timecode: HH:MM:SS:FF counting up one frame per video frame from P.timecode. Drawn by a setter (no callbacks).
+  var m = /^(\d+):(\d+):(\d+):(\d+)$/.exec(String(P.timecode || '').trim()), base = 0;
+  if (m) base = ((+m[1] * 60 + +m[2]) * 60 + +m[3]) * U.fps + +m[4];
+  function pad(v) { return (v < 10 ? '0' : '') + v; }
+  function draw(fr) {
+    if (!m) { tc.textContent = P.timecode || ''; return; }
+    var n = base + Math.floor(fr + 1e-4), ff = n % U.fps, ss = Math.floor(n / U.fps);
+    tc.textContent = pad(Math.floor(ss / 3600)) + ':' + pad(Math.floor(ss / 60) % 60) + ':' + pad(ss % 60) + ':' + pad(ff);
+  }
+  var clock = { _f: 0 };
+  Object.defineProperty(clock, 'fr', { get: function () { return this._f; }, set: function (v) { this._f = v; draw(v); } });
+  var D = Math.max(f(19), P.card_at + P.tail), nF = D * U.fps;
+  tl.fromTo(clock, { fr: 0 }, { fr: nF + 1, duration: D + f(1), ease: 'none', immediateRender: true }, 0);
+  draw(0);
+  // 2. Line 1 rises up through its mask: power2.out over 4.75 frames (orig f409.75 -> f414.5)
+  var rise = P.rise * s, rs = P.rise_s;
+  tl.fromTo(t1, { y: rise }, { y: 0, duration: rs, ease: 'power2.out', immediateRender: true }, P.title_at);
+  // 3. Line 2: the same move, 10 frames later (orig f419.75 -> f424.5)
+  tl.fromTo(t2, { y: rise }, { y: 0, duration: rs, ease: 'power2.out', immediateRender: true }, P.card_at);
+  // 4. Underline grows out from its centre: power3.out over 4 frames, 1.15 frames after line 2 starts (orig f420.9 -> f424.9)
+  if (P.underline) {
+    tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: f(4), ease: 'power3.out', immediateRender: true }, P.card_at + f(1.15));
+  }
+});
+</script>

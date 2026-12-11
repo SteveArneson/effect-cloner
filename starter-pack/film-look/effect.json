@@ -1,0 +1,160 @@
+{
+ "id": "film-look",
+ "name": "Film look",
+ "what": "A thin bright line runs down the frame and leaves a warm, contrasty film grade behind it, with a dark vignette, faint grain, a slow gate weave and one small zoom jolt.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "treatment",
+ "tags": [
+  "treatment",
+  "color-grade",
+  "film",
+  "vintage",
+  "vignette",
+  "grain",
+  "wipe",
+  "gate-weave"
+ ],
+ "fps": 30,
+ "duration_s": 1.1,
+ "duration_from_params": "wipe + hold",
+ "needs": [
+  "video"
+ ],
+ "trigger": {
+  "kind": "word",
+  "offset_s": 0.02,
+  "note": "In the reference the wipe starts at f375, 0.02 s after the start of the key word (f374). The look holds until the cut to the next shot."
+ },
+ "params": {
+  "wipe": {
+   "type": "number",
+   "default": 0.2333,
+   "min": 0.0333,
+   "max": 2,
+   "unit": "s",
+   "label": "How long the line takes to run from the top to the bottom"
+  },
+  "wipe_ease": {
+   "type": "string",
+   "default": "power1.inOut",
+   "label": "GSAP ease of the line run"
+  },
+  "hold": {
+   "type": "number",
+   "default": 0.8667,
+   "min": 0,
+   "max": 30,
+   "unit": "s",
+   "label": "How long the look stays after the line has left (then it cuts off)"
+  },
+  "line": {
+   "type": "boolean",
+   "default": true,
+   "label": "Show the bright wipe line"
+  },
+  "line_thickness": {
+   "type": "number",
+   "default": 0.0031,
+   "min": 0.001,
+   "max": 0.02,
+   "label": "Line thickness (fraction of frame height)"
+  },
+  "vignette": {
+   "type": "number",
+   "default": 0.45,
+   "min": 0,
+   "max": 1,
+   "label": "Vignette darkness in the corners (0 = none, 1 = black)"
+  },
+  "vignette_start": {
+   "type": "number",
+   "default": 0.81,
+   "min": 0,
+   "max": 1.4,
+   "label": "Where the vignette starts (1 = the middle of each frame edge)"
+  },
+  "zoom": {
+   "type": "number",
+   "default": 1.005,
+   "min": 1,
+   "max": 1.2,
+   "label": "Base zoom of the graded picture"
+  },
+  "weave": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 5,
+   "label": "Gate weave strength (1 = as measured: about 0.4% zoom, 0.25% sideways, 0.12 degrees)"
+  },
+  "seed": {
+   "type": "number",
+   "default": 7,
+   "min": 0,
+   "max": 1000,
+   "label": "Weave pattern seed"
+  },
+  "bump": {
+   "type": "number",
+   "default": 1.04,
+   "min": 1,
+   "max": 1.3,
+   "label": "Zoom jolt peak (1 = no jolt)"
+  },
+  "bump_at": {
+   "type": "number",
+   "default": 0.5,
+   "min": 0,
+   "max": 30,
+   "unit": "s",
+   "label": "When the zoom jolt hits (from the effect start)"
+  },
+  "bump_dur": {
+   "type": "number",
+   "default": 0.3333,
+   "min": 0.0333,
+   "max": 3,
+   "unit": "s",
+   "label": "How long the jolt takes to settle (power4.out)"
+  },
+  "grade": {
+   "type": "json",
+   "default": {
+    "intensity": 1,
+    "lut": {
+     "src": "{{ASSET}}/film-look.cube",
+     "intensity": 1
+    },
+    "details": {
+     "grain": 0.3,
+     "grainSize": 1.0
+    }
+   },
+   "label": "HyperFrames color grading payload for the look. Default: warm contrast LUT measured from the original plus coarse grain (grain 0.3, size 1.0, an estimate from a compressed source). Any preset or LUT works."
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-surface",
+   "original": "#f0e5cf",
+   "used_for": "wipe line"
+  }
+ ],
+ "layers": [
+  "graded copy of the clip (LUT + grain, weave and zoom jolt, clipped above the line)",
+  "vignette (radial darkening, clipped above the line)",
+  "wipe line"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 40,
+  "metrics": 40,
+  "failed": []
+ },
+ "variants": []
+}

@@ -1,0 +1,23 @@
+{
+ "name": "Example brand",
+ "colors": {
+  "primary": "#1f2a44",
+  "secondary": "#3b5b92",
+  "accent": "#ffcc33",
+  "surface": "#f7f5ef",
+  "text": "#111111",
+  "text-inverse": "#ffffff",
+  "muted": "#8a8a8a",
+  "alert": "#e5484d"
+ },
+ "fonts": {
+  "heading": "Montserrat",
+  "display": "League Gothic",
+  "serif": "EB Garamond",
+  "body": "Inter",
+  "mono": "JetBrains Mono"
+ },
+ "font_files": [],
+ "logo": null,
+ "_notes": "Every key is optional. A missing key keeps the effect's original look for that slot. Fonts: any HyperFrames bundled font by name, or add {\"family\": \"My Font\", \"src\": \"fonts/MyFont.woff2\"} to font_files. logo: a path relative to this file."
+}

@@ -1,0 +1,459 @@
+{
+ "effect": "film-look",
+ "pass": true,
+ "round": 3,
+ "orig_frames": [
+  375,
+  407
+ ],
+ "timing": {
+  "fit": "wipe line y 0 -> 1 power1.inOut f375.0 -> f382.0 (rmse 0.00015) | look on above the line | zoom jolt 1.040 at f390, power4.out to 1.005 by f400 | look holds to f407, cut at f408"
+ },
+ "summary": {
+  "metrics": 40,
+  "passed": 40,
+  "failed": []
+ },
+ "metrics": [
+  {
+   "name": "wipe line y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0004,
+   "mean": 0.0002,
+   "frames": 7,
+   "note": "centre of the bright rows that span the frame (left 64%)"
+  },
+  {
+   "name": "wipe line appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "wipe line leaves (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "wipe line thickness",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0008,
+   "mean": 0.0004,
+   "frames": 6,
+   "note": "rows above half the peak cover (f382 is cut by the frame edge)"
+  },
+  {
+   "name": "wipe line colour (f377-f381 median)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.4387,
+   "mean": 0.4387,
+   "frames": 1,
+   "note": "orig #f0e4cd, rebuild #eee2cb"
+  },
+  {
+   "name": "ceiling top colour per frame",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 1.7425,
+   "mean": 0.9324,
+   "frames": 36,
+   "note": "static background patch, median colour; f408 is the next shot (skipped)"
+  },
+  {
+   "name": "ceiling left colour per frame",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 3.8131,
+   "mean": 1.2635,
+   "frames": 36,
+   "note": "static background patch, median colour; f408 is the next shot (skipped)"
+  },
+  {
+   "name": "ceiling centre colour per frame",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 2.3973,
+   "mean": 1.1046,
+   "frames": 36,
+   "note": "static background patch, median colour; f408 is the next shot (skipped)"
+  },
+  {
+   "name": "left wall colour per frame",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 1.3723,
+   "mean": 0.795,
+   "frames": 36,
+   "note": "static background patch, median colour; f408 is the next shot (skipped)"
+  },
+  {
+   "name": "picture colour per frame",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 5.2735,
+   "mean": 4.0581,
+   "frames": 36,
+   "note": "static background patch, median colour; f408 is the next shot (skipped)"
+  },
+  {
+   "name": "picture mat colour per frame",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 4.8751,
+   "mean": 3.6336,
+   "frames": 36,
+   "note": "static background patch, median colour; f408 is the next shot (skipped)"
+  },
+  {
+   "name": "left wall low colour per frame",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 1.5691,
+   "mean": 0.9512,
+   "frames": 36,
+   "note": "static background patch, median colour; f408 is the next shot (skipped)"
+  },
+  {
+   "name": "ceiling top switches to the look (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": "patch colour nearer the graded than the ungraded original"
+  },
+  {
+   "name": "ceiling left switches to the look (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": "patch colour nearer the graded than the ungraded original"
+  },
+  {
+   "name": "ceiling centre switches to the look (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": "patch colour nearer the graded than the ungraded original"
+  },
+  {
+   "name": "left wall switches to the look (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": "patch colour nearer the graded than the ungraded original"
+  },
+  {
+   "name": "picture switches to the look (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": "patch colour nearer the graded than the ungraded original"
+  },
+  {
+   "name": "picture mat switches to the look (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": "patch colour nearer the graded than the ungraded original"
+  },
+  {
+   "name": "left wall low switches to the look (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": "patch colour nearer the graded than the ungraded original"
+  },
+  {
+   "name": "look cuts off (last graded frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": "ceiling centre patch; the original cuts to the next shot at f408"
+  },
+  {
+   "name": "picture scale (weave / zoom)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0063,
+   "mean": 0.0022,
+   "frames": 31,
+   "note": "affine fit of the background to the ungraded f374, scale about the centre"
+  },
+  {
+   "name": "picture dx (weave / zoom)",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0053,
+   "mean": 0.0025,
+   "frames": 31,
+   "note": "affine fit of the background to the ungraded f374, scale about the centre"
+  },
+  {
+   "name": "picture dy (weave / zoom)",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0021,
+   "mean": 0.0007,
+   "frames": 31,
+   "note": "affine fit of the background to the ungraded f374, scale about the centre"
+  },
+  {
+   "name": "picture rot (weave / zoom)",
+   "unit": "deg",
+   "tol": 2,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.1178,
+   "mean": 0.0506,
+   "frames": 31,
+   "note": "affine fit of the background to the ungraded f374, scale about the centre"
+  },
+  {
+   "name": "zoom jolt hits (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": "first frame with scale above 1.02"
+  },
+  {
+   "name": "zoom jolt settles (last frame above 1.012)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "graded background dE (median)",
+   "unit": "dE",
+   "tol": 4.0,
+   "method": "pixel",
+   "pass": true,
+   "worst": 1.2191,
+   "mean": 1.2191,
+   "frames": 1,
+   "note": "207433 static px; ungraded would be 10.6"
+  },
+  {
+   "name": "graded background dE (p90)",
+   "unit": "dE",
+   "tol": 6.0,
+   "method": "pixel",
+   "pass": true,
+   "worst": 3.0541,
+   "mean": 3.0541,
+   "frames": 1,
+   "note": "p99 5.8"
+  },
+  {
+   "name": "tone curve, centre band (r < 0.82)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "feature",
+   "pass": true,
+   "worst": 3.27,
+   "mean": 1.1936,
+   "frames": 11,
+   "note": "median graded colour per 16-level input bin, compared as dE"
+  },
+  {
+   "name": "vignette falloff by radius",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0093,
+   "mean": 0.0033,
+   "frames": 14,
+   "note": "graded luma at radius r / graded luma of the same input in the centre band; r in half-frame units"
+  },
+  {
+   "name": "centre colour quantiles (5-95%)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "feature",
+   "pass": true,
+   "worst": 5.2814,
+   "mean": 1.7685,
+   "frames": 19,
+   "note": "per-channel quantiles of the subject area; subject pose differs between the two"
+  },
+  {
+   "name": "saturation, static background (median HSV S)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "pixel",
+   "pass": true,
+   "worst": 0.0187,
+   "mean": 0.0187,
+   "frames": 1,
+   "note": "same pixels on both (aligned graded medians). Ungraded: 0.338. The subject area is not used here: its pose differs (centre S orig 0.338, rebuild 0.314; the fitted curve on f372 vs f374 alone gives 0.380 vs 0.308)"
+  },
+  {
+   "name": "grain energy, ceiling A (median)",
+   "unit": "luma levels",
+   "tol": 0.35,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.2744,
+   "mean": 0.2744,
+   "frames": 1,
+   "note": "std of (frame - 1 px blur). Ungraded original: 0.87. Opacity-style limit 0.35 applied to luma levels [INFERRED: compressed source, grain is near the codec floor]"
+  },
+  {
+   "name": "grain energy, ceiling B (median)",
+   "unit": "luma levels",
+   "tol": 0.35,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0778,
+   "mean": 0.0778,
+   "frames": 1,
+   "note": "std of (frame - 1 px blur). Ungraded original: 0.44. Opacity-style limit 0.35 applied to luma levels [INFERRED: compressed source, grain is near the codec floor]"
+  },
+  {
+   "name": "temporal grain, ceiling A (fine)",
+   "unit": "luma levels",
+   "tol": 0.35,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.2526,
+   "mean": 0.2526,
+   "frames": 1,
+   "note": "median std of the frame-to-frame difference, f395-f407, both aligned to their ungraded frame [INFERRED: includes the source's codec noise]"
+  },
+  {
+   "name": "temporal grain, ceiling A (coarse, 1.5 px blur)",
+   "unit": "luma levels",
+   "tol": 0.35,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0846,
+   "mean": 0.0846,
+   "frames": 1,
+   "note": "median std of the frame-to-frame difference, f395-f407, both aligned to their ungraded frame [INFERRED: includes the source's codec noise]"
+  },
+  {
+   "name": "temporal grain, ceiling B (fine)",
+   "unit": "luma levels",
+   "tol": 0.35,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0454,
+   "mean": 0.0454,
+   "frames": 1,
+   "note": "median std of the frame-to-frame difference, f395-f407, both aligned to their ungraded frame [INFERRED: includes the source's codec noise]"
+  },
+  {
+   "name": "temporal grain, ceiling B (coarse, 1.5 px blur)",
+   "unit": "luma levels",
+   "tol": 0.35,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0704,
+   "mean": 0.0704,
+   "frames": 1,
+   "note": "median std of the frame-to-frame difference, f395-f407, both aligned to their ungraded frame [INFERRED: includes the source's codec noise]"
+  },
+  {
+   "name": "letterbox bar, top",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 7,
+   "note": "rows darker than luma 3 across the middle"
+  },
+  {
+   "name": "letterbox bar, bottom",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 7,
+   "note": "rows darker than luma 3 across the middle"
+  }
+ ]
+}

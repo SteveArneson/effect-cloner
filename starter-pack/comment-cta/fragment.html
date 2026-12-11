@@ -1,0 +1,227 @@
+<style>
+  /* sizes are fractions of the frame: x and widths of W, y and heights of H (measured on the original, see spec.md) */
+  #{{UID}}-root { position: absolute; inset: 0; pointer-events: none; }
+  [data-fx="{{UID}}"] .ab { position: absolute; }
+  [data-fx="{{UID}}"] .card { position: absolute; box-sizing: border-box; overflow: hidden;
+    height: calc({{H}}px * 0.0516); background: var(--brand-surface, #fdfdfd);
+    box-shadow: 0 calc({{H}}px * 0.003) calc({{H}}px * 0.010) rgba(0, 0, 0, 0.22); }
+  #{{UID}}-main { left: calc({{W}}px * {{P.x}}); top: calc({{H}}px * {{P.y}}); width: calc({{W}}px * {{P.width}});
+    border-radius: calc({{H}}px * 0.0258); opacity: 0; }
+  #{{UID}}-reply { left: calc({{W}}px * ({{P.x}} + 0.0556)); top: calc({{H}}px * ({{P.y}} + 0.0586));
+    width: calc({{W}}px * ({{P.width}} - 0.0556)); border-radius: calc({{H}}px * 0.0133); opacity: 0; }
+  [data-fx="{{UID}}"] .av { position: absolute; border-radius: 50%; overflow: hidden; display: block; object-fit: cover; }
+  #{{UID}}-av { left: calc({{W}}px * 0.0181); top: calc({{H}}px * 0.0099); width: calc({{W}}px * 0.0564); height: calc({{W}}px * 0.0564); }
+  #{{UID}}-rav { left: calc({{W}}px * 0.0236); top: calc({{H}}px * 0.0113); width: calc({{W}}px * 0.0513); height: calc({{W}}px * 0.0513); }
+  /* comment text: typed line (keyword + caret), the grey placeholder, and the header that appears on post */
+  [data-fx="{{UID}}"] .ln { left: calc({{W}}px * 0.0903); right: calc({{W}}px * 0.09); display: flex; align-items: center;
+    white-space: pre; }
+  #{{UID}}-tline { top: calc({{H}}px * 0.0080); height: calc({{H}}px * 0.0516);
+    font: 700 calc({{H}}px * 0.0200) var(--brand-font-body, "Inter"), sans-serif; letter-spacing: -0.01em;
+    color: var(--brand-text, #0a0a0a); }
+  #{{UID}}-caret { display: inline-block; width: calc({{W}}px * 0.0028); height: calc({{H}}px * 0.0203);
+    background: var(--brand-text, #0a0a0a); margin-left: calc({{W}}px * 0.0014); flex: none; }
+  #{{UID}}-ph { padding-left: calc({{W}}px * 0.0014);
+    font: 400 calc({{H}}px * 0.0172) var(--brand-font-body, "Inter"), sans-serif; color: var(--brand-muted, #9c9c98); }
+  #{{UID}}-hdr { top: calc({{H}}px * 0.0070); height: calc({{H}}px * 0.0133); opacity: 0;
+    font: 600 calc({{H}}px * 0.0113) var(--brand-font-body, "Inter"), sans-serif; color: var(--brand-text, #0a0a0a); }
+  [data-fx="{{UID}}"] .meta { color: var(--brand-muted, #8f8f8f); font-weight: 400; }
+  [data-fx="{{UID}}"] .dotsep { color: var(--brand-muted, #8f8f8f); font-weight: 400; margin: 0 0.35em; }
+  /* send button: grey while empty, brand green once a letter is typed; becomes a heart after posting */
+  #{{UID}}-btn { right: calc({{W}}px * 0.0168); top: calc({{H}}px * 0.0101); width: calc({{W}}px * 0.0570);
+    height: calc({{W}}px * 0.0570); border-radius: 50%; background: var(--brand-primary, #253b30); overflow: hidden; }
+  #{{UID}}-off { inset: 0; border-radius: 50%; background: #d4d3cc; }
+  #{{UID}}-btn svg, [data-fx="{{UID}}"] .hrt svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  [data-fx="{{UID}}"] .hrt { right: calc({{W}}px * 0.0168); top: calc({{H}}px * 0.0101); width: calc({{W}}px * 0.0570);
+    height: calc({{W}}px * 0.0570); opacity: 0; }
+  /* reply */
+  #{{UID}}-rname { left: calc({{W}}px * 0.0903); top: calc({{H}}px * 0.0086); height: calc({{H}}px * 0.0133);
+    display: flex; align-items: center; white-space: pre;
+    font: 600 calc({{H}}px * 0.0113) var(--brand-font-body, "Inter"), sans-serif; color: var(--brand-text, #0a0a0a); }
+  #{{UID}}-rtext { left: calc({{W}}px * 0.0903); right: calc({{W}}px * 0.02); top: calc({{H}}px * 0.0215);
+    height: calc({{H}}px * 0.0230); line-height: calc({{H}}px * 0.0230); display: block; white-space: pre;
+    font: 500 calc({{H}}px * 0.0155) var(--brand-font-body, "Inter"), sans-serif; letter-spacing: -0.01em;
+    color: var(--brand-text, #0a0a0a); }
+  [data-fx="{{UID}}"] .w { opacity: 0; }
+  /* caption chips, centred */
+  #{{UID}}-cap { left: 0; right: 0; top: calc({{H}}px * {{P.caption_y}}); display: flex; flex-direction: column;
+    align-items: center; }
+  [data-fx="{{UID}}"] .chip { display: block; box-sizing: border-box; height: calc({{H}}px * 0.0461);
+    padding: 0 calc({{W}}px * 0.0264); white-space: pre;
+    border-radius: calc({{W}}px * 0.0139); background: var(--brand-surface, #fdfdfd); opacity: 0;
+    font: 700 calc({{H}}px * 0.0284) var(--brand-font-heading, "Inter"), sans-serif; letter-spacing: -0.025em;
+    line-height: calc({{H}}px * 0.0461);
+    color: var(--brand-text, #0a0a0a); }
+  [data-fx="{{UID}}"] .kw { color: var(--brand-primary, #1f3a2f); }
+</style>
+<div id="{{UID}}-root" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}">
+  <div id="{{UID}}-reply" class="card">
+    <img id="{{UID}}-rav" class="av" src="{{P.reply_avatar}}" alt="">
+    <div id="{{UID}}-rname" class="ab"><span>{{P.reply_name}}</span><span class="dotsep">·</span><span class="meta">{{P.time_label}}</span></div>
+    <div id="{{UID}}-rtext" class="ab"></div>
+  </div>
+  <div id="{{UID}}-main" class="card">
+    <img id="{{UID}}-av" class="av" src="{{P.avatar}}" alt="">
+    <div id="{{UID}}-hdr" class="ab ln"><span>{{P.user_name}}</span><span class="dotsep">·</span><span class="meta">{{P.time_label}}</span></div>
+    <div id="{{UID}}-tline" class="ab ln"><span id="{{UID}}-tx"></span><span id="{{UID}}-caret"></span><span id="{{UID}}-ph">{{P.placeholder}}</span></div>
+    <div id="{{UID}}-btn" class="ab">
+      <div id="{{UID}}-off" class="ab"></div>
+      <svg id="{{UID}}-arrow" viewBox="0 0 56 56"><g fill="none" stroke="var(--brand-text-inverse, #f4fbf6)" stroke-width="4"
+        stroke-linecap="round" stroke-linejoin="round"><path d="M28 39 V17.5"/><path d="M19.5 26 L28 17.5 L36.5 26"/></g></svg>
+    </div>
+    <div id="{{UID}}-hout" class="ab hrt"><svg viewBox="0 0 56 56"><path d="M28 39.5 C19 33 13.5 28.2 13.5 22.6 C13.5 18.6 16.6 15.8 20.3 15.8
+      C23.4 15.8 26.2 17.6 28 20.6 C29.8 17.6 32.6 15.8 35.7 15.8 C39.4 15.8 42.5 18.6 42.5 22.6 C42.5 28.2 37 33 28 39.5 Z"
+      fill="none" stroke="var(--brand-text, #0a0a0a)" stroke-width="3.2" stroke-linejoin="round"/></svg></div>
+    <div id="{{UID}}-hfill" class="ab hrt"><svg viewBox="0 0 56 56"><path d="M28 39.5 C19 33 13.5 28.2 13.5 22.6 C13.5 18.6 16.6 15.8 20.3 15.8
+      C23.4 15.8 26.2 17.6 28 20.6 C29.8 17.6 32.6 15.8 35.7 15.8 C39.4 15.8 42.5 18.6 42.5 22.6 C42.5 28.2 37 33 28 39.5 Z"
+      fill="var(--brand-alert, #bf5c71)"/></svg></div>
+  </div>
+  <div id="{{UID}}-cap" class="ab">
+    <div id="{{UID}}-c1" class="chip">{{P.caption_line1}}</div>
+    <div id="{{UID}}-c2" class="chip"></div>
+  </div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // t = 0 is original frame 549 (spec.md). F(n) = time of original frame n.
+  var W = U.W, H = U.H, f = U.f;
+  var F = function (n) { return f(n - 549); };
+  var key = String(P.keyword);
+  // Long text shrinks to fit (see title-card). Width is estimated from the character count, never measured, so every
+  // frame renders the same whatever font has loaded. Below the floor the text is cut with an ellipsis instead.
+  function fit(str, em, perEm, room, floor) {
+    var k = str.length ? Math.min(1, room / (str.length * perEm * em)) : 1;
+    if (k < floor) { k = floor; str = str.slice(0, Math.max(1, Math.floor(room / (perEm * em * k)) - 1)).replace(/\s+$/, '') + '\u2026'; }
+    return { s: str, k: k };
+  }
+  var cardW = W * P.width, lnRoom = W * (P.width - 0.0903 - 0.09);
+  var typeS = Math.max(0.03, +P.type_s), hold = Math.max(0, +P.hold || 0), rhold = Math.max(0, +P.reply_hold || 0);
+  var S = (typeS - 0.2) + hold;                 // shift of everything after the typing (0 at the defaults)
+  var X = S + rhold;                             // shift of the exit
+  var main = U.$('main'), reply = U.$('reply'), tx = U.$('tx'), caret = U.$('caret'), ph = U.$('ph');
+
+  // typed keyword (bold, ~0.62 em per letter) and the grey placeholder (~0.5 em)
+  var fk = fit(key, H * 0.0200, 0.62, lnRoom - W * 0.0042, 0.6), fph = fit(String(P.placeholder), H * 0.0172, 0.5, lnRoom, 0.6);
+  key = fk.s; if (fk.k < 1) U.$('tline').style.fontSize = (H * 0.0200 * fk.k).toFixed(2) + 'px';
+  if (fph.k < 1) { ph.style.fontSize = (H * 0.0172 * fph.k).toFixed(2) + 'px'; }
+  if (fph.s !== String(P.placeholder)) ph.textContent = fph.s;
+  // names + time label in the small header over the posted comment, and in the reply header
+  [['hdr', lnRoom, [P.user_name, P.time_label]], ['rname', W * (P.width - 0.0556 - 0.0903 - 0.02), [P.reply_name, P.time_label]]].forEach(function (a) {
+    var el = U.$(a[0]), nm = String(a[2][0]), tm = String(a[2][1]), em = H * 0.0113;
+    var n = nm.length + tm.length + 2.4, k = Math.min(1, a[1] / (n * 0.6 * em));
+    if (k < 0.6) { k = 0.6; var keep = Math.max(1, Math.floor(a[1] / (0.6 * em * k) - tm.length - 2.4) - 1);
+      el.firstChild.textContent = nm.slice(0, keep).replace(/\s+$/, '') + '\u2026'; }
+    if (k < 1) el.style.fontSize = (em * k).toFixed(2) + 'px';
+  });
+  // caption chips: one size for both, so they match; widest line must fit 92% of the frame
+  var cl1 = String(P.caption_line1), cl2 = String(P.caption_line2).split('{keyword}').join(key);
+  var chipEm = H * 0.0284, chipRoom = W * 0.92 - 2 * W * 0.0264;
+  var fc = fit(cl1.length >= cl2.length ? cl1 : cl2, chipEm, 0.55, chipRoom, 0.55);
+  var ck = fc.k;
+  if (fc.s !== (cl1.length >= cl2.length ? cl1 : cl2)) {          // too long even at the floor: cut each line to fit
+    var f1 = fit(cl1, chipEm, 0.55, chipRoom, 0.55), f2 = fit(cl2, chipEm, 0.55, chipRoom, 0.55);
+    U.$('c1').textContent = f1.s; P.caption_line1 = f1.s; P.caption_line2 = f2.s.split(key).join('{keyword}'); ck = 0.55;
+  }
+  if (ck < 1) { U.$('c1').style.fontSize = (chipEm * ck).toFixed(2) + 'px'; U.$('c2').style.fontSize = (chipEm * ck).toFixed(2) + 'px'; }
+
+  if (P.show_caption === false || P.show_caption === 'false') U.$('cap').style.display = 'none';
+  // caption line 2: '{keyword}' becomes the keyword in the accent colour (built with text nodes, no HTML)
+  var c2 = U.$('c2'), parts = String(P.caption_line2).split('{keyword}');
+  parts.forEach(function (p, i) {
+    if (i > 0) { var s = document.createElement('span'); s.className = 'kw'; s.textContent = key; c2.appendChild(s); }
+    c2.appendChild(document.createTextNode(p));
+  });
+  // reply words, each its own span
+  var rt = U.$('rtext'), wspans = [];
+  var fr = fit(String(P.reply_text), H * 0.0155, 0.52, W * (P.width - 0.0556 - 0.0903 - 0.02), 0.6);   // one line, 500 weight
+  if (fr.k < 1) rt.style.fontSize = (H * 0.0155 * fr.k).toFixed(2) + 'px';
+  var words = fr.s.split(/(\s+)/);
+  words.forEach(function (w) {
+    if (!w) return;
+    if (/^\s+$/.test(w)) { rt.appendChild(document.createTextNode(w)); return; }
+    var s = document.createElement('span'); s.className = 'w'; s.textContent = w; rt.appendChild(s); wspans.push(s);
+  });
+
+  // ---- discrete state (typed letters, caret blink, placeholder) drawn by one clock: GSAP sets clk.t every frame
+  var T0 = F(552.6), n = key.length, unit = n > 1 ? typeS / (n - 1) : 0, TE = T0 + typeS;   // TE = last key
+  var cOff1 = TE + f(2), cOn1 = TE + f(4), cOff2 = F(567.5) + S;
+  var shown = -2, cs = -1;
+  var clk = { _t: 0 };
+  Object.defineProperty(clk, 't', {
+    get: function () { return this._t; },
+    set: function (t) {
+      this._t = t;
+      var k = 0;
+      while (k < n && T0 + k * unit <= t + 1e-6) k++;
+      if (k !== shown) { tx.textContent = key.slice(0, k); ph.style.display = k > 0 ? 'none' : ''; shown = k; }
+      var on = (t < cOff1 || t >= cOn1) && t < cOff2 ? 1 : 0;
+      if (on !== cs) { caret.style.opacity = on; cs = on; }
+    }
+  });
+  var END = F(588) + X + Math.max(0, +P.caption_tail || 0);
+  tl.fromTo(clk, { t: 0 }, { t: END, duration: END, ease: 'none', immediateRender: true }, 0);
+  clk.t = 0;
+
+  // ---- ENTER (f549-f553): fade in with a little blur, scale 0.95 -> 1 (power2.out)
+  tl.fromTo(main, { opacity: 0.05, scale: 0.95, filter: 'blur(' + (H * 0.0023).toFixed(2) + 'px)' },
+    { opacity: 1, filter: 'blur(0px)', duration: F(551), ease: 'none', immediateRender: true }, 0);
+  tl.to(main, { scale: 1, duration: F(553), ease: 'power2.out' }, 0);
+
+  // ---- button turns green with the first letter (f553.4-f555.4)
+  var btn = U.$('btn');
+  tl.fromTo(U.$('off'), { opacity: 1 }, { opacity: 0, duration: f(2), ease: 'power1.out', immediateRender: true }, T0 + f(0.8));
+
+  // ---- caption line 1 pops in (f552-f558.5): fade 2 frames, scale 0.6 -> 1 back.out(1.7)
+  var c1 = U.$('c1');
+  tl.fromTo(c1, { opacity: 0 }, { opacity: 1, duration: f(2), ease: 'none', immediateRender: true }, F(552));
+  tl.fromTo(c1, { scale: 0.6 }, { scale: 1, duration: f(6.5), ease: 'back.out(1.7)', immediateRender: true }, F(552));
+
+  // ---- PRESS (f566.6-f570): button squashes to 0.853 and springs back
+  tl.fromTo(btn, { scale: 1 }, { scale: 0.853, duration: f(1.4), ease: 'power1.in', immediateRender: false }, F(566.6) + S);
+  tl.to(btn, { scale: 1, duration: f(2), ease: 'power1.out' }, F(568) + S);
+  // caption line 2 pops in, 15 frames after line 1 in the original (f567-f573.5)
+  tl.fromTo(c2, { opacity: 0 }, { opacity: 1, duration: f(2), ease: 'none', immediateRender: true }, F(567) + S);
+  tl.fromTo(c2, { scale: 0.6 }, { scale: 1, duration: f(6.5), ease: 'back.out(1.7)', immediateRender: true }, F(567) + S);
+
+  // ---- POST (f568.75-f573): pill -> rounded rect, text drops 9 px, header 'you · now' fades in above it
+  var R0 = H * 0.0258, R1 = H * 0.0133;
+  tl.fromTo(main, { borderRadius: R0 + 'px' }, { borderRadius: R1 + 'px', duration: F(573) - F(568.8), ease: 'power1.out',
+    immediateRender: false }, F(568.8) + S);
+  var tline = U.$('tline'), hdr = U.$('hdr');
+  tl.set(tline, { y: -H * 0.0070 }, 0);
+  tl.to(tline, { y: 0, duration: f(4), ease: 'power1.out' }, F(568.75) + S);
+  tl.fromTo(hdr, { opacity: 0, y: -H * 0.0016 }, { opacity: 1, y: 0, duration: F(572.3) - F(569), ease: 'power1.out',
+    immediateRender: true }, F(569) + S);
+  // arrow flies up out of the disc, disc fades and shrinks, heart outline fades in where it was
+  tl.fromTo(U.$('arrow'), { y: 0 }, { y: -W * 0.0278, duration: f(2.5), ease: 'none', immediateRender: false }, F(570.25) + S);
+  tl.to(btn, { opacity: 0, duration: f(2), ease: 'power1.in' }, F(571) + S);
+  tl.fromTo(btn, { scale: 1 }, { scale: 0.75, duration: f(2), ease: 'none', immediateRender: false }, F(571) + S);
+  var hout = U.$('hout'), hfill = U.$('hfill');
+  tl.fromTo(hout, { opacity: 0 }, { opacity: 1, duration: f(1.5), ease: 'none', immediateRender: true }, F(571.5) + S);
+  tl.fromTo(hout, { scale: 0.85 }, { scale: 1, duration: f(2), ease: 'power1.out', immediateRender: true }, F(571.5) + S);
+
+  // ---- REPLY (f570.75-f576.5): slides down from behind the comment (back.out 1.2) and fades in
+  tl.fromTo(reply, { y: -H * 0.0516 }, { y: 0, duration: F(576.5) - F(570.75), ease: 'back.out(1.2)', immediateRender: true }, F(570.75) + S);
+  tl.fromTo(reply, { opacity: 0, filter: 'blur(' + (H * 0.0016).toFixed(2) + 'px)' },
+    { opacity: 1, filter: 'blur(0px)', duration: f(2), ease: 'none', immediateRender: true }, F(571) + S);
+  // words fade in one by one, 1.7 frames apart, 1 frame each
+  wspans.forEach(function (s, i) {
+    tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: f(1), ease: 'none', immediateRender: true }, F(571.9) + S + f(1.7 * i));
+  });
+
+  // ---- LIKE (f578.75): outline swaps to a filled heart that pops from 1.5x (back.out 1.2, to f584.5)
+  tl.set(hout, { opacity: 0 }, F(578.75) + S);
+  tl.set(hfill, { opacity: 1 }, F(578.75) + S);
+  tl.fromTo(hfill, { scale: 1.5 }, { scale: 1, duration: F(584.5) - F(578.75), ease: 'back.out(1.2)', immediateRender: false }, F(578.75) + S);
+
+  // ---- EXIT: each card is wiped up from its bottom edge in 2 frames (power1.in), reply first, comment one frame later
+  function wipe(el, at) {
+    var o = { _p: 0 };
+    Object.defineProperty(o, 'p', { get: function () { return this._p; }, set: function (p) {
+      this._p = p; el.style.clipPath = p <= 0 ? 'none' : 'inset(0px 0px ' + (p * 100).toFixed(3) + '% 0px)'; } });
+    tl.fromTo(o, { p: 0 }, { p: 1, duration: f(2), ease: 'power1.in', immediateRender: false }, at);
+    tl.to(el, { y: '-=' + (H * 0.0031).toFixed(2), duration: f(2), ease: 'none' }, at);
+  }
+  wipe(reply, F(584) + X);
+  wipe(main, F(585) + X);
+});
+</script>

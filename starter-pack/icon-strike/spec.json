@@ -1,0 +1,64 @@
+{
+ "effect": "icon-strike",
+ "fps": 30,
+ "frames": {"start": 164, "end": 195, "t0": 163, "icons_cut": 193, "refs": [164, 165, 192, 193, 195, 196]},
+ "trigger": {"kind": "word", "word": "icon", "offset_s": -0.007, "note": "first icon fades in from f164 on 'icon' (5.44 s); strikes on 'strike' (f178), first light pixels f180", "refs": [164, 165, 178, 180]},
+ "sound": {"cue": null, "note": "speech only; hits at f165 (1.06), f170 (2.1), f177 (1.93), f180 (1.8), f188 (2.29) are all under 3", "refs": [165, 170, 177, 180, 188]},
+ "keyframes": [
+  {"what": "icon 1 scale", "f0": 163.5, "f1": 172.0, "v0": 0.3, "v1": 1, "ease": "back.out(1.7)", "rmse": 0.0028, "refs": [165, 166, 167, 168, 169, 170, 171, 172]},
+  {"what": "icon 1 tilt (deg, + = clockwise)", "f0": 163.5, "f1": 172.0, "v0": -6.5, "v1": 0, "ease": "back.out(1.7)", "refs": [165, 166, 168, 169]},
+  {"what": "icon 1 opacity", "f0": 164.0, "f1": 167.25, "v0": 0, "v1": 1, "ease": "power1.out", "rmse": 0.0035, "refs": [165, 166, 167]},
+  {"what": "icon 2 scale", "f0": 167.25, "f1": 174.5, "v0": 0.5, "v1": 1, "ease": "back.out(1.7)", "rmse": 0.0044, "refs": [169, 170, 171, 172, 173, 174]},
+  {"what": "icon 2 tilt (deg)", "f0": 167.25, "f1": 174.5, "v0": 4.4, "v1": 0, "ease": "back.out(1.7)", "refs": [168, 169, 171]},
+  {"what": "icon 2 opacity", "f0": 167.0, "f1": 170.25, "v0": 0, "v1": 1, "ease": "power1.out", "rmse": 0.0075, "refs": [168, 169, 170]},
+  {"what": "strike 1 light stroke drawn fraction", "f0": 179.74, "f1": 180.79, "v0": 0, "v1": 1, "ease": "none", "refs": [179, 180, 181]},
+  {"what": "strike 1 red stroke drawn fraction", "f0": 180.79, "f1": 181.79, "v0": 0, "v1": 1, "ease": "none", "refs": [180, 181, 182]},
+  {"what": "strike 2 light stroke drawn fraction", "f0": 181.74, "f1": 182.79, "v0": 0, "v1": 1, "ease": "none", "refs": [181, 182, 183]},
+  {"what": "strike 2 red stroke drawn fraction", "f0": 182.79, "f1": 183.79, "v0": 0, "v1": 1, "ease": "none", "refs": [182, 183, 184]},
+  {"what": "icons dim (both)", "f0": 181.25, "f1": 185.0, "v0": 1, "v1": 0.84, "ease": "circ.out", "rmse": 0.0031, "refs": [181, 182, 183, 184]},
+  {"what": "icon 1 fall: centre y (frac H)", "f0": 182.75, "f1": 189.0, "v0": 0.2031, "v1": 0.9842, "ease": "power1.in", "rmse": 0.0052, "refs": [183, 184, 185, 186, 187, 188, 189]},
+  {"what": "icon 1 fall: x drift (frac W)", "f0": 182.75, "f1": 189.0, "v0": 0, "v1": -0.0358, "ease": "power1.in", "rmse": 0.0004, "refs": [184, 186, 188, 189]},
+  {"what": "icon 1 fall: spin (deg)", "f0": 182.75, "f1": 189.0, "v0": 0, "v1": -24.2, "ease": "power1.in", "rmse": 0.15, "refs": [184, 185, 186, 187, 188, 189]},
+  {"what": "icon 2 fall: centre y (frac H)", "f0": 184.75, "f1": 191.0, "v0": 0.2027, "v1": 0.9842, "ease": "power1.in", "rmse": 0.0054, "refs": [185, 186, 187, 188, 189, 190, 191]},
+  {"what": "icon 2 fall: x drift (frac W)", "f0": 184.75, "f1": 191.0, "v0": 0, "v1": 0.0387, "ease": "power1.in", "rmse": 0.0004, "refs": [186, 188, 190, 191]},
+  {"what": "icon 2 fall: spin (deg)", "f0": 184.75, "f1": 191.0, "v0": 0, "v1": 19.0, "ease": "power1.in", "rmse": 0.14, "refs": [186, 187, 188, 189, 190, 191]},
+  {"what": "icons cut out", "f0": 192.5, "note": "last seen f192 lying on the bottom edge", "refs": [192, 193]},
+  {"what": "word slides up (y offset, frac H)", "f0": 186.25, "f1": 189.0, "v0": 0.0797, "v1": 0, "ease": "circ.out", "rmse": 0.00001, "refs": [187, 188, 189]},
+  {"what": "word slides down (y offset, frac H)", "f0": 194.0, "f1": 196.0, "v0": 0, "v1": 0.0797, "ease": "power1.in", "confidence": "inferred (one frame of data)", "refs": [194, 195, 196]}
+ ],
+ "layers": [
+  {"order": 1, "what": "icon groups: rounded tile (image param) + name under it; pop, dim and fall as one", "refs": [169, 185, 186]},
+  {"order": 2, "what": "strike per icon: light stroke, red stroke on top; not dimmed; falls with its icon", "refs": [182, 185]},
+  {"order": 3, "what": "italic word in a window cut at y 0.243 H", "refs": [187, 190]}
+ ],
+ "geometry": {
+  "icons": {"centre_x": [0.1528, 0.3563], "centre_y": 0.2031, "size_w": 0.1688, "gap_w": 0.2035, "corner_of_size": 0.225, "refs": [175, 176]},
+  "pop_origin": {"below_centre_of_size": 0.33, "refs": [165, 166, 167]},
+  "names": {"cap_top_y": 0.2609, "cap_height_px": 12, "font_size_h": 0.0133, "centred_on_icon": true, "refs": [175, 181]},
+  "strike_paths": {"units": "icon size, from the icon centre",
+                   "icon1": [[-0.5152, -0.227], [-0.138, -0.1577], [0.1375, 0.1493], [0.4987, 0.2517]],
+                   "icon2": [[-0.5122, 0.2187], [-0.1429, 0.1138], [0.1359, -0.1824], [0.5032, -0.2873]],
+                   "red_length_w": 0.2074, "rebuild_stretch": 1.038, "refs": [183, 185]},
+  "strike_widths": {"red_w": 0.0125, "light_w": 0.0174, "refs": [183, 185]},
+  "landing": {"centre_y": 0.9842, "icon1_x": 0.1181, "icon2_x": 0.3951, "refs": [189, 191]},
+  "word": {"ink_x0": 0.2028, "ink_x1": 0.4528, "ink_y0": 0.1781, "ink_y1": 0.2273, "window_bottom_y": 0.243, "refs": [187, 190]}
+ },
+ "colors": {
+  "red_strike": {"hex": "#c4263d", "blob_median": "#bc2b48", "refs": [184, 185]},
+  "light_stroke": {"hex": "#f2ebe4", "refs": [183]},
+  "word": {"hex": "#fbf8ec", "refs": [190]},
+  "names": {"hex": "#fffef2", "refs": [175]},
+  "icon_tiles": {"light": "#fdfdfd", "dark": "#020004", "note": "placeholders copy the tones only", "refs": [175]}
+ },
+ "font": {
+  "word": {"guess": "Playfair Display Italic", "size_h": 0.0562, "confidence": "inferred", "refs": [190]},
+  "names": {"guess": "Inter", "weight": 600, "size_h": 0.0133, "confidence": "inferred", "refs": [175]}
+ },
+ "brand_slots": [
+  {"var": "--brand-alert", "role": "red strike", "refs": [185]},
+  {"var": "--brand-surface", "role": "light stroke and edge", "refs": [183]},
+  {"var": "--brand-text-inverse", "role": "word and names", "refs": [175, 190]},
+  {"var": "--brand-font-serif", "role": "word", "refs": [190]},
+  {"var": "--brand-font-body", "role": "names", "refs": [175]}
+ ]
+}

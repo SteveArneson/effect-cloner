@@ -1,0 +1,165 @@
+{
+ "id": "prompt-bar",
+ "name": "Prompt bar",
+ "what": "A light chat-style prompt bar slides open, types a prompt with a caret, presses its round send button, then rolls into a done state with an italic serif line and a check mark before it fades away.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "overlay",
+ "tags": [
+  "overlay",
+  "ui",
+  "chat",
+  "prompt",
+  "typing",
+  "typewriter",
+  "button",
+  "send",
+  "check",
+  "status-label"
+ ],
+ "fps": 30,
+ "duration_s": 0.9,
+ "duration_from_params": "0.9 + type_s - 0.30833 + hold",
+ "needs": [],
+ "trigger": {
+  "kind": "word",
+  "offset_s": -0.127,
+  "note": "In the reference the bar first shows at f98, 0.1 s before the whisper start of the first spoken word (3.36 s, f100.8), and the first letter types at f100. Place the effect at the start of the word you want typed minus 0.13 s (the effect's t = 0 is original f97)."
+ },
+ "params": {
+  "x": {
+   "type": "number",
+   "default": 0.0347,
+   "min": 0.0,
+   "max": 0.6,
+   "label": "Bar left edge (fraction of frame width)"
+  },
+  "y": {
+   "type": "number",
+   "default": 0.2371,
+   "min": 0.0,
+   "max": 0.9,
+   "label": "Bar top edge (fraction of frame height)"
+  },
+  "width": {
+   "type": "number",
+   "default": 0.6028,
+   "min": 0.35,
+   "max": 0.95,
+   "label": "Bar width (fraction of frame width). Long texts need a wider bar"
+  },
+  "text": {
+   "type": "string",
+   "default": "prompt bar",
+   "label": "Text typed into the bar"
+  },
+  "done_text": {
+   "type": "string",
+   "default": "",
+   "label": "Italic text shown in the done state (empty = same as the typed text)"
+  },
+  "label": {
+   "type": "string",
+   "default": "PROMPT",
+   "label": "Small label above the text while typing"
+  },
+  "sent_label": {
+   "type": "string",
+   "default": "SENT",
+   "label": "Label after the send button is pressed"
+  },
+  "done_label": {
+   "type": "string",
+   "default": "DONE",
+   "label": "Label in the done state"
+  },
+  "type_s": {
+   "type": "number",
+   "default": 0.30833,
+   "min": 0.05,
+   "max": 5,
+   "unit": "s",
+   "label": "Time from the first to the last typed letter. The send, done state and exit move with it"
+  },
+  "space_pause": {
+   "type": "number",
+   "default": 5.2,
+   "min": 0,
+   "max": 20,
+   "label": "Extra wait after each space, counted in keystrokes (original: about 5 keystrokes before 'bar')"
+  },
+  "hold": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "unit": "s",
+   "label": "Extra time the done state stays up before the bar fades out"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-surface",
+   "original": "#eeeade",
+   "used_for": "bar fill"
+  },
+  {
+   "var": "--brand-primary",
+   "original": "#193527",
+   "used_for": "send button and the progress strip on the bar's bottom edge"
+  },
+  {
+   "var": "--brand-text",
+   "original": "#0a0805",
+   "used_for": "typed text and caret (the italic done text falls back to #2d2f22)"
+  },
+  {
+   "var": "--brand-text-inverse",
+   "original": "#edfcf1",
+   "used_for": "arrow and check mark on the button"
+  },
+  {
+   "var": "--brand-muted",
+   "original": "#7f7c6f",
+   "used_for": "status label (PROMPT / SENT / DONE)"
+  },
+  {
+   "var": "--brand-accent",
+   "original": "#abad7f",
+   "used_for": "status dot before SENT and DONE"
+  },
+  {
+   "var": "--brand-font-mono",
+   "original": "JetBrains Mono (closest bundled match)",
+   "used_for": "status label"
+  },
+  {
+   "var": "--brand-font-body",
+   "original": "Inter (closest bundled match)",
+   "used_for": "typed text"
+  },
+  {
+   "var": "--brand-font-serif",
+   "original": "EB Garamond Italic (closest bundled match)",
+   "used_for": "done text"
+  }
+ ],
+ "layers": [
+  "bar (rounded, clipped while it opens)",
+  "status label slot: PROMPT, then dot + SENT, then dot + DONE, rolling up",
+  "text slot: typed text with caret, then the italic done text rolling up",
+  "send button: arrow that flies up out of it, then a check mark that pops in",
+  "progress strip along the bar's bottom edge"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 44,
+  "metrics": 44,
+  "failed": []
+ },
+ "variants": []
+}

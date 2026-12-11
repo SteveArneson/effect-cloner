@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Compare: {{TITLE}}</title>
+<style>
+  body { margin: 0; background: #111; color: #eee; font: 14px/1.45 -apple-system, system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: #1b1b1b; padding: 10px 16px; display: flex; gap: 14px; align-items: center; border-bottom: 1px solid #333; }
+  h1 { font-size: 17px; margin: 0; }
+  .verdict { padding: 2px 10px; border-radius: 4px; font-weight: 700; }
+  .verdict.ok { background: #1f5f35; } .verdict.bad { background: #7a2020; }
+  button { background: #2b2b2b; color: #eee; border: 1px solid #444; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+  button.on { background: #3d5a80; }
+  #fr { font-variant-numeric: tabular-nums; min-width: 170px; }
+  .stage { display: flex; gap: 12px; justify-content: center; padding: 14px; }
+  .stage figure { margin: 0; text-align: center; }
+  .stage video { height: 70vh; background: #000; display: block; }
+  .stage.flip #vr { display: none; } .stage.flip #cap-r { display: none; }
+  input[type=range] { width: min(900px, 90vw); }
+  .bar { display: flex; justify-content: center; padding: 0 0 10px; }
+  table { border-collapse: collapse; margin: 10px 16px; font-size: 13px; }
+  td, th { border-bottom: 1px solid #2c2c2c; padding: 4px 10px; text-align: left; }
+  tr.ok td:first-child { color: #6fd08c; font-weight: 700; } tr.bad td:first-child { color: #ff7b7b; font-weight: 700; }
+  tr.bad { background: #2a1515; }
+  section { padding: 4px 16px 20px; }
+  .worst { display: flex; flex-wrap: wrap; gap: 12px; }
+  .worst img { height: 360px; display: block; } .worst figure { margin: 0; }
+  .worst figcaption { font-size: 12px; color: #bbb; padding-top: 4px; }
+  .muted { color: #999; font-size: 12px; }
+</style></head>
+<body>
+<header>
+  <h1>{{TITLE}}</h1><span class="verdict {{VCLASS}}">{{VERDICT}}</span>
+  <button id="play">Play</button>
+  <button data-rate="0.25" class="on">¼x</button><button data-rate="0.5">½x</button><button data-rate="1">1x</button>
+  <button id="prev">◀</button><button id="next">▶</button>
+  <span id="fr"></span>
+  <button id="flip" title="Show one at a time and swap with F">Flip view</button>
+  <span class="muted">Arrow keys step one frame. Space plays. F flips.</span>
+</header>
+<div class="stage" id="stage">
+  <figure><video id="vo" src="orig.mp4" muted playsinline preload="auto"></video><figcaption id="cap-o">Original</figcaption></figure>
+  <figure><video id="vr" src="rebuild.mp4" muted playsinline preload="auto"></video><figcaption id="cap-r">Rebuild</figcaption></figure>
+</div>
+<div class="bar"><input type="range" id="scrub" min="0" value="0"></div>
+<section><h3>Measurements (same code on both)</h3>
+<table><tr><th></th><th>What</th><th>Worst gap</th><th>Limit</th><th>Unit</th><th>Method</th><th>Worst frames</th><th>Note</th></tr>
+{{ROWS}}</table>
+<p class="muted">feature = measured shapes, positions and timing. pixel = straight color difference, only on still or flat areas. Fit: {{TIMING}}</p></section>
+<section><h3>5 worst frames</h3><div class="worst">{{WORST}}</div></section>
+<script>
+const D = /*__DATA__*/null;
+const vo = document.getElementById('vo'), vr = document.getElementById('vr');
+const scrub = document.getElementById('scrub'), fr = document.getElementById('fr');
+let rate = 0.25, playing = false, idx = 0, flipped = false, showing = 'o';
+scrub.max = D.n - 1;
+function show(i) {
+  idx = Math.max(0, Math.min(D.n - 1, i));
+  const t = (idx + 0.5) / D.fps;
+  vo.currentTime = t; vr.currentTime = t; scrub.value = idx;
+  const f = D.lo + idx, inside = f >= D.f0 && f <= D.f1;
+  fr.textContent = 'f' + f + (inside ? '  (effect frame ' + (f - D.f0) + ')' : '  (outside)');
+}
+function tick() {
+  if (!playing) return;
+  vr.currentTime = vo.currentTime;
+  idx = Math.min(D.n - 1, Math.floor(vo.currentTime * D.fps)); scrub.value = idx;
+  fr.textContent = 'f' + (D.lo + idx);
+  if (vo.ended || vo.currentTime >= (D.n - 0.5) / D.fps) { vo.currentTime = 0; vr.currentTime = 0; vo.play(); vr.play(); }
+  requestAnimationFrame(tick);
+}
+document.getElementById('play').onclick = () => {
+  playing = !playing;
+  document.getElementById('play').textContent = playing ? 'Pause' : 'Play';
+  vo.playbackRate = vr.playbackRate = rate;
+  if (playing) { vo.play(); vr.play(); tick(); } else { vo.pause(); vr.pause(); show(idx); }
+};
+document.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => {
+  rate = +b.dataset.rate; vo.playbackRate = vr.playbackRate = rate;
+  document.querySelectorAll('[data-rate]').forEach(x => x.classList.toggle('on', x === b));
+});
+document.getElementById('prev').onclick = () => { playing && document.getElementById('play').click(); show(idx - 1); };
+document.getElementById('next').onclick = () => { playing && document.getElementById('play').click(); show(idx + 1); };
+scrub.oninput = () => show(+scrub.value);
+function flip() {
+  const st = document.getElementById('stage');
+  flipped = true; st.classList.add('flip');
+  showing = showing === 'o' ? 'r' : 'o';
+  const fo = vo.parentElement, fr2 = vr.parentElement;
+  vo.style.display = showing === 'o' ? 'block' : 'none';
+  vr.style.display = showing === 'r' ? 'block' : 'none';
+  fr2.style.display = 'block'; document.getElementById('cap-r').style.display = 'block';
+  fo.style.display = showing === 'o' ? 'block' : 'none'; fr2.style.display = showing === 'r' ? 'block' : 'none';
+}
+document.getElementById('flip').onclick = flip;
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); document.getElementById('prev').click(); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); document.getElementById('next').click(); }
+  if (e.key === ' ') { e.preventDefault(); document.getElementById('play').click(); }
+  if (e.key === 'f' || e.key === 'F') flip();
+});
+vo.addEventListener('loadeddata', () => show(Math.max(0, D.f0 - D.lo)), { once: true });
+</script>
+</body></html>

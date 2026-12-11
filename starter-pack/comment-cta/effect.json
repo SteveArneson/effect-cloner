@@ -1,0 +1,208 @@
+{
+ "id": "comment-cta",
+ "name": "Comment CTA",
+ "what": "A white comment box fades in and types the keyword, a two-line caption tells viewers to comment it, then the comment posts, a reply slides out from under it word by word, the heart turns red, and the cards wipe away.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "overlay",
+ "tags": [
+  "overlay",
+  "cta",
+  "call-to-action",
+  "comment",
+  "keyword",
+  "typing",
+  "typewriter",
+  "reply",
+  "like",
+  "heart",
+  "caption",
+  "ui",
+  "social"
+ ],
+ "fps": 30,
+ "duration_s": 1.2666,
+ "duration_from_params": "1.2666 + type_s - 0.2 + hold + reply_hold + caption_tail",
+ "needs": [],
+ "trigger": {
+  "kind": "word",
+  "offset_s": 0.26,
+  "note": "In the reference the box fades in at f549, 0.26 s after the whisper start of the word that introduces the call to action (18.04 s, f541), and the first letter types at f552.6. Place the effect about 0.25 s after the start of the word that introduces the call to action."
+ },
+ "params": {
+  "keyword": {
+   "type": "string",
+   "default": "GUIDE",
+   "label": "Word viewers should comment. It is typed into the box and highlighted in caption line 2"
+  },
+  "caption_line1": {
+   "type": "string",
+   "default": "Get the free guide",
+   "label": "Caption line 1 (white chip, centred)"
+  },
+  "caption_line2": {
+   "type": "string",
+   "default": "comment {keyword} below",
+   "label": "Caption line 2. {keyword} is replaced by the keyword in the accent colour"
+  },
+  "show_caption": {
+   "type": "bool",
+   "default": true,
+   "label": "Show the two caption chips"
+  },
+  "placeholder": {
+   "type": "string",
+   "default": "Add a comment...",
+   "label": "Grey placeholder shown before typing"
+  },
+  "user_name": {
+   "type": "string",
+   "default": "you",
+   "label": "Name above the posted comment"
+  },
+  "time_label": {
+   "type": "string",
+   "default": "now",
+   "label": "Grey time label after both names"
+  },
+  "avatar": {
+   "type": "string",
+   "default": "{{ASSET}}/you-avatar.svg",
+   "label": "Commenter avatar image (path). Default: a drawn generic person icon"
+  },
+  "reply_name": {
+   "type": "string",
+   "default": "yourhandle",
+   "label": "Name on the reply (your handle, without the @)"
+  },
+  "reply_avatar": {
+   "type": "string",
+   "default": "{{ASSET}}/reply-avatar.svg",
+   "label": "Reply avatar image (path to your profile photo). Default: a drawn placeholder"
+  },
+  "reply_text": {
+   "type": "string",
+   "default": "Sent. Check your DMs.",
+   "label": "Reply text, revealed word by word"
+  },
+  "x": {
+   "type": "number",
+   "default": 0.0417,
+   "min": 0.0,
+   "max": 0.6,
+   "label": "Comment box left edge (fraction of frame width)"
+  },
+  "y": {
+   "type": "number",
+   "default": 0.1562,
+   "min": 0.0,
+   "max": 0.85,
+   "label": "Comment box top edge (fraction of frame height). The reply sits 0.0586 below it"
+  },
+  "width": {
+   "type": "number",
+   "default": 0.5917,
+   "min": 0.4,
+   "max": 0.95,
+   "label": "Comment box width (fraction of frame width). The reply is 0.0556 narrower, right edges aligned"
+  },
+  "caption_y": {
+   "type": "number",
+   "default": 0.6219,
+   "min": 0.0,
+   "max": 0.9,
+   "label": "Top of caption line 1 (fraction of frame height)"
+  },
+  "type_s": {
+   "type": "number",
+   "default": 0.2,
+   "min": 0.03,
+   "max": 5,
+   "unit": "s",
+   "label": "Time from the first to the last typed letter (original: 2 frames per letter). Everything after moves with it"
+  },
+  "hold": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "unit": "s",
+   "label": "Extra time the typed comment waits (caret blinking) before it posts"
+  },
+  "reply_hold": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "unit": "s",
+   "label": "Extra time the posted comment, reply and red heart stay before they wipe away"
+  },
+  "caption_tail": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "unit": "s",
+   "label": "Extra time the caption chips stay after the cards are gone (the original keeps them to the end of the clip)"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-surface",
+   "original": "#fdfdfd",
+   "used_for": "comment and reply cards, caption chips"
+  },
+  {
+   "var": "--brand-text",
+   "original": "#0a0a0a",
+   "used_for": "typed keyword, caret, names, reply text, heart outline, caption text"
+  },
+  {
+   "var": "--brand-muted",
+   "original": "#9c9c98 placeholder, #8f8f8f time label",
+   "used_for": "placeholder text, '\u00b7 now'"
+  },
+  {
+   "var": "--brand-primary",
+   "original": "#253b30 (button), #1f3a2f (caption keyword)",
+   "used_for": "send button once a letter is typed, keyword in caption line 2"
+  },
+  {
+   "var": "--brand-text-inverse",
+   "original": "#f4fbf6",
+   "used_for": "arrow on the send button"
+  },
+  {
+   "var": "--brand-alert",
+   "original": "#bf5c71",
+   "used_for": "filled heart"
+  },
+  {
+   "var": "--brand-font-body",
+   "original": "Inter (closest bundled match)",
+   "used_for": "everything inside the cards"
+  },
+  {
+   "var": "--brand-font-heading",
+   "original": "Inter Bold (closest bundled match)",
+   "used_for": "caption chips"
+  }
+ ],
+ "layers": [
+  "reply card (behind the comment card): avatar, name \u00b7 now, reply words",
+  "comment card: avatar, header 'you \u00b7 now' (after posting), typed keyword with caret or grey placeholder",
+  "send button: grey disc that turns brand green, arrow that flies up; heart outline, then filled red heart",
+  "caption chips: two white chips centred lower in the frame"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 95,
+  "metrics": 95,
+  "failed": []
+ },
+ "variants": []
+}

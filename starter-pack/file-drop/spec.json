@@ -1,0 +1,584 @@
+{
+ "effect": "file-drop",
+ "fps": 30,
+ "frames": {
+  "start": 197,
+  "end": 228,
+  "effect_t0": 196,
+  "refs": [
+   196,
+   197,
+   228,
+   229
+  ]
+ },
+ "trigger": {
+  "kind": "word",
+  "word": "file",
+  "offset_s": -0.207,
+  "second_word": "drop",
+  "note": "line shows f197, 'file' starts f202.2, chip shows f208 with 'drop' at f208.8",
+  "refs": [
+   197,
+   202,
+   208,
+   209
+  ]
+ },
+ "sound": {
+  "cue": null,
+  "note": "speech only; hits at f202 (1.88), f208 (1.18), f212 (2.43) are syllables",
+  "refs": [
+   202,
+   208,
+   212
+  ]
+ },
+ "keyframes": [
+  {
+   "what": "panel height (share of full)",
+   "f0": 197,
+   "f1": 202.5,
+   "v0": 0.057,
+   "v1": 1,
+   "ease": "expo.out",
+   "rmse": 0.0206,
+   "refs": [
+    197,
+    198,
+    199,
+    200,
+    201,
+    202
+   ]
+  },
+  {
+   "what": "cream layer opacity",
+   "f0": 198,
+   "f1": 203,
+   "v0": 1,
+   "v1": 0,
+   "ease": "power3.out",
+   "rmse": 0.0204,
+   "refs": [
+    197,
+    198,
+    199,
+    200,
+    201,
+    202
+   ]
+  },
+  {
+   "what": "icon and text opacity in",
+   "f0": 199.5,
+   "f1": 200.75,
+   "v0": 0,
+   "v1": 1,
+   "ease": "power1.out",
+   "refs": [
+    199,
+    200,
+    201
+   ]
+  },
+  {
+   "what": "icon and text opacity out",
+   "f0": 207,
+   "f1": 210.25,
+   "v0": 1,
+   "v1": 0,
+   "ease": "sine.out",
+   "rmse": 0.011,
+   "refs": [
+    207,
+    208,
+    209,
+    210
+   ]
+  },
+  {
+   "what": "chip bottom y (px at 1280)",
+   "f0": 206.25,
+   "f1": 211,
+   "v0": -10,
+   "v1": 482,
+   "ease": "power2.in",
+   "rmse_frac_H": 0.0022,
+   "refs": [
+    208,
+    209,
+    210,
+    211
+   ]
+  },
+  {
+   "what": "chip rebound offset (frac H) f211..f214",
+   "values": [
+    -0.0008,
+    -0.0047,
+    -0.0047,
+    0
+   ],
+   "refs": [
+    211,
+    212,
+    213,
+    214
+   ]
+  },
+  {
+   "what": "outline dashed -> solid gold",
+   "at": 211,
+   "kind": "hard switch",
+   "refs": [
+    210,
+    211
+   ]
+  },
+  {
+   "what": "panel press scale x, y at f212 and f213",
+   "values": [
+    [
+     0.985,
+     0.97
+    ],
+    [
+     0.995,
+     0.984
+    ]
+   ],
+   "refs": [
+    211,
+    212,
+    213,
+    214
+   ]
+  },
+  {
+   "what": "chip opacity",
+   "f0": 214.95,
+   "f1": 217.95,
+   "v0": 1,
+   "v1": 0,
+   "ease": "none",
+   "refs": [
+    215,
+    216,
+    217,
+    218
+   ]
+  },
+  {
+   "what": "thumbnail -> card (size share of frame, centre)",
+   "f0": 214.75,
+   "f1": 219.75,
+   "v0": 0.0847,
+   "v1": 0.3153,
+   "ease": "power2.inOut",
+   "rmse": 0.0046,
+   "refs": [
+    215,
+    216,
+    217,
+    218,
+    219,
+    220
+   ]
+  },
+  {
+   "what": "card outline opacity",
+   "f0": 215.7,
+   "f1": 217.7,
+   "v0": 0,
+   "v1": 1,
+   "ease": "none",
+   "refs": [
+    216,
+    217,
+    218
+   ]
+  },
+  {
+   "what": "panel opacity and scale (1 -> 0.9)",
+   "f0": 216,
+   "f1": 220.5,
+   "v0": 1,
+   "v1": 0,
+   "ease": "power1.in",
+   "rmse": 0.0136,
+   "refs": [
+    216,
+    217,
+    218,
+    219,
+    220,
+    221
+   ]
+  },
+  {
+   "what": "caption opacity, rise 6 px, scale 0.92 -> 1",
+   "f0": 219.4,
+   "f1": 221,
+   "ease": "power2.out",
+   "refs": [
+    219,
+    220,
+    221
+   ]
+  },
+  {
+   "what": "RAW tag opacity",
+   "f0": 220.3,
+   "f1": 222.5,
+   "v0": 0,
+   "v1": 1,
+   "ease": "none",
+   "refs": [
+    221,
+    222,
+    223
+   ]
+  },
+  {
+   "what": "exit: opacity 1 -> 0, card scale x0.93, caption up 0.012 H and x0.88",
+   "f0": 226.8,
+   "f1": 229,
+   "ease": "power1.in",
+   "refs": [
+    227,
+    228,
+    229
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "order": 1,
+   "what": "clip",
+   "refs": [
+    196
+   ]
+  },
+  {
+   "order": 2,
+   "what": "drop panel: fill, dashed/gold outline, cream layer, icon + text",
+   "refs": [
+    199,
+    205,
+    211
+   ]
+  },
+  {
+   "order": 3,
+   "what": "file chip: white, name, details",
+   "refs": [
+    213
+   ]
+  },
+  {
+   "order": 4,
+   "what": "the clip scaled into the thumbnail, then the card",
+   "refs": [
+    213,
+    217,
+    222
+   ]
+  },
+  {
+   "order": 5,
+   "what": "card outline, RAW tag, caption pill",
+   "refs": [
+    222,
+    223
+   ]
+  },
+  {
+   "order": 6,
+   "what": "side list on the right of the reference (not part of the effect)",
+   "refs": [
+    205
+   ]
+  }
+ ],
+ "geometry": {
+  "panel": {
+   "cx": 0.3372,
+   "cy": 0.3289,
+   "w": 0.5722,
+   "h": 0.343,
+   "radius_W": 0.0222,
+   "refs": [
+    202,
+    205
+   ]
+  },
+  "outline": {
+   "inset_W": 0.0153,
+   "line_px": 2,
+   "dash_px": 12.5,
+   "gap_px": 7.5,
+   "radius_W": 0.0139,
+   "refs": [
+    205,
+    213
+   ]
+  },
+  "icon": {
+   "size_W": 0.0417,
+   "dy_H": -0.0195,
+   "refs": [
+    205
+   ]
+  },
+  "chip": {
+   "w": 0.5458,
+   "h": 0.0984,
+   "radius_px": 8,
+   "thumb_scale": 0.0847,
+   "thumb_cx_from_left_W": 0.0556,
+   "name_left_W": 0.1188,
+   "refs": [
+    213
+   ]
+  },
+  "card": {
+   "scale": 0.3153,
+   "cx": 0.3382,
+   "cy": 0.3277,
+   "radius_px": 12,
+   "outline_px": 2,
+   "refs": [
+    220,
+    222
+   ]
+  },
+  "tag": {
+   "w_of_card": 0.176,
+   "h_of_card_w": 0.101,
+   "right_inset_of_card_w": 0.057,
+   "top_inset_of_card_w": 0.048,
+   "refs": [
+    222
+   ]
+  },
+  "caption": {
+   "w": 0.3625,
+   "h": 0.0359,
+   "gap_below_card_H": 0.025,
+   "radius_px": 8,
+   "refs": [
+    222
+   ]
+  }
+ },
+ "colors": {
+  "panel_fill": {
+   "hex": "#173626",
+   "refs": [
+    205
+   ]
+  },
+  "cream_flash": {
+   "hex": "#f0ebdd",
+   "refs": [
+    197
+   ]
+  },
+  "dashed_outline": {
+   "hex": "#6b8a7a",
+   "refs": [
+    205
+   ]
+  },
+  "gold_outline": {
+   "hex": "#bcbf8a",
+   "note": "brightest column",
+   "refs": [
+    213
+   ]
+  },
+  "icon": {
+   "hex": "#b6b686",
+   "refs": [
+    205
+   ]
+  },
+  "drop_text": {
+   "hex": "#ebfdf0",
+   "refs": [
+    205
+   ]
+  },
+  "chip": {
+   "hex": "#fdfdfd",
+   "refs": [
+    213
+   ]
+  },
+  "file_name": {
+   "hex": "#030302",
+   "refs": [
+    213
+   ]
+  },
+  "file_details": {
+   "hex": "#727272",
+   "refs": [
+    213
+   ]
+  },
+  "card_outline": {
+   "hex": "#ffffec",
+   "refs": [
+    222
+   ]
+  },
+  "caption_pill": {
+   "hex": "#fdfdf8",
+   "refs": [
+    222
+   ]
+  },
+  "caption_text": {
+   "hex": "#030200",
+   "refs": [
+    222
+   ]
+  },
+  "caption_time": {
+   "hex": "#9d5f6e",
+   "refs": [
+    222
+   ]
+  },
+  "tag_body": {
+   "hex": "#161005",
+   "refs": [
+    223
+   ]
+  },
+  "tag_text": {
+   "hex": "#e4dfd6",
+   "refs": [
+    223
+   ]
+  }
+ },
+ "font": {
+  "body": {
+   "guess": "neutral grotesque",
+   "bundled": "Inter",
+   "weights": {
+    "drop_text": 500,
+    "file_name": 700,
+    "caption": 700
+   },
+   "refs": [
+    205,
+    213,
+    222
+   ]
+  },
+  "mono": {
+   "guess": "monospace",
+   "bundled": "JetBrains Mono",
+   "refs": [
+    213,
+    223
+   ]
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-primary",
+   "original": "#173626",
+   "used_for": "drop panel fill (the dashed outline is a 42/58 mix of this and --brand-text-inverse)",
+   "refs": [
+    205,
+    213,
+    222
+   ]
+  },
+  {
+   "var": "--brand-surface",
+   "original": "#f0ebdd",
+   "used_for": "cream flash the panel opens with",
+   "refs": [
+    205,
+    213,
+    222
+   ]
+  },
+  {
+   "var": "--brand-accent",
+   "original": "#c4c28c",
+   "used_for": "download icon and the solid outline once the file lands",
+   "refs": [
+    205,
+    213,
+    222
+   ]
+  },
+  {
+   "var": "--brand-text-inverse",
+   "original": "#e4fae6",
+   "used_for": "drop zone text (renders as the measured #ebfdf0)",
+   "refs": [
+    205,
+    213,
+    222
+   ]
+  },
+  {
+   "var": "--brand-text",
+   "original": "#0a0a08",
+   "used_for": "file name and caption text",
+   "refs": [
+    205,
+    213,
+    222
+   ]
+  },
+  {
+   "var": "--brand-muted",
+   "original": "#5c5c5c",
+   "used_for": "file details line (thin mono glyphs render as the measured #727272)",
+   "refs": [
+    205,
+    213,
+    222
+   ]
+  },
+  {
+   "var": "--brand-secondary",
+   "original": "#a0606f",
+   "used_for": "coloured time at the start of the caption",
+   "refs": [
+    205,
+    213,
+    222
+   ]
+  },
+  {
+   "var": "--brand-font-body",
+   "original": "Inter (closest bundled match)",
+   "used_for": "drop zone text, file name, caption",
+   "refs": [
+    205,
+    213,
+    222
+   ]
+  },
+  {
+   "var": "--brand-font-mono",
+   "original": "JetBrains Mono (closest bundled match)",
+   "used_for": "file details line and the card tag",
+   "refs": [
+    205,
+    213,
+    222
+   ]
+  }
+ ]
+}

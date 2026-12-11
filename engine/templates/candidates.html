@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effect Cloner · pick effects</title>
+<style>
+  :root { --bg:#0f1113; --panel:#171a1d; --line:#2a2f35; --text:#e8eaed; --dim:#9aa1a9; --accent:#7cc4ff;
+          --overlay:#7cc4ff; --treatment:#ffb454; --cutout:#c792ea; --other:#7fd6a6; --persistent:#6b7380; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:rgba(15,17,19,.96); border-bottom:1px solid var(--line); padding:12px 20px; }
+  h1 { font-size:18px; margin:0 0 2px; }
+  .sub { color:var(--dim); font-size:13px; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  button { background:#22272c; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; font-size:13px; cursor:pointer; }
+  button:hover { border-color:#4a525b; }
+  button.on { background:var(--accent); color:#0b1520; border-color:var(--accent); }
+  button.primary { background:#e8eaed; color:#111; border-color:#e8eaed; font-weight:600; }
+  input[type=text] { background:#111417; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; font-size:13px; }
+  main { padding:16px 20px 80px; max-width:1400px; margin:0 auto; }
+  .top { display:grid; grid-template-columns:260px 1fr; gap:20px; align-items:start; }
+  .player { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px; position:sticky; top:120px; }
+  .player video { width:100%; border-radius:6px; background:#000; display:block; }
+  .fc { font:12px ui-monospace, Menlo, monospace; color:var(--dim); margin-top:6px; display:flex; justify-content:space-between; }
+  .tl { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .tl canvas { width:100%; display:block; cursor:pointer; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; color:var(--dim); font-size:12px; margin-top:6px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(420px, 1fr)); gap:16px; margin-top:20px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; display:grid; grid-template-columns:150px 1fr; gap:12px; outline:none; }
+  .card:focus-within, .card.focus { border-color:#5a646e; }
+  .card.sel { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+  .card video { width:150px; border-radius:6px; background:#000; display:block; }
+  .card h3 { margin:0; font-size:15px; display:flex; gap:8px; align-items:center; }
+  .num { font:600 12px ui-monospace, Menlo, monospace; color:var(--dim); }
+  .tag { font-size:11px; padding:1px 7px; border-radius:20px; color:#111; font-weight:600; }
+  .conf { font-size:11px; color:var(--dim); }
+  .conf.low { color:#ff8a80; } .conf.medium { color:#ffd27a; }
+  .range { font:12px ui-monospace, Menlo, monospace; color:var(--dim); margin:4px 0 6px; }
+  .desc { font-size:13px; margin:0 0 6px; }
+  .unsure { font-size:12px; color:#ffd27a; margin:0 0 6px; }
+  .ctrl { display:flex; gap:4px; margin-top:6px; flex-wrap:wrap; }
+  .ctrl button { padding:3px 7px; font-size:12px; }
+  .vf { font:11px ui-monospace, Menlo, monospace; color:var(--dim); margin-top:4px; text-align:center; }
+  .strip { grid-column:1 / -1; width:100%; border-radius:6px; display:block; cursor:zoom-in; }
+  .strip.big { cursor:zoom-out; }
+  .pick { display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer; user-select:none; }
+  .pick input { width:16px; height:16px; }
+  .section { margin:28px 0 0; font-size:13px; color:var(--dim); text-transform:uppercase; letter-spacing:.06em; }
+  .out { position:fixed; right:16px; bottom:16px; width:380px; max-width:calc(100vw - 32px); background:#1d2125; border:1px solid #3a4148; border-radius:10px; padding:12px; z-index:9; box-shadow:0 10px 30px rgba(0,0,0,.5); display:none; }
+  .out textarea { width:100%; height:130px; background:#111417; color:var(--text); border:1px solid var(--line); border-radius:6px; font:12px ui-monospace, Menlo, monospace; padding:8px; }
+  .help { color:var(--dim); font-size:12px; margin-top:8px; }
+  kbd { font:11px ui-monospace, Menlo, monospace; background:#22272c; border:1px solid var(--line); border-radius:4px; padding:0 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pick the effects to clone</h1>
+  <div class="sub" id="sub"></div>
+  <div class="bar">
+    <button id="all">Select all effects</button>
+    <button id="none">Clear</button>
+    <span style="width:10px"></span>
+    <button id="merge" title="Merge the 2+ selected cards into one effect">Merge selected</button>
+    <button id="split" title="Split the focused card at the frame it is paused on">Split focused at paused frame</button>
+    <input type="text" id="addf" placeholder="add: f300-f312 or 10.0-10.4s" size="22">
+    <button id="add">Add effect</button>
+    <span style="flex:1"></span>
+    <button class="primary" id="copy">Copy my picks</button>
+  </div>
+</header>
+<main>
+  <div class="top">
+    <div class="player">
+      <video id="main" muted playsinline controls preload="auto"></video>
+      <div class="fc"><span id="mainf">f0</span><span id="maint">0.00s</span></div>
+      <div class="ctrl">
+        <button data-r="0.25">0.25x</button><button data-r="0.5">0.5x</button><button data-r="1" class="on">1x</button>
+      </div>
+      <div class="help">Click the timeline to jump. <kbd>←</kbd> <kbd>→</kbd> step one frame in whichever video you clicked last.</div>
+    </div>
+    <div class="tl">
+      <canvas id="tl" height="10"></canvas>
+      <div class="legend">
+        <span><i style="background:#5f87a8"></i>frame change</span>
+        <span><i style="background:#a2753a"></i>color saturation</span>
+        <span><i style="background:#ff5c8a"></i>audio hit</span>
+        <span><i style="background:var(--overlay)"></i>overlay</span>
+        <span><i style="background:var(--treatment)"></i>treatment</span>
+        <span><i style="background:var(--cutout)"></i>cutout</span>
+        <span><i style="background:var(--other)"></i>other</span>
+        <span><i style="background:var(--persistent)"></i>runs the whole time</span>
+      </div>
+    </div>
+  </div>
+  <div class="section">Effects</div>
+  <div class="grid" id="effects"></div>
+  <div class="section">Things that stay on screen</div>
+  <div class="grid" id="persist"></div>
+</main>
+<div class="out" id="out">
+  <b>Paste this back to Claude</b>
+  <textarea id="outtxt" readonly></textarea>
+  <div class="bar"><button id="close">Close</button><span class="help" id="copied"></span></div>
+</div>
+<script>
+const D = /*__DATA__*/null;
+const fps = D.fps, N = D.frames;
+const COLORS = { overlay:'var(--overlay)', treatment:'var(--treatment)', cutout:'var(--cutout)', other:'var(--other)' };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const KEY = 'effect-cloner-picks:' + (D.source.url || D.video);
+const state = JSON.parse(localStorage.getItem(KEY) || '{"sel":[],"merges":[],"splits":[],"adds":[]}');
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const t = f => (f / fps).toFixed(2);
+let active = null;            // the video the arrow keys drive
+let focusCard = null;
+
+document.getElementById('sub').textContent =
+  `${D.candidates.filter(c => c.kind !== 'persistent').length} effects found, plus ${D.candidates.filter(c => c.kind === 'persistent').length} things that stay on screen · ` +
+  `${N} frames at ${fps} fps (${t(N)}s)` + (D.source.creator ? ` · source ${D.source.creator} (credit only)` : '');
+
+// ---------- main player
+const main = document.getElementById('main');
+main.src = D.video;
+const mainf = document.getElementById('mainf'), maint = document.getElementById('maint');
+const frameOf = v => Math.min(N - 1, Math.floor(v.currentTime * fps + 1e-4));
+function tickMain() { const f = frameOf(main); mainf.textContent = 'f' + f; maint.textContent = main.currentTime.toFixed(2) + 's'; drawTL(f); requestAnimationFrame(tickMain); }
+main.addEventListener('click', () => active = main);
+main.addEventListener('play', () => active = main);
+document.querySelectorAll('.player .ctrl button').forEach(b => b.onclick = () => {
+  main.playbackRate = +b.dataset.r; document.querySelectorAll('.player .ctrl button').forEach(x => x.classList.toggle('on', x === b));
+});
+const seekFrame = (v, f, base = 0) => { v.pause(); v.currentTime = (f - base + 0.5) / fps; };
+
+// ---------- timeline
+const cv = document.getElementById('tl'), cx = cv.getContext('2d');
+const effects = D.candidates.filter(c => c.kind !== 'persistent');
+const persist = D.candidates.filter(c => c.kind === 'persistent');
+// lay candidate bars into rows so overlaps are visible
+const lanes = [];
+[...persist, ...effects].forEach(c => {
+  let i = lanes.findIndex(l => l.every(o => c.f0 > o.f1 + 1 || c.f1 < o.f0 - 1));
+  if (i < 0) { lanes.push([]); i = lanes.length - 1; }
+  lanes[i].push(c); c._lane = i;
+});
+const SIG = 70, WORDS = 18, LANE = 18;
+function sizeTL() {
+  const w = cv.clientWidth, h = SIG + WORDS + lanes.length * LANE + 18;
+  cv.width = w * devicePixelRatio; cv.height = h * devicePixelRatio; cv.style.height = h + 'px';
+  cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+}
+function drawTL(cur) {
+  const w = cv.clientWidth, h = cv.height / devicePixelRatio, X = f => f / (N - 1) * w;
+  cx.clearRect(0, 0, w, h);
+  const mx = Math.max(...D.diff) || 1;
+  for (let f = 0; f < N; f++) {
+    const x = X(f);
+    cx.fillStyle = '#5f87a8'; const dh = D.diff[f] / mx * (SIG - 22); cx.fillRect(x, SIG - 22 - dh, Math.max(1, w / N), dh);
+    cx.fillStyle = '#a2753a'; const sh = D.sat[f] * 14; cx.fillRect(x, SIG - sh, Math.max(1, w / N), sh);
+  }
+  cx.fillStyle = '#ff5c8a'; D.hits.forEach(f => cx.fillRect(X(f), SIG - 22, 1.5, 6));
+  cx.fillStyle = '#9aa1a9'; cx.font = '10px -apple-system, sans-serif';
+  let lastX = -99; D.words.forEach(o => { const x = X(o.f); if (x - lastX > 34) { cx.fillText(o.w, x, SIG + 12); lastX = x; } });
+  [...persist, ...effects].forEach(c => {
+    const y = SIG + WORDS + c._lane * LANE, x0 = X(c.f0), x1 = Math.max(X(c.f1), x0 + 3);
+    cx.globalAlpha = state.sel.includes(c.id) ? 1 : 0.55;
+    cx.fillStyle = c.kind === 'persistent' ? css('--persistent') : css('--' + c.recipe);
+    cx.fillRect(x0, y, x1 - x0, LANE - 4);
+    cx.globalAlpha = 1; cx.fillStyle = '#0b0d0f'; cx.font = '600 10px -apple-system, sans-serif';
+    const label = (c.n ? c.n + ' ' : '') + c.name;
+    if (x1 - x0 > 30) { cx.save(); cx.beginPath(); cx.rect(x0, y, x1 - x0, LANE - 4); cx.clip(); cx.fillText(label, x0 + 3, y + 10); cx.restore(); }
+  });
+  for (let s = 0; s <= N / fps; s++) { const x = X(s * fps); cx.fillStyle = '#4a525b'; cx.fillRect(x, h - 14, 1, 4); cx.fillStyle = '#9aa1a9'; cx.fillText(s + 's', x + 2, h - 3); }
+  if (cur != null) { cx.fillStyle = '#fff'; cx.fillRect(X(cur), 0, 1.5, h); }
+}
+cv.addEventListener('click', e => {
+  const r = cv.getBoundingClientRect(), f = Math.round((e.clientX - r.left) / r.width * (N - 1));
+  const y = e.clientY - r.top;
+  const hit = [...persist, ...effects].find(c => { const ly = SIG + WORDS + c._lane * LANE; return y >= ly && y < ly + LANE && f >= c.f0 - 2 && f <= c.f1 + 2; });
+  if (hit) { document.getElementById('card-' + hit.id).scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  seekFrame(main, f); active = main;
+});
+
+// ---------- cards
+effects.forEach((c, i) => c.n = i + 1);
+function card(c) {
+  const el = document.createElement('div');
+  el.className = 'card'; el.id = 'card-' + c.id; el.tabIndex = 0;
+  const color = c.kind === 'persistent' ? 'var(--persistent)' : COLORS[c.recipe];
+  el.innerHTML = `
+    <div>
+      <video muted playsinline loop preload="metadata" src="${c.clip || ''}"></video>
+      <div class="vf">f${c.f0}</div>
+      <div class="ctrl"><button data-r="0.25" class="on">¼x</button><button data-r="0.5">½x</button><button data-r="1">1x</button><button data-s="-1">◀</button><button data-s="1">▶</button></div>
+    </div>
+    <div>
+      <h3>${c.n ? `<span class="num">${String(c.n).padStart(2, '0')}</span>` : ''}${c.name}
+        <span class="tag" style="background:${color}">${c.kind === 'persistent' ? 'stays on' : c.recipe}</span>
+        <span class="conf ${c.confidence}">${c.confidence} confidence</span></h3>
+      <div class="range">f${c.f0} to f${c.f1} · ${t(c.f0)} to ${t(c.f1 + 1)}s · ${c.f1 - c.f0 + 1} frames · ${c.trigger || ''}</div>
+      <p class="desc">${c.desc}</p>
+      ${c.unsure ? `<p class="unsure">? ${c.unsure}</p>` : ''}
+      <label class="pick"><input type="checkbox" ${state.sel.includes(c.id) ? 'checked' : ''}> Clone this</label>
+    </div>
+    ${c.strip ? `<img class="strip" src="${c.strip}" alt="every frame of ${c.name}" title="click to enlarge">` : ''}`;
+  const v = el.querySelector('video'), vf = el.querySelector('.vf'), base = c.clip_f0 ?? c.f0;
+  v.playbackRate = 0.25;
+  // play only while on screen
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !v.dataset.held) { v.playbackRate = +(el.querySelector('.ctrl .on')?.dataset.r || 0.25); v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.4 }).observe(v);
+  const tick = () => { vf.textContent = 'f' + (base + frameOf(v)) + (v.paused ? ' · paused' : ''); requestAnimationFrame(tick); }; tick();
+  el.querySelectorAll('.ctrl button').forEach(b => b.onclick = () => {
+    active = v; focusCard = c;
+    if (b.dataset.r) { el.querySelectorAll('.ctrl [data-r]').forEach(x => x.classList.toggle('on', x === b)); v.playbackRate = +b.dataset.r; delete v.dataset.held; v.play(); }
+    else { v.dataset.held = 1; seekFrame(v, base + frameOf(v) + (+b.dataset.s), base); }
+  });
+  v.onclick = () => { active = v; focusCard = c; if (v.paused) { delete v.dataset.held; v.play(); } else { v.dataset.held = 1; v.pause(); } };
+  el.addEventListener('focusin', () => { focusCard = c; active = v; });
+  el.querySelector('.pick input').onchange = e => {
+    state.sel = state.sel.filter(x => x !== c.id); if (e.target.checked) state.sel.push(c.id);
+    el.classList.toggle('sel', e.target.checked); save(); drawTL();
+  };
+  el.classList.toggle('sel', state.sel.includes(c.id));
+  const strip = el.querySelector('.strip');
+  if (strip) strip.onclick = () => { strip.classList.toggle('big'); strip.style.width = strip.classList.contains('big') ? '200%' : '100%'; };
+  c._v = v; c._base = base;
+  return el;
+}
+effects.forEach(c => document.getElementById('effects').appendChild(card(c)));
+persist.forEach(c => document.getElementById('persist').appendChild(card(c)));
+
+// ---------- keys: step frames in the last-used video
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault();
+  const v = active || main, d = e.key === 'ArrowRight' ? 1 : -1;
+  const base = v === main ? 0 : (D.candidates.find(c => c._v === v)?._base || 0);
+  v.dataset.held = 1; seekFrame(v, base + frameOf(v) + d, base);
+});
+
+// ---------- actions
+document.getElementById('all').onclick = () => { state.sel = effects.map(c => c.id); save(); refresh(); };
+document.getElementById('none').onclick = () => { state.sel = []; save(); refresh(); };
+document.getElementById('merge').onclick = () => {
+  const s = state.sel.slice(); if (s.length < 2) return alert('Tick 2 or more cards first, then press Merge.');
+  state.merges.push(s); save(); alert('Noted: merge ' + s.map(id => name(id)).join(' + '));
+};
+document.getElementById('split').onclick = () => {
+  if (!focusCard || !focusCard._v.paused) return alert('Pause a card on the frame where it should split (use ◀ ▶ or the arrow keys), then press Split.');
+  const f = focusCard._base + frameOf(focusCard._v);
+  state.splits.push({ id: focusCard.id, f }); save(); alert(`Noted: split ${focusCard.name} at f${f}`);
+};
+document.getElementById('add').onclick = () => {
+  const s = document.getElementById('addf').value.trim(); if (!s) return;
+  const m = s.match(/f?(\d+(?:\.\d+)?)(s?)\s*[-–to ]+\s*f?(\d+(?:\.\d+)?)(s?)/i);
+  if (!m) return alert('Write it like f300-f312 or 10.0-10.4s');
+  const sec = m[2] || m[4] || s.endsWith('s'); const a = sec ? Math.round(+m[1] * fps) : +m[1], b = sec ? Math.round(+m[3] * fps) : +m[3];
+  const note = prompt('What happens there? (a few words)') || '';
+  state.adds.push({ f0: a, f1: b, note }); save(); document.getElementById('addf').value = ''; alert(`Noted: new effect f${a} to f${b}`);
+};
+const name = id => { const c = D.candidates.find(c => c.id === id); return c ? `${c.n ? String(c.n).padStart(2, '0') + ' ' : ''}${c.name}` : id; };
+document.getElementById('copy').onclick = () => {
+  const lines = [];
+  lines.push('Clone: ' + (state.sel.length ? state.sel.map(name).join(', ') : '(none ticked)'));
+  state.merges.forEach(m => lines.push('Merge: ' + m.map(name).join(' + ')));
+  state.splits.forEach(s => lines.push(`Split: ${name(s.id)} at f${s.f}`));
+  state.adds.forEach(a => lines.push(`Add: f${a.f0} to f${a.f1}${a.note ? ' (' + a.note + ')' : ''}`));
+  const txt = lines.join('\n');
+  document.getElementById('outtxt').value = txt; document.getElementById('out').style.display = 'block';
+  navigator.clipboard?.writeText(txt).then(() => document.getElementById('copied').textContent = 'Copied to clipboard.').catch(() => document.getElementById('copied').textContent = 'Select the text and copy it.');
+};
+document.getElementById('close').onclick = () => document.getElementById('out').style.display = 'none';
+function refresh() {
+  D.candidates.forEach(c => { const el = document.getElementById('card-' + c.id); const on = state.sel.includes(c.id); el.classList.toggle('sel', on); el.querySelector('.pick input').checked = on; });
+  drawTL();
+}
+window.addEventListener('resize', () => { sizeTL(); drawTL(); });
+sizeTL(); drawTL(0); tickMain();
+</script>
+</body>
+</html>

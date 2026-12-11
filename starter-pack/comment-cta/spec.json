@@ -1,0 +1,655 @@
+{
+ "effect": "comment-cta",
+ "fps": 30,
+ "frames": {
+  "start": 549,
+  "end": 586,
+  "t0": 549,
+  "caption_end": 614,
+  "next_effect_starts": 589,
+  "refs": [
+   548,
+   549,
+   550,
+   586,
+   587,
+   589
+  ]
+ },
+ "trigger": {
+  "kind": "word",
+  "word": "comment",
+  "offset_s": 0.26,
+  "note": "the introducing word starts 18.04 s (f541); box ghost f549, half opaque f550, first letter f552.6",
+  "refs": [
+   541,
+   549,
+   550,
+   553
+  ]
+ },
+ "sound": {
+  "cue": null,
+  "note": "speech only; audio hits f552 (2.47) and f567 (2.38) are syllables",
+  "refs": [
+   552,
+   567
+  ]
+ },
+ "keyframes": [
+  {
+   "what": "comment card opacity",
+   "f0": 549,
+   "f1": 551,
+   "refs": [
+    549,
+    550,
+    551
+   ],
+   "v0": 0.05,
+   "v1": 1,
+   "ease": "none",
+   "note": "plus blur 3 px to 0"
+  },
+  {
+   "what": "comment card scale",
+   "f0": 549,
+   "f1": 553,
+   "refs": [
+    551,
+    552,
+    553
+   ],
+   "v0": 0.95,
+   "v1": 1,
+   "ease": "power2.out"
+  },
+  {
+   "what": "caption chip 1 opacity",
+   "f0": 552,
+   "f1": 554,
+   "refs": [
+    553,
+    554
+   ],
+   "v0": 0,
+   "v1": 1,
+   "ease": "none"
+  },
+  {
+   "what": "caption chip 1 scale",
+   "f0": 552,
+   "f1": 558.5,
+   "refs": [
+    554,
+    555,
+    556,
+    557,
+    558
+   ],
+   "v0": 0.6,
+   "v1": 1,
+   "ease": "back.out(1.7)",
+   "rmse": 0.0016
+  },
+  {
+   "what": "typing, one letter every 2 frames",
+   "f0": 552.6,
+   "f1": 558.6,
+   "refs": [
+    553,
+    555,
+    557,
+    559
+   ],
+   "counts": "1 letter f553, 2 letters f555, 3 letters f557, 4 letters f559"
+  },
+  {
+   "what": "send button grey -> green",
+   "f0": 553.4,
+   "f1": 555.4,
+   "refs": [
+    553,
+    554,
+    555,
+    556
+   ],
+   "ease": "power1.out"
+  },
+  {
+   "what": "caret blink off",
+   "f0": 560.6,
+   "f1": 562.6,
+   "refs": [
+    560,
+    561,
+    562,
+    563
+   ]
+  },
+  {
+   "what": "button press",
+   "f0": 566.6,
+   "f1": 568,
+   "refs": [
+    567,
+    568
+   ],
+   "v0": 1,
+   "v1": 0.853,
+   "ease": "power1.in"
+  },
+  {
+   "what": "button release",
+   "f0": 568,
+   "f1": 570,
+   "refs": [
+    569,
+    570
+   ],
+   "v0": 0.853,
+   "v1": 1,
+   "ease": "power1.out"
+  },
+  {
+   "what": "caret off for good",
+   "f0": 567.5,
+   "f1": 567.5,
+   "refs": [
+    567,
+    568
+   ]
+  },
+  {
+   "what": "caption chip 2 opacity + scale (chip 1 + 15 frames)",
+   "f0": 567,
+   "f1": 573.5,
+   "refs": [
+    568,
+    569,
+    570,
+    571,
+    572,
+    573
+   ],
+   "v0": 0.6,
+   "v1": 1,
+   "ease": "back.out(1.7)"
+  },
+  {
+   "what": "card corner radius pill -> rect (px)",
+   "f0": 568.8,
+   "f1": 573,
+   "refs": [
+    569,
+    570,
+    571,
+    572,
+    573
+   ],
+   "v0": 33,
+   "v1": 17,
+   "ease": "power1.out"
+  },
+  {
+   "what": "keyword drops (px)",
+   "f0": 568.75,
+   "f1": 572.75,
+   "refs": [
+    569,
+    570,
+    571,
+    572
+   ],
+   "v0": -9,
+   "v1": 0,
+   "ease": "power1.out",
+   "rmse_px": 0.22
+  },
+  {
+   "what": "header 'you · now' opacity",
+   "f0": 569,
+   "f1": 572.3,
+   "refs": [
+    570,
+    571,
+    572
+   ],
+   "v0": 0,
+   "v1": 1,
+   "ease": "power1.out"
+  },
+  {
+   "what": "arrow flies up (px)",
+   "f0": 570.25,
+   "f1": 572.75,
+   "refs": [
+    570,
+    571,
+    572
+   ],
+   "v0": 0,
+   "v1": -20,
+   "ease": "none"
+  },
+  {
+   "what": "button disc opacity",
+   "f0": 571,
+   "f1": 573,
+   "refs": [
+    571,
+    572,
+    573
+   ],
+   "v0": 1,
+   "v1": 0,
+   "ease": "power1.in"
+  },
+  {
+   "what": "button disc scale",
+   "f0": 571,
+   "f1": 573,
+   "refs": [
+    572
+   ],
+   "v0": 1,
+   "v1": 0.75,
+   "ease": "none"
+  },
+  {
+   "what": "heart outline opacity",
+   "f0": 571.5,
+   "f1": 573,
+   "refs": [
+    572,
+    573
+   ],
+   "v0": 0,
+   "v1": 1,
+   "ease": "none"
+  },
+  {
+   "what": "reply card y (px, from behind the comment)",
+   "f0": 570.75,
+   "f1": 576.5,
+   "refs": [
+    572,
+    573,
+    574,
+    575,
+    576,
+    577
+   ],
+   "v0": -66,
+   "v1": 0,
+   "ease": "back.out(1.2)",
+   "rmse_px": 0.34
+  },
+  {
+   "what": "reply card opacity",
+   "f0": 571,
+   "f1": 573,
+   "refs": [
+    572,
+    573
+   ],
+   "v0": 0,
+   "v1": 1,
+   "ease": "none"
+  },
+  {
+   "what": "reply words, each a 1-frame fade, 1.7 frames apart",
+   "f0": 571.9,
+   "f1": 578,
+   "refs": [
+    573,
+    574,
+    575,
+    576,
+    577,
+    578
+   ]
+  },
+  {
+   "what": "heart outline -> filled",
+   "f0": 578.75,
+   "f1": 578.75,
+   "refs": [
+    578,
+    579
+   ]
+  },
+  {
+   "what": "filled heart scale",
+   "f0": 578.75,
+   "f1": 584.5,
+   "refs": [
+    579,
+    580,
+    581,
+    582,
+    583,
+    584
+   ],
+   "v0": 1.5,
+   "v1": 1,
+   "ease": "back.out(1.2)",
+   "rmse": 0.0075
+  },
+  {
+   "what": "reply wipe up from the bottom",
+   "f0": 584,
+   "f1": 586,
+   "refs": [
+    584,
+    585,
+    586
+   ],
+   "v0": 0,
+   "v1": 1,
+   "ease": "power1.in",
+   "note": "plus y -4 px linear"
+  },
+  {
+   "what": "comment wipe up from the bottom",
+   "f0": 585,
+   "f1": 587,
+   "refs": [
+    585,
+    586,
+    587
+   ],
+   "v0": 0,
+   "v1": 1,
+   "ease": "power1.in",
+   "note": "plus y -4 px linear"
+  }
+ ],
+ "layers": [
+  {
+   "name": "reply card",
+   "z": 1,
+   "refs": [
+    572,
+    580
+   ]
+  },
+  {
+   "name": "comment card (avatar, header, typed keyword + caret / placeholder, send button, heart)",
+   "z": 2,
+   "refs": [
+    552,
+    560,
+    580
+   ]
+  },
+  {
+   "name": "caption chips",
+   "z": 3,
+   "refs": [
+    556,
+    571,
+    580
+   ]
+  }
+ ],
+ "geometry": {
+  "comment_card": {
+   "x0": 0.0417,
+   "y0": 0.1562,
+   "x1": 0.6333,
+   "y1": 0.2078,
+   "radius_px_pre": 33,
+   "radius_px_post": 17,
+   "refs": [
+    560,
+    580
+   ]
+  },
+  "comment_avatar": {
+   "cx": 0.088,
+   "cy": 0.1823,
+   "d_w": 0.0564,
+   "refs": [
+    560,
+    580
+   ]
+  },
+  "button": {
+   "cx": 0.588,
+   "cy": 0.1823,
+   "d_w": 0.057,
+   "refs": [
+    556,
+    565
+   ]
+  },
+  "heart": {
+   "cx": 0.589,
+   "cy": 0.1812,
+   "refs": [
+    575,
+    582
+   ]
+  },
+  "typed_text": {
+   "x0": 0.1347,
+   "cap_rows_px_pre": [
+    224,
+    243
+   ],
+   "cap_rows_px_post": [
+    233,
+    252
+   ],
+   "refs": [
+    560,
+    580
+   ]
+  },
+  "header": {
+   "rows_px": [
+    215,
+    226
+   ],
+   "refs": [
+    580
+   ]
+  },
+  "reply_card": {
+   "x0": 0.0972,
+   "y0": 0.2148,
+   "x1": 0.6333,
+   "y1": 0.2664,
+   "refs": [
+    580
+   ]
+  },
+  "reply_avatar": {
+   "cx": 0.1469,
+   "cy": 0.2413,
+   "d_w": 0.0513,
+   "refs": [
+    580
+   ]
+  },
+  "reply_text": {
+   "x0": 0.1875,
+   "rows_px": [
+    299,
+    329
+   ],
+   "refs": [
+    580
+   ]
+  },
+  "caption_chip1": {
+   "x0": 0.2611,
+   "y0": 0.6219,
+   "x1": 0.7375,
+   "y1": 0.668,
+   "refs": [
+    580
+   ]
+  },
+  "caption_chip2": {
+   "x0": 0.2264,
+   "y0": 0.668,
+   "x1": 0.7736,
+   "y1": 0.7141,
+   "refs": [
+    580
+   ]
+  }
+ },
+ "colors": {
+  "card": {
+   "hex": "#fdfdfd",
+   "refs": [
+    580
+   ]
+  },
+  "text": {
+   "hex": "#020202",
+   "refs": [
+    580
+   ]
+  },
+  "placeholder": {
+   "hex": "#a7a8a4",
+   "refs": [
+    552
+   ]
+  },
+  "time_label": {
+   "hex": "#9d9d9d",
+   "refs": [
+    580
+   ]
+  },
+  "button_on": {
+   "hex": "#273f32",
+   "refs": [
+    560
+   ]
+  },
+  "button_off": {
+   "hex": "#d4d3cc",
+   "refs": [
+    552
+   ]
+  },
+  "arrow": {
+   "hex": "#f1fff9",
+   "refs": [
+    560
+   ]
+  },
+  "heart": {
+   "hex": "#bf5c71",
+   "refs": [
+    580
+   ]
+  },
+  "caption_keyword": {
+   "hex": "#1f322c",
+   "refs": [
+    580
+   ]
+  },
+  "avatar_disc": {
+   "hex": "#78987d",
+   "refs": [
+    580
+   ]
+  },
+  "avatar_glyph": {
+   "hex": "#f0f8e2",
+   "refs": [
+    580
+   ]
+  }
+ },
+ "font": {
+  "guess": "Inter (bold keyword and caption, medium reply, semibold names)",
+  "bundled": "Inter",
+  "refs": [
+   560,
+   580
+  ]
+ },
+ "brand_slots": {
+  "--brand-surface": {
+   "original": "#fdfdfd",
+   "refs": [
+    580
+   ]
+  },
+  "--brand-text": {
+   "original": "#0a0a0a",
+   "refs": [
+    580
+   ]
+  },
+  "--brand-muted": {
+   "original": "#9c9c98",
+   "refs": [
+    552,
+    580
+   ]
+  },
+  "--brand-primary": {
+   "original": "#253b30",
+   "refs": [
+    560,
+    580
+   ]
+  },
+  "--brand-text-inverse": {
+   "original": "#f4fbf6",
+   "refs": [
+    560
+   ]
+  },
+  "--brand-alert": {
+   "original": "#bf5c71",
+   "refs": [
+    582
+   ]
+  },
+  "--brand-font-body": {
+   "original": "Inter",
+   "refs": [
+    560
+   ]
+  },
+  "--brand-font-heading": {
+   "original": "Inter Bold",
+   "refs": [
+    580
+   ]
+  }
+ },
+ "inferred": [
+  {
+   "what": "caption exit is a hard cut at effect end + caption_tail (never seen: the clip ends with it on screen)",
+   "refs": [
+    614
+   ]
+  },
+  {
+   "what": "heart settles and stays; the original keeps breathing 0.97-1.04 to f586",
+   "refs": [
+    582,
+    586
+   ]
+  },
+  {
+   "what": "reply card height stretch (2-3 px at f574-f575) not rebuilt",
+   "refs": [
+    574,
+    575
+   ]
+  }
+ ]
+}

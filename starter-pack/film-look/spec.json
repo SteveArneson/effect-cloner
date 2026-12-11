@@ -1,0 +1,273 @@
+{
+ "frames": {
+  "first": 375,
+  "last": 407,
+  "line_visible": [
+   376,
+   382
+  ],
+  "full_look": [
+   383,
+   407
+  ],
+  "cut": 408,
+  "refs": [
+   "f375",
+   "f376",
+   "f382",
+   "f383",
+   "f407",
+   "f408"
+  ]
+ },
+ "trigger": {
+  "kind": "word",
+  "word": "key word",
+  "word_start_s": 12.48,
+  "effect_start_s": 12.5,
+  "offset_s": 0.02,
+  "refs": [
+   "f374",
+   "f375"
+  ]
+ },
+ "sound": {
+  "present": false,
+  "note": "speech only at the wipe",
+  "refs": [
+   "f375"
+  ]
+ },
+ "keyframes": [
+  {
+   "what": "wipe line centre y (frac H)",
+   "from": 0.0,
+   "to": 1.0,
+   "f0": 375,
+   "f1": 382,
+   "ease": "power1.inOut",
+   "rmse": 0.00015,
+   "measured": {
+    "376": 0.0406,
+    "377": 0.1633,
+    "378": 0.3676,
+    "379": 0.6328,
+    "380": 0.8367,
+    "381": 0.959,
+    "382": 1.0
+   },
+   "refs": [
+    "f376",
+    "f377",
+    "f378",
+    "f379",
+    "f380",
+    "f381",
+    "f382"
+   ]
+  },
+  {
+   "what": "look on above the line (hard edge, no fade)",
+   "f0": 375,
+   "f1": 382,
+   "patch_switch_frames": {
+    "ceiling top": 376,
+    "ceiling centre": 377,
+    "left wall": 378,
+    "picture": 379,
+    "left wall low": 380
+   },
+   "refs": [
+    "f376",
+    "f377",
+    "f378",
+    "f379",
+    "f380"
+   ]
+  },
+  {
+   "what": "zoom jolt (scale)",
+   "from": 1.0398,
+   "to": 1.0049,
+   "f0": 390,
+   "f1": 400,
+   "ease": "power4.out",
+   "rmse": 0.00034,
+   "measured": {
+    "389": 1.0004,
+    "390": 1.0398,
+    "391": 1.0252,
+    "392": 1.016,
+    "393": 1.0112,
+    "394": 1.0081,
+    "395": 1.0065
+   },
+   "refs": [
+    "f389",
+    "f390",
+    "f395",
+    "f400"
+   ]
+  },
+  {
+   "what": "look cuts off",
+   "f": 408,
+   "ease": "none",
+   "refs": [
+    "f407",
+    "f408"
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "name": "clip, ungraded",
+   "note": "visible below the line during the wipe",
+   "refs": [
+    "f378",
+    "f379"
+   ]
+  },
+  {
+   "name": "graded copy",
+   "note": "LUT + grain, zoom 1.005 + weave, clipped above the line",
+   "refs": [
+    "f383",
+    "f407"
+   ]
+  },
+  {
+   "name": "vignette",
+   "note": "black radial overlay, clipped above the line",
+   "refs": [
+    "f379",
+    "f385"
+   ]
+  },
+  {
+   "name": "wipe line",
+   "note": "drawn over everything",
+   "refs": [
+    "f377",
+    "f378"
+   ]
+  }
+ ],
+ "geometry": {
+  "line_thickness_frac_h": 0.0031,
+  "line_spans": "full width",
+  "vignette": {
+   "model": "alpha 0 at r 0.81 rising linearly to 0.45 at r 1.414 (corners); r in half-frame units per axis (ellipse)",
+   "measured_v": {
+    "0.775": 1.0,
+    "0.875": 0.957,
+    "0.975": 0.879,
+    "1.075": 0.803,
+    "1.175": 0.733,
+    "1.275": 0.646,
+    "1.375": 0.587
+   }
+  },
+  "zoom_base": 1.005,
+  "weave": {
+   "scale_range": [
+    1.0,
+    1.0099
+   ],
+   "dx_frac_w": [
+    -0.0048,
+    0.0017
+   ],
+   "dy_frac_h": [
+    -0.0009,
+    0.0026
+   ],
+   "rot_deg": [
+    0.0,
+    0.21
+   ],
+   "kind": "slow drift, rebuilt as seeded smooth noise"
+  },
+  "letterbox": "none",
+  "refs": [
+   "f377",
+   "f383",
+   "f390",
+   "f407"
+  ]
+ },
+ "colors": {
+  "line": "#f0e5cf",
+  "grade": {
+   "lut": "assets/film-look.cube",
+   "fit_de_median": 1.06,
+   "fit_de_p90": 2.9,
+   "ungraded_de_median": 10.62,
+   "samples_ungraded_to_graded": {
+    "ceiling": [
+     "#948c7d",
+     "#7a7661"
+    ],
+    "dark wall": [
+     "#342e1a",
+     "#0e0f01"
+    ],
+    "picture": [
+     "#b0977c",
+     "#9b8362"
+    ],
+    "picture mat": [
+     "#d2bb94",
+     "#dbb380"
+    ]
+   },
+   "saturation_hsv_s": {
+    "background": [
+     0.333,
+     0.282
+    ],
+    "centre": [
+     0.315,
+     0.338
+    ]
+   }
+  },
+  "grain": {
+   "hyperframes": {
+    "grain": 0.3,
+    "grainSize": 1.0
+   },
+   "inferred": true,
+   "measured_temporal_std_luma": 2.33,
+   "measured_temporal_std_blur15": 1.6,
+   "measured_spatial_hp_std": 0.69
+  },
+  "flicker": "none",
+  "light_leaks": "none",
+  "refs": [
+   "f374",
+   "f383",
+   "f385",
+   "f395",
+   "f407"
+  ]
+ },
+ "font": {
+  "none": true,
+  "note": "no text in this effect",
+  "refs": [
+   "f383"
+  ]
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-surface",
+   "original": "#f0e5cf",
+   "used_for": "wipe line",
+   "refs": [
+    "f377",
+    "f380"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>{{TITLE}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root { --bg: #f5f4f0; --card: #fff; --ink: #1b1b1b; --muted: #6b6b6b; --line: #e2e0d8; --chip: #ecebe5; --on: #1b1b1b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 -apple-system, system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); padding: 14px 20px 10px; }
+  h1 { font-size: 20px; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; }
+  h1 small { font-size: 13px; color: var(--muted); font-weight: 400; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+  input[type=search] { flex: 1 1 260px; max-width: 420px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+  select, button { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
+  .chip { padding: 3px 10px; border-radius: 999px; background: var(--chip); border: 1px solid transparent; font-size: 12px; cursor: pointer; user-select: none; }
+  .chip.on { background: var(--on); color: #fff; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; padding: 18px 20px 60px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .media { position: relative; aspect-ratio: 9 / 16; background: #222; }
+  .media video, .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .badge { position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: .04em; }
+  .badge.draft { background: #ffd666; color: #3a2c00; } .badge.verified { background: #2f8f55; color: #fff; }
+  .speed { position: absolute; bottom: 8px; right: 8px; font-size: 11px; padding: 2px 8px; border-radius: 6px; border: 0; background: rgba(0,0,0,.55); color: #fff; }
+  .match { position: absolute; top: 8px; right: 8px; font-size: 11px; padding: 2px 8px; border-radius: 6px; background: rgba(0,0,0,.55); color: #fff; }
+  .match.fail { background: #a12a2a; }
+  .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .name { font-weight: 700; font-size: 15px; }
+  .what { color: var(--muted); font-size: 13px; }
+  .meta { font-size: 12px; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tags span { font-size: 11px; background: var(--chip); padding: 1px 7px; border-radius: 999px; }
+  .copy { margin-top: auto; font-size: 12px; }
+  .copy.done { background: #2f8f55; color: #fff; border-color: #2f8f55; }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 60px 0; }
+  .credit { font-size: 11px; color: var(--muted); }
+  .credit a { color: inherit; }
+</style></head>
+<body>
+<header>
+  <h1>{{TITLE}} <small id="count"></small></h1>
+  <div class="row">
+    <input type="search" id="q" placeholder="Search effects: split, zoom, caption, grade…" autofocus>
+    <select id="dur"><option value="">Any length</option><option value="0-0.7">Under 0.7 s</option><option value="0.7-1.5">0.7 to 1.5 s</option><option value="1.5-99">Over 1.5 s</option></select>
+    <select id="status"><option value="">Draft and verified</option><option value="verified">Verified only</option><option value="draft">Drafts only</option></select>
+    <label style="font-size:12px"><input type="checkbox" id="slow"> Slow motion</label>
+  </div>
+  <div class="row" id="chips"></div>
+</header>
+<main id="grid"></main>
+<script>
+const FX = /*__DATA__*/[];
+const grid = document.getElementById('grid'), q = document.getElementById('q');
+const on = new Set();
+const tagCount = {};
+FX.forEach(e => new Set([e.recipe, ...e.tags]).forEach(t => t && (tagCount[t] = (tagCount[t] || 0) + 1)));
+const chips = document.getElementById('chips');
+Object.entries(tagCount).sort((a, b) => b[1] - a[1]).slice(0, 40).forEach(([t, n]) => {
+  const c = document.createElement('span'); c.className = 'chip'; c.textContent = `${t} ${n}`;
+  c.onclick = () => { on.has(t) ? on.delete(t) : on.add(t); c.classList.toggle('on'); draw(); };
+  chips.appendChild(c);
+});
+const io = new IntersectionObserver(es => es.forEach(en => {
+  const v = en.target;
+  if (en.isIntersecting) {
+    if (!v.src && v.dataset.src) v.src = v.dataset.src;
+    v.playbackRate = document.getElementById('slow').checked ? 0.25 : 1;
+    v.play().catch(() => {});
+  } else v.pause();
+}), { rootMargin: '200px' });
+function cmd(e) {
+  const when = e.trigger === 'word' ? 'when I say "WORD"' : 'at 0:03';
+  return `Put the ${e.name} effect (${e.id}) on my clip ${when}, in my brand.`;
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function draw() {
+  const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const [lo, hi] = (document.getElementById('dur').value || '0-999').split('-').map(Number);
+  const st = document.getElementById('status').value;
+  const list = FX.filter(e => {
+    const hay = [e.id, e.name, e.what, e.recipe, ...e.tags].join(' ').toLowerCase();
+    return words.every(w => hay.includes(w)) && [...on].every(t => e.recipe === t || e.tags.includes(t))
+      && e.dur >= lo && e.dur < hi && (!st || e.status === st);
+  });
+  document.getElementById('count').textContent = `${list.length} of ${FX.length} effects`;
+  grid.querySelectorAll('video').forEach(v => io.unobserve(v));
+  grid.innerHTML = list.length ? '' : `<div class="empty">${FX.length ? 'Nothing matches. Clear the search or the tag chips.' : 'No effects yet. Clone one from a reel to fill this page.'}</div>`;
+  list.forEach(e => {
+    const m = e.match, card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `
+      <div class="media">
+        ${e.preview ? `<video muted loop playsinline preload="none" data-src="${esc(e.preview)}" ${e.poster ? `poster="${esc(e.poster)}"` : ''}></video>` : (e.poster ? `<img src="${esc(e.poster)}" loading="lazy">` : '')}
+        <span class="badge ${e.status}">${e.status}</span>
+        ${m ? `<span class="match ${m.pass ? '' : 'fail'}">${m.pass ? 'match' : 'check'} ${m.passed}/${m.metrics}</span>` : ''}
+        ${e.preview ? '<button class="speed">¼x</button>' : ''}
+      </div>
+      <div class="body">
+        <div class="name">${esc(e.name)}</div>
+        <div class="what">${esc(e.what)}</div>
+        <div class="meta">${e.dur.toFixed(2)} s · ${esc(e.recipe)}${e.needs.length ? ' · needs ' + esc(e.needs.join(', ')) : ''}${e.slots.length ? ' · ' + e.slots.length + ' brand slots' : ''}</div>
+        <div class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+        ${e.credit ? `<div class="credit">Technique seen in <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.credit)}</a></div>` : ''}
+        <button class="copy" title="${esc(cmd(e))}">Copy a request for Claude</button>
+      </div>`;
+    const v = card.querySelector('video');
+    if (v) {
+      io.observe(v);
+      const sp = card.querySelector('.speed');
+      sp.onclick = () => { v.playbackRate = v.playbackRate === 1 ? 0.25 : 1; sp.textContent = v.playbackRate === 1 ? '¼x' : '1x'; };
+    }
+    const b = card.querySelector('.copy');
+    b.onclick = async () => {
+      const t = cmd(e);
+      try { await navigator.clipboard.writeText(t); } catch (_) {
+        const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      b.textContent = 'Copied'; b.classList.add('done'); setTimeout(() => { b.textContent = 'Copy apply command'; b.classList.remove('done'); }, 1400);
+    };
+    grid.appendChild(card);
+  });
+}
+['input', 'change'].forEach(ev => { q.addEventListener(ev, draw); document.getElementById('dur').addEventListener(ev, draw); document.getElementById('status').addEventListener(ev, draw); });
+document.getElementById('slow').onchange = () => grid.querySelectorAll('video').forEach(v => v.playbackRate = document.getElementById('slow').checked ? 0.25 : 1);
+draw();
+</script>
+</body></html>

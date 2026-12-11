@@ -1,0 +1,185 @@
+{
+ "id": "storyboard-deck",
+ "name": "Storyboard deck",
+ "what": "A deck of storyboard cards slides in on the left, deals its cards one by one into a row of portrait thumbnails (each flips face up as it flies), the last card pops up in place, then the whole row drops off the bottom.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "overlay",
+ "tags": [
+  "overlay",
+  "cards",
+  "deal",
+  "flip",
+  "storyboard",
+  "thumbnails",
+  "row",
+  "build-up",
+  "drop-out"
+ ],
+ "fps": 30,
+ "duration_s": 1.2167,
+ "duration_from_params": "0.8833 + hold",
+ "needs": [],
+ "trigger": {
+  "kind": "word",
+  "offset_s": -0.09,
+  "note": "In the reference the deck starts sliding in at f126.25, 0.03 s before the whisper start of the key word (4.24 s, f127.2). The effect's t = 0 is 1.75 frames before that: place it at the word start - 0.09 s."
+ },
+ "params": {
+  "images": {
+   "type": "list",
+   "default": [
+    "{{ASSET}}/card1.svg",
+    "{{ASSET}}/card2.svg",
+    "{{ASSET}}/card3.svg",
+    "{{ASSET}}/card4.svg",
+    "{{ASSET}}/card5.svg"
+   ],
+   "label": "Card pictures in deal order (the first lands in the rightmost slot). Use your own 9:16 frames or thumbnails (paths reachable from the render project). Defaults are neutral placeholders"
+  },
+  "count": {
+   "type": "number",
+   "default": 5,
+   "min": 1,
+   "max": 8,
+   "label": "Number of cards (pictures and texts are cycled if the lists are shorter). Above 5, lower size so the row fits"
+  },
+  "captions": {
+   "type": "list",
+   "default": [
+    "\u201cOpen on the hook line.\u201d",
+    "\u201cShow the problem in one shot.\u201d",
+    "\u201cThe turn: what changed.\u201d",
+    "\u201cProof on screen.\u201d",
+    "\u201cClose with the ask.\u201d"
+   ],
+   "label": "Caption under each picture, deal order"
+  },
+  "labels": {
+   "type": "list",
+   "default": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05"
+   ],
+   "label": "Shot label on each card's strip and deck header, deal order"
+  },
+  "timecodes": {
+   "type": "list",
+   "default": [
+    "0:00.0-0:03.0",
+    "0:03.0-0:06.5",
+    "0:06.5-0:10.0",
+    "0:10.0-0:13.5",
+    "0:13.5-0:17.0"
+   ],
+   "label": "Timecode on each card's strip and deck header, deal order"
+  },
+  "scripts": {
+   "type": "list",
+   "default": [
+    "\u201cOpen on the hook line.\u201d",
+    "\u201cShow the problem in one shot.\u201d",
+    "\u201cThe turn: what changed.\u201d",
+    "\u201cProof on screen.\u201d",
+    "\u201cClose with the ask.\u201d"
+   ],
+   "label": "Script line on the back of each card (shown on the deck before it is dealt), deal order"
+  },
+  "notes": {
+   "type": "list",
+   "default": [
+    "Wide shot, face to camera. Title pops in on the first word.",
+    "Cut in close. Keep it under two seconds.",
+    "Slow push in while the line lands.",
+    "Screen grab over the shoulder, then back to camera.",
+    "Hold the last frame a beat before the cut."
+   ],
+   "label": "Shot note on the back of each card, deal order"
+  },
+  "button": {
+   "type": "string",
+   "default": "Add a note",
+   "label": "Small button text at the bottom of the deck card"
+  },
+  "x": {
+   "type": "number",
+   "default": 0.4558,
+   "min": 0.2,
+   "max": 0.8,
+   "label": "Row centre x (fraction of frame width)"
+  },
+  "y": {
+   "type": "number",
+   "default": 0.684,
+   "min": 0.1,
+   "max": 0.9,
+   "label": "Row centre y (fraction of frame height)"
+  },
+  "size": {
+   "type": "number",
+   "default": 1.0,
+   "min": 0.5,
+   "max": 1.5,
+   "label": "Card size and spacing (1 = original: card 0.1425 W x 0.157 H, slots 0.1726 W apart)"
+  },
+  "hold": {
+   "type": "number",
+   "default": 0.3333,
+   "min": 0,
+   "max": 10,
+   "unit": "s",
+   "label": "How long the finished row stays up after the last card lands, before it drops"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-surface",
+   "original": "#efebdf",
+   "used_for": "card paper (fronts)"
+  },
+  {
+   "var": "--brand-primary",
+   "original": "#253c2c",
+   "used_for": "strip under each picture and the deck card's header bar (#263f2e)"
+  },
+  {
+   "var": "--brand-text",
+   "original": "#3b3a33",
+   "used_for": "captions"
+  },
+  {
+   "var": "--brand-font-serif",
+   "original": "EB Garamond italic (closest bundled match)",
+   "used_for": "captions, script lines and notes"
+  },
+  {
+   "var": "--brand-font-mono",
+   "original": "JetBrains Mono (closest bundled match)",
+   "used_for": "labels and timecodes"
+  },
+  {
+   "var": "--brand-font-body",
+   "original": "Inter",
+   "used_for": "deck button"
+  }
+ ],
+ "layers": [
+  "deck: a stack of card backs (script side up), tilted -3 deg, slides in from the left edge",
+  "card fronts: picture, dark strip with label and timecode, italic caption; each flies from the deck to its slot",
+  "row wrapper: the small landing bump and the drop off the bottom"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 45,
+  "metrics": 45,
+  "failed": []
+ },
+ "variants": []
+}

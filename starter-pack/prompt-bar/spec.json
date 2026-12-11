@@ -1,0 +1,72 @@
+{
+ "effect": "prompt-bar",
+ "fps": 30,
+ "frames": {"start": 98, "end": 123, "t0": 97, "refs": [97, 98, 123, 124]},
+ "trigger": {"kind": "word", "word": "prompt", "offset_s": -0.127, "note": "bar shows at f98, word starts f100.8, first letter f100", "refs": [98, 100, 101]},
+ "sound": {"cue": null, "note": "speech only; hits at f102 (1.47) and f110 (2.05) are syllables", "refs": [102, 110]},
+ "keyframes": [
+  {"what": "bar opacity", "f0": 97.25, "f1": 100.25, "v0": 0, "v1": 1, "ease": "circ.out", "rmse": 0.004, "refs": [98, 99, 100]},
+  {"what": "bar y offset (frac H)", "f0": 97.25, "f1": 100.25, "v0": 0.0055, "v1": 0, "ease": "power1.out", "refs": [98, 99, 100]},
+  {"what": "bar revealed width (fraction of full width)", "f0": 97.4, "f1": 105.25, "v0": 0.5, "v1": 1, "ease": "expo.out", "rmse_px": 0.8, "refs": [98, 99, 100, 101, 102, 103, 104]},
+  {"what": "typing: first key, frames per key, extra frames after a space, last key", "f0": 99.95, "f1": 109.2, "per_key_f": 0.65, "space_extra_f": 3.4, "counts": "f99 0, f100 1, f101 2, f102 4, f103 5, f104-f107 7, f108 8, f109 9, f110 10", "refs": [99, 100, 101, 102, 103, 104, 107, 108, 109, 110]},
+  {"what": "caret hidden", "f0": 111.5, "refs": [111, 112]},
+  {"what": "label roll PROMPT -> SENT (20 px slot)", "f0": 111.5, "f1": 113.67, "ease": "power1.inOut", "refs": [112, 113, 114]},
+  {"what": "button press scale", "f0": 112.0, "f1": 114.0, "v0": 1, "v1": 0.849, "ease": "circ.in", "rmse": 0.0004, "refs": [113, 114]},
+  {"what": "arrow moves up one button width", "f0": 112.5, "f1": 114.5, "ease": "power1.in", "refs": [113, 114, 115]},
+  {"what": "progress strip grows from the left", "f0": 113.65, "f1": 115.08, "ease": "none", "refs": [114, 115, 116]},
+  {"what": "button release scale", "f0": 114.0, "f1": 119.5, "v0": 0.849, "v1": 1, "ease": "back.out(1.7)", "rmse": 0.0017, "refs": [115, 116, 117, 118, 119, 120]},
+  {"what": "typed line rolls up 46 px", "f0": 114.6, "f1": 116.2, "ease": "power1.in", "refs": [115, 116]},
+  {"what": "label roll SENT -> DONE", "f0": 114.9, "f1": 117.07, "ease": "power1.inOut", "refs": [116, 117]},
+  {"what": "italic line rolls up 46 px into place", "f0": 116.2, "f1": 117.8, "ease": "power1.out", "refs": [117, 118]},
+  {"what": "check mark scale", "f0": 116.0, "f1": 120.0, "v0": 0, "v1": 1, "ease": "back.out(1.2)", "rmse": 0.013, "refs": [117, 118, 119, 120]},
+  {"what": "exit: opacity 1 -> 0, y -0.0094 H, revealed width 1 -> 0.965", "f0": 122.5, "f1": 124.0, "ease": "none", "confidence": "inferred (one frame of data)", "refs": [122, 123, 124]}
+ ],
+ "layers": [
+  {"order": 1, "what": "bar fill, rounded, clipped while it opens", "refs": [99, 110]},
+  {"order": 2, "what": "status label slot (PROMPT, dot + SENT, dot + DONE)", "refs": [110, 114, 120]},
+  {"order": 3, "what": "text window (typed text + caret, then italic done text)", "refs": [110, 120]},
+  {"order": 4, "what": "send button with arrow, then check", "refs": [110, 120]},
+  {"order": 5, "what": "progress strip on the bottom edge", "refs": [115, 122]}
+ ],
+ "geometry": {
+  "bar": {"x0": 0.0347, "x1": 0.6375, "y0": 0.2371, "y1": 0.3144, "radius_w": 0.0361, "refs": [110]},
+  "label_prompt": {"x0": 0.079, "x1": 0.160, "y0": 0.2539, "y1": 0.2617, "refs": [110]},
+  "status_dot": {"cx": 0.0813, "cy": 0.2586, "d_px": 5, "refs": [114, 120]},
+  "typed_text": {"x0": 0.0806, "x1": 0.2792, "y0": 0.2758, "y1": 0.2984, "refs": [112]},
+  "caret": {"w_px": 2.5, "y0": 0.2727, "y1": 0.2984, "gap_px": 2, "refs": [110, 111]},
+  "done_text": {"x0": 0.0778, "x1": 0.3236, "y0": 0.2711, "y1": 0.3023, "refs": [120]},
+  "button": {"cx": 0.5685, "cy": 0.2760, "d": 0.0776, "refs": [104, 110, 120]},
+  "arrow_px": {"w": 19, "h": 24, "refs": [110]},
+  "check_px": {"w": 23, "h": 17, "refs": [120]},
+  "strip": {"h_px": 4.5, "refs": [115, 120]},
+  "label_slot_px": {"top": 16.5, "h": 20, "refs": [113, 116]},
+  "text_window_px": {"top": 38.5, "h": 46, "refs": [116, 117]},
+  "rotation_deg": {"value": 0, "refs": [104, 120]}
+ },
+ "colors": {
+  "bar": {"hex": "#eeeade", "refs": [110]},
+  "button": {"hex": "#193527", "refs": [110]},
+  "strip": {"hex": "#243427", "note": "button green after blur on a thin line", "refs": [120]},
+  "label": {"hex": "#7f7c6f", "refs": [110]},
+  "typed_text": {"hex": "#080400", "refs": [111]},
+  "done_text": {"hex": "#232416", "refs": [120]},
+  "dot": {"hex": "#abad7d", "refs": [120]},
+  "glyph": {"hex": "#edfcf1", "refs": [110, 120]}
+ },
+ "font": {
+  "label": {"guess": "JetBrains Mono", "weight": 500, "tracking_em": 0.10, "case": "upper", "confidence": "inferred", "refs": [110]},
+  "typed": {"guess": "Inter", "weight": 400, "tracking_em": -0.04, "confidence": "inferred", "refs": [111]},
+  "done": {"guess": "EB Garamond", "style": "italic", "weight": 400, "tracking_em": -0.01, "confidence": "inferred", "refs": [120]}
+ },
+ "brand_slots": [
+  {"var": "--brand-surface", "role": "bar fill", "refs": [110]},
+  {"var": "--brand-primary", "role": "button and progress strip", "refs": [110, 120]},
+  {"var": "--brand-text", "role": "typed text, caret, done text", "refs": [111, 120]},
+  {"var": "--brand-text-inverse", "role": "arrow and check", "refs": [110, 120]},
+  {"var": "--brand-muted", "role": "status label", "refs": [110]},
+  {"var": "--brand-accent", "role": "status dot", "refs": [120]},
+  {"var": "--brand-font-mono", "role": "status label", "refs": [110]},
+  {"var": "--brand-font-body", "role": "typed text", "refs": [111]},
+  {"var": "--brand-font-serif", "role": "done text", "refs": [120]}
+ ]
+}

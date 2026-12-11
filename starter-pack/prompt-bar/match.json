@@ -1,0 +1,503 @@
+{
+ "effect": "prompt-bar",
+ "pass": true,
+ "round": 2,
+ "orig_frames": [
+  92,
+  129
+ ],
+ "timing": {
+  "fit": "t0 = f97 | enter: opacity circ.out f97.25->f100.25, y +7px power1.out f97.25->f100.25, width 50%->100% expo.out f97.4->f105.25 | typing first key f99.95, 0.65 f/key, +3.4 f after the space, last key f109.2 | caret off f111.5 | label roll power1.inOut 2.17 f from f111.5 and f114.9 | button circ.in f112->f114 to 0.849, back.out(1.7) f114->f119.5 | arrow up power1.in f112.5->f114.5 | strip linear f113.65->f115.08 | text out power1.in f114.6->f116.2, italic in power1.out f116.2->f117.8 | check back.out(1.2) f116->f120 | exit linear f122.5->f124 (fade, -12 px, right edge -3.5%)"
+ },
+ "summary": {
+  "metrics": 44,
+  "passed": 44,
+  "failed": []
+ },
+ "metrics": [
+  {
+   "name": "bar left x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0056,
+   "mean": 0.0003,
+   "frames": 26,
+   "note": "light bar (luma > 70); x at rows 318-322, y at columns 250-290; covers the open (f98-f105) and the exit (f123)"
+  },
+  {
+   "name": "bar top y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0008,
+   "mean": 0.0008,
+   "frames": 26,
+   "note": "light bar (luma > 70); x at rows 318-322, y at columns 250-290; covers the open (f98-f105) and the exit (f123)"
+  },
+  {
+   "name": "bar right x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0097,
+   "mean": 0.0015,
+   "frames": 26,
+   "note": "light bar (luma > 70); x at rows 318-322, y at columns 250-290; covers the open (f98-f105) and the exit (f123)"
+  },
+  {
+   "name": "bar bottom y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0016,
+   "mean": 0.0003,
+   "frames": 26,
+   "note": "light bar (luma > 70); x at rows 318-322, y at columns 250-290; covers the open (f98-f105) and the exit (f123)"
+  },
+  {
+   "name": "bar appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "bar disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "bar opacity",
+   "unit": "opacity",
+   "tol": 0.35,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0095,
+   "mean": 0.0034,
+   "frames": 38,
+   "note": "(fill luma - wall) / (solid fill - wall) on a text-free patch"
+  },
+  {
+   "name": "bar (opacity > 0.5) appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "bar (opacity > 0.5) disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "button centre x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.001,
+   "mean": 0.0009,
+   "frames": 24,
+   "note": ""
+  },
+  {
+   "name": "button centre y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0006,
+   "mean": 0.0005,
+   "frames": 24,
+   "note": ""
+  },
+  {
+   "name": "button size (vs its rest size)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0037,
+   "mean": 0.0005,
+   "frames": 24,
+   "note": "diameter by area of the filled dark disc; press f112-f114, overshoot f117"
+  },
+  {
+   "name": "button rest diameter",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": "median f102-f109"
+  },
+  {
+   "name": "arrow centre y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0006,
+   "mean": 0.0006,
+   "frames": 15,
+   "note": "frames up to f114; None = arrow has left the button"
+  },
+  {
+   "name": "arrow appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "arrow disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "check mark appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "check mark disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "check mark width",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0028,
+   "mean": 0.0012,
+   "frames": 6,
+   "note": "x extent of the light check inside the disc; it pops in f117 (small) to f118 (full, slight overshoot)"
+  },
+  {
+   "name": "progress strip right end",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0014,
+   "mean": 0.0014,
+   "frames": 9,
+   "note": "dark strip on rows 400-402"
+  },
+  {
+   "name": "progress strip appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "progress strip disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "text line left x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0014,
+   "mean": 0.0001,
+   "frames": 24,
+   "note": "dark ink in the text window (typed text + caret, then the italic done text)"
+  },
+  {
+   "name": "text line top y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0008,
+   "mean": 0.0003,
+   "frames": 24,
+   "note": "dark ink in the text window (typed text + caret, then the italic done text)"
+  },
+  {
+   "name": "text line right x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0042,
+   "mean": 0.0019,
+   "frames": 24,
+   "note": "dark ink in the text window (typed text + caret, then the italic done text)"
+  },
+  {
+   "name": "text line bottom y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0008,
+   "mean": 0.0002,
+   "frames": 24,
+   "note": "dark ink in the text window (typed text + caret, then the italic done text)"
+  },
+  {
+   "name": "typed characters",
+   "unit": "chars",
+   "tol": 0,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 13,
+   "note": "ink right edge -> nearest known prefix width, each side calibrated on its own frames; f99-f111 (while the caret shows)"
+  },
+  {
+   "name": "caret appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "caret disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "label left x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0014,
+   "mean": 0.0006,
+   "frames": 24,
+   "note": "grey label ink incl. the dot"
+  },
+  {
+   "name": "label top y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0016,
+   "mean": 0.0008,
+   "frames": 24,
+   "note": "grey label ink incl. the dot"
+  },
+  {
+   "name": "label right x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0014,
+   "mean": 0.0003,
+   "frames": 24,
+   "note": "grey label ink incl. the dot"
+  },
+  {
+   "name": "label bottom y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0008,
+   "mean": 0.0001,
+   "frames": 24,
+   "note": "grey label ink incl. the dot"
+  },
+  {
+   "name": "status dot appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "status dot disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "colour: bar fill (f110)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 0.6227,
+   "mean": 0.6227,
+   "frames": 1,
+   "note": "orig #eeeade rebuild #ece8db"
+  },
+  {
+   "name": "colour: send button (f110)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 0.4356,
+   "mean": 0.4356,
+   "frames": 1,
+   "note": "orig #193527 rebuild #173426"
+  },
+  {
+   "name": "colour: progress strip (f120)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 3.4539,
+   "mean": 3.4539,
+   "frames": 1,
+   "note": "orig #243427 rebuild #1b3428"
+  },
+  {
+   "name": "colour: label ink (PROMPT) (f110)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 2.0276,
+   "mean": 2.0276,
+   "frames": 1,
+   "note": "orig #7f7c6f rebuild #7b776b"
+  },
+  {
+   "name": "colour: typed ink (f111)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 2.0625,
+   "mean": 2.0625,
+   "frames": 1,
+   "note": "orig #080400 rebuild #000000"
+  },
+  {
+   "name": "colour: done ink (italic) (f120)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 2.2962,
+   "mean": 2.2962,
+   "frames": 1,
+   "note": "orig #232416 rebuild #232216"
+  },
+  {
+   "name": "colour: status dot (f120)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 1.3942,
+   "mean": 1.3942,
+   "frames": 1,
+   "note": "orig #abad7d rebuild #a9a97c"
+  },
+  {
+   "name": "colour: arrow (f110)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 1.8298,
+   "mean": 1.8298,
+   "frames": 1,
+   "note": "orig #edfcf1 rebuild #f0fff8"
+  },
+  {
+   "name": "colour: check mark (f120)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 4.1312,
+   "mean": 4.1312,
+   "frames": 1,
+   "note": "orig #ebfdf1 rebuild #f2fffb"
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "id": "file-drop",
+ "name": "File drop",
+ "what": "A cream line opens into a dark green drop zone with a dashed outline, a file chip falls in and lands, and its thumbnail grows into a portrait card of the clip with a caption pill under it.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "overlay",
+ "tags": [
+  "overlay",
+  "ui",
+  "upload",
+  "drop-zone",
+  "drag-and-drop",
+  "file",
+  "card",
+  "picture-in-picture",
+  "caption",
+  "reveal"
+ ],
+ "fps": 30,
+ "duration_s": 1.1,
+ "duration_from_params": "1.1 + hold",
+ "needs": [
+  "video"
+ ],
+ "trigger": {
+  "kind": "word",
+  "offset_s": -0.207,
+  "note": "In the reference the line first shows at f197 and the whisper start of the first spoken word is 6.74 s (f202.2); the chip appears at f208 with the second spoken word (6.96 s, f208.8). The effect's t = 0 is original f196, so place it at the start of the first spoken word minus 0.21 s."
+ },
+ "params": {
+  "x": {
+   "type": "number",
+   "default": 0.3372,
+   "min": 0.29,
+   "max": 0.71,
+   "label": "Panel centre x (fraction of frame width). The chip, card and caption follow it"
+  },
+  "y": {
+   "type": "number",
+   "default": 0.3289,
+   "min": 0.18,
+   "max": 0.72,
+   "label": "Panel centre y (fraction of frame height)"
+  },
+  "prompt": {
+   "type": "string",
+   "default": "Drop raw footage",
+   "label": "Text in the empty drop zone"
+  },
+  "file_name": {
+   "type": "string",
+   "default": "7F3A92C1-B4E8-4D21-9C6F-2A5E81D03B47.MP4",
+   "label": "File name on the chip (wraps to two lines at about 20 characters)"
+  },
+  "file_meta": {
+   "type": "string",
+   "default": "0:21 \u00b7 25.9 MB \u00b7 1080\u00d71920",
+   "label": "Small grey line under the file name"
+  },
+  "tag": {
+   "type": "string",
+   "default": "RAW",
+   "label": "Small tag on the card's top right corner (2 to 4 characters)"
+  },
+  "caption_time": {
+   "type": "string",
+   "default": "0:21",
+   "label": "Coloured first part of the caption under the card"
+  },
+  "caption": {
+   "type": "string",
+   "default": "of raw footage",
+   "label": "Rest of the caption under the card"
+  },
+  "hold": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "unit": "s",
+   "label": "Extra time the card and caption stay up before they fade"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-primary",
+   "original": "#173626",
+   "used_for": "drop panel fill (the dashed outline is a 42/58 mix of this and --brand-text-inverse)"
+  },
+  {
+   "var": "--brand-surface",
+   "original": "#f0ebdd",
+   "used_for": "cream flash the panel opens with"
+  },
+  {
+   "var": "--brand-accent",
+   "original": "#c4c28c",
+   "used_for": "download icon and the solid outline once the file lands"
+  },
+  {
+   "var": "--brand-text-inverse",
+   "original": "#e4fae6",
+   "used_for": "drop zone text (renders as the measured #ebfdf0)"
+  },
+  {
+   "var": "--brand-text",
+   "original": "#0a0a08",
+   "used_for": "file name and caption text"
+  },
+  {
+   "var": "--brand-muted",
+   "original": "#5c5c5c",
+   "used_for": "file details line (thin mono glyphs render as the measured #727272)"
+  },
+  {
+   "var": "--brand-secondary",
+   "original": "#a0606f",
+   "used_for": "coloured time at the start of the caption"
+  },
+  {
+   "var": "--brand-font-body",
+   "original": "Inter (closest bundled match)",
+   "used_for": "drop zone text, file name, caption"
+  },
+  {
+   "var": "--brand-font-mono",
+   "original": "JetBrains Mono (closest bundled match)",
+   "used_for": "file details line and the card tag"
+  }
+ ],
+ "layers": [
+  "drop panel: green fill, dashed outline (solid gold after the landing), cream flash on top while opening, download icon and text",
+  "file chip: white, name in two lines and a grey details line",
+  "the clip itself, scaled into the chip's thumbnail and then grown into the portrait card",
+  "card outline, RAW tag and caption pill on top"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 87,
+  "metrics": 87,
+  "failed": []
+ },
+ "variants": []
+}
