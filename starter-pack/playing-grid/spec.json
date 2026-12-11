@@ -1,0 +1,43 @@
+{
+ "effect": "playing-grid",
+ "fps": 30,
+ "frames": {"start": 447, "end": 479, "fitted_start": 443.375, "refs": [446, 447, 479, 480]},
+ "trigger": {"kind": "word", "word": "playing", "word_frame": 444, "offset_s": -0.0208, "note": "first card starts falling off screen at f443.375, first visible f447; the effect spans 'playing grid,' (f444-f481)", "refs": [444, 447, 464, 481]},
+ "sound": {"cue": null, "note": "speech only (audio hits 1.0-1.7 at f448, f450, f452)", "refs": [448, 450, 452]},
+ "keyframes": [
+  {"what": "card drop, centre y (all cards, joint fit)", "v0": -0.1406, "v1": "slot centre - 0.0055 H", "frames": 5.25, "ease": "circ.in", "worst_px": 14, "refs": [447, 448, 449, 453, 454, 455, 457, 458, 459, 460]},
+  {"what": "drop starts (frames, drop order)", "values": [443.375, 446.125, 449.125, 451.125, 454.125, 457.125], "slots": [0, 5, 2, 3, 4, 1], "refs": [447, 449, 453, 454, 457, 461]},
+  {"what": "tilt while falling (deg, drop order)", "values": [-9, 9, 9, -9, 9, -9], "to_zero": "linear, landing -2.5 f to landing +2.5 f", "refs": [448, 449, 450, 454, 455, 456, 461, 462, 463]},
+  {"what": "settle into slot", "dy_h": 0.0055, "f0": "landing + 3.5", "f1": "landing + 6.5", "ease": "sine.inOut", "refs": [450, 451, 454, 455, 465, 469]},
+  {"what": "exit, top edge y (all cards, joint fit)", "v1": -0.2891, "frames": 3.875, "ease": "power2.in", "worst_px": 9, "starts": [474.375, 474.375, 475.375, 475.375, 475.375, 476.375], "refs": [476, 477, 478, 479]},
+  {"what": "tilt while flying off (deg, drop order, linear over the exit)", "values": [2, -2.5, -2.5, 2, -2.5, 3.5], "refs": [477, 478, 479]}
+ ],
+ "layers": [
+  {"order": 1, "what": "the clip (speaker on a static wall)", "refs": [446]},
+  {"order": 2, "what": "card shadows", "refs": [470]},
+  {"order": 3, "what": "top-row cards", "refs": [466, 470]},
+  {"order": 4, "what": "bottom-row cards (draw over the top row)", "refs": [456, 477, 478]},
+  {"order": 5, "what": "the speaker, in front of every card", "refs": [452, 460, 470]},
+  {"order": 6, "what": "reference's list panel (another effect, not cloned)", "refs": [450, 470]}
+ ],
+ "geometry": {
+  "grid_left_w": {"value": 0.0292, "refs": [466, 470]},
+  "grid_top_h": {"value": 0.1555, "refs": [466, 470]},
+  "card_w_w": {"value": 0.1958, "refs": [466, 470, 475]},
+  "card_h_h": {"value": 0.1457, "refs": [466, 470, 475]},
+  "gap_x_w": {"value": 0.0125, "refs": [470]},
+  "gap_y_h": {"value": 0.0055, "refs": [470]},
+  "corner_radius_w": {"value": 0.0125, "refs": [470]},
+  "border_w": {"value": 0.005, "note": "near-white line with a dark 1 px line inside and outside", "refs": [470]},
+  "shadow": {"below_px": [2, 8], "darker": 0.3, "refs": [470]}
+ },
+ "colors": {
+  "card_border": {"hex": "#f3f3ec", "note": "peak of a thin, blurred line; median across it reads #dbdbce", "refs": [470]},
+  "shadow_on_wall": {"note": "dark wall luma 37 drops to 25 just under a card", "refs": [470]}
+ },
+ "font": {"name": null, "note": "no text belongs to the effect (text inside the cards is the third-party content)", "refs": [470]},
+ "brand_slots": [
+  {"var": "--brand-surface", "original": "#f3f3ec", "used_for": "card border", "refs": [470]},
+  {"var": "--brand-primary/--brand-muted/--brand-secondary/--brand-accent", "original": null, "used_for": "placeholder card gradients (not in the original)", "refs": [470]}
+ ]
+}

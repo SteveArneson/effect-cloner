@@ -1,0 +1,150 @@
+<style>
+  #{{UID}}-svgwrap, #{{UID}}-svgwrap svg { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px; pointer-events: none; overflow: visible; }
+  #{{UID}}-kick { font-family: var(--brand-font-serif, "Playfair Display"), serif; font-style: italic; font-weight: 400;
+    fill: var(--brand-accent, #b6a96f); }
+  [data-fx="{{UID}}"] .gd-big { font-family: var(--brand-font-display, "Playfair Display"), serif; font-weight: 400; }
+  #{{UID}}-tone { color: var(--brand-surface, #f0ece0); background: var(--brand-primary, #1a3423); }
+</style>
+<!-- 1. behind the person: the small kicker word, plus the hidden shapes the letters are cut from -->
+<div id="{{UID}}-svgwrap" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}">
+  <svg xmlns="http://www.w3.org/2000/svg" width="{{W}}" height="{{H}}" viewBox="0 0 {{W}} {{H}}">
+    <defs>
+      <!-- letters: a copy of the clip is cut to these shapes, so each letter takes its colour from what is under it -->
+      <clipPath id="{{UID}}-clip" clipPathUnits="userSpaceOnUse"></clipPath>
+      <clipPath id="{{UID}}-kclip" clipPathUnits="userSpaceOnUse"><rect id="{{UID}}-krect" x="0" y="0" width="{{W}}" height="0"></rect></clipPath>
+      <!-- colour swap: dark background -> light letter, light background -> dark letter (hard switch at swap_luma) -->
+      <filter id="{{UID}}-swap" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"></feColorMatrix>
+        <feComponentTransfer>
+          <feFuncR id="{{UID}}-fr" type="discrete" tableValues="1"></feFuncR>
+          <feFuncG id="{{UID}}-fg" type="discrete" tableValues="1"></feFuncG>
+          <feFuncB id="{{UID}}-fb" type="discrete" tableValues="1"></feFuncB>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+    <!-- invisible copy of the big word, only used to read letter widths (kerning included) -->
+    <text id="{{UID}}-meas" class="gd-big" x="0" y="-1000" fill="none" opacity="0">{{P.word}}</text>
+    <g clip-path="url(#{{UID}}-kclip)"><text id="{{UID}}-kick" text-anchor="middle">{{P.kicker}}</text></g>
+  </svg>
+  <span id="{{UID}}-tone" style="position:absolute;left:-10px;top:-10px;width:1px;height:1px;opacity:0"></span>
+</div>
+<!-- 2. the letters: a copy of the clip, recoloured by the swap filter and cut to the letter shapes -->
+<video id="{{UID}}-copy" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK1}}" muted playsinline
+  style="clip-path: url(#{{UID}}-clip); filter: url(#{{UID}}-swap)"></video>
+<!-- 3. the person, on top, so the letters pass behind the head -->
+<video id="{{UID}}-person" src="{{MATTE}}" data-start="{{AT}}" data-media-start="{{MATTE_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK2}}" muted playsinline></video>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // Measured on the original at 30 fps (spec.md). t = 0 is original frame f34. All motion is a pure function of
+  // the effect time, drawn by one tween that spans the whole effect (deterministic on any seek).
+  var W = U.W, H = U.H, fps = U.fps, NS = 'http://www.w3.org/2000/svg';
+  var word = String(P.word), n = word.length;
+  var g = U.$('clip'), meas = U.$('meas'), kick = U.$('kick'), krect = U.$('krect');
+  var fs = P.size * H;                                  // big letter font size (px)
+  // Long words: slide the word over so it stays inside the frame, and shrink it if it still can't fit. Width is
+  // estimated from the letter count (~0.72 em per capital), never measured, so every frame renders the same.
+  var cxF = P.center_x, m = 0.025, half = n * 0.72 * fs * P.squeeze / 2 / W;
+  if (half > 0.5 - m) { fs *= (0.5 - m) / half; half = 0.5 - m; }
+  cxF = Math.max(half + m, Math.min(1 - half - m, cxF));
+  var ks = P.kicker_size * H, kHalf = String(P.kicker).length * 0.45 * ks / 2 / W, kRoom = Math.min(cxF, 1 - cxF) - m;
+  if (kHalf > kRoom) ks *= kRoom / kHalf;
+  meas.setAttribute('font-size', fs);
+  meas.setAttribute('letter-spacing', P.tracking * fs);
+  kick.setAttribute('font-size', ks);
+  kick.setAttribute('x', cxF * W);
+  kick.setAttribute('y', P.kicker_y * H);
+  var kClip = (P.kicker_y + P.kicker_clip) * H;          // the line the kicker slides up from and back down into
+
+  // colours for the swap filter, read once from the brand slots (falls back to the reference's)
+  var tone = getComputedStyle(U.$('tone'));
+  function rgb(s) { var m = String(s).match(/[\d.]+/g) || [0, 0, 0]; return [m[0] / 255, m[1] / 255, m[2] / 255]; }
+  var light = rgb(tone.color), dark = rgb(tone.backgroundColor);
+  var N = 100, cut = Math.round(Math.max(0, Math.min(1, P.swap_luma)) * N);
+  ['fr', 'fg', 'fb'].forEach(function (id, c) {
+    var v = [];
+    for (var k = 0; k < N; k++) v.push((k < cut ? light[c] : dark[c]).toFixed(4));
+    U.$(id).setAttribute('tableValues', v.join(' '));
+  });
+
+  // one <text> per letter, straight inside the clip path (a clipPath may not hold <g>)
+  var L = [];
+  for (var i = 0; i < n; i++) {
+    var ti = document.createElementNS(NS, 'text');
+    ti.setAttribute('class', 'gd-big');
+    ti.setAttribute('font-size', fs);
+    ti.setAttribute('text-anchor', 'middle');
+    ti.setAttribute('x', 0); ti.setAttribute('y', 0);
+    ti.textContent = word[i];
+    g.appendChild(ti);
+    L.push(ti);
+  }
+  var order = String(P.exit_order).split(',').map(function (s) { return +s || 0; });
+
+  var E = function (name) { return gsap.parseEase(name); };
+  var pIn = E('power1.in'), pOut = E('power1.out'), sIO = E('sine.inOut'), xOut = E('expo.out');
+  function seg(t, t0, t1, v0, v1, ez) {           // one eased segment, held outside its span
+    if (t <= t0) return v0; if (t >= t1) return v1;
+    return v0 + (v1 - v0) * ez((t - t0) / (t1 - t0));
+  }
+  function keys(t, ks) {                           // linear between [frame, value] keys
+    if (t <= ks[0][0]) return ks[0][1];
+    for (var k = 1; k < ks.length; k++) if (t <= ks[k][0]) {
+      var a = ks[k - 1], b = ks[k]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
+    }
+    return ks[ks.length - 1][1];
+  }
+  // landing, in frames after the touch-down frame: bottom offset (frac H), vertical and horizontal scale
+  var BOUNCE_Y = [[0, 0.003], [1, 0], [2, -0.004], [3, -0.008], [4, -0.003], [5, 0.001], [6, 0.002], [7, 0.001], [8, 0]];
+  var BOUNCE_SY = [[0, P.squash], [1, 1], [2, 1 + P.stretch], [3, 1]];
+  var BOUNCE_SX = [[0, 1 + (1 - P.squash) * 0.27], [1, 1]];
+  // whole-word thump, in frames around its peak: bottom offset (as a share of P.thump) and vertical squash
+  var THUMP_Y = [[-2, 0], [-1, 0.16], [0, 1], [1, 0.08], [2, -0.32], [3, 0]];
+  var FALL = 2.3;                                   // frames of free fall before touch-down
+
+  function draw(t) {
+    var fr = Math.round(t * fps * 1e4) / 1e4;      // effect frame (0 = orig f34); rounded so whole frames land exactly
+    // natural letter centres from the measured word (kerning and tracking included)
+    var total = meas.getComputedTextLength ? meas.getComputedTextLength() : 0;
+    var cx = cxF * W, base = P.baseline_y * H, sq = P.squeeze;
+    // whole-word thump on the spoken word: a quick dip with a slight squash, then a small rebound
+    var th = Math.round(P.thump_at * fps * 100) / 100;
+    var thump = P.thump * keys(fr - th, THUMP_Y);
+    var thumpSy = 1 - 3.6 * Math.max(0, thump);
+    var exitF = Math.round(P.exit_at * fps * 100) / 100;
+    for (var i = 0; i < n; i++) {
+      var x0 = 0, w = 0;
+      try { x0 = meas.getStartPositionOfChar(i).x; w = meas.getSubStringLength(i, 1); } catch (e) {}
+      var c = cx + (x0 + w / 2 - total / 2) * sq;
+      var land = Math.round((P.first_land + i * P.stagger) * fps * 100) / 100;   // touch-down frame
+      var dy, sy = 1, sx = 1, k = fr - land;
+      if (k < 0) {
+        dy = seg(fr, land - FALL, land, -P.drop_height, BOUNCE_Y[0][1], pIn);
+        if (fr < land - FALL) dy = -9;              // not dropped yet (hidden below)
+      } else {
+        dy = keys(k, BOUNCE_Y); sy = keys(k, BOUNCE_SY); sx = keys(k, BOUNCE_SX);
+      }
+      dy += thump; sy *= thumpSy;
+      // exit: each letter falls away (power1.in), in the order given by exit_order (frame delays)
+      var ex = exitF + (order[i % order.length] || 0);
+      if (fr > ex) dy += seg(fr, ex, ex + P.exit_frames, 0, 1, pIn);
+      // a letter wholly off the frame is hidden: off-frame clip shapes upset the capture
+      var off = base + dy * H < 0 || base + dy * H - fs > H;
+      L[i].setAttribute('visibility', off ? 'hidden' : 'visible');
+      L[i].setAttribute('transform', 'translate(' + c.toFixed(2) + ',' + (base + dy * H).toFixed(2) + ') scale(' +
+        (sq * sx).toFixed(4) + ',' + sy.toFixed(4) + ')');
+    }
+    // kicker: slides up out of its line, dips a little with the thump, slides back down on exit
+    var kin = seg(fr, P.kicker_in * fps, P.kicker_in * fps + 7, 1, 0, xOut);
+    var kout = seg(fr, exitF + 0.5, exitF + 2.5, 0, 1, pIn);
+    var kdy = (kin + kout) * P.kicker_drop + 0.3 * thump;
+    kick.setAttribute('transform', 'translate(0,' + (kdy * H).toFixed(2) + ')');
+    krect.setAttribute('height', kClip.toFixed(2));
+  }
+  // GSAP seeks with callbacks suppressed, so drive draw() through a setter method (GSAP calls it on every render)
+  var cur = 0;
+  var S = { t: function (v) { if (arguments.length) { cur = v; draw(v); } return cur; } };
+  var DUR = {{DUR}};
+  draw(0);
+  tl.fromTo(S, { t: 0 }, { t: DUR, duration: DUR, ease: 'none', immediateRender: false }, 0);
+});
+</script>

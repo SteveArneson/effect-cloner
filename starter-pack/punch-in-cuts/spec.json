@@ -1,0 +1,181 @@
+{
+ "effect": "punch-in-cuts",
+ "fps": 30,
+ "frames": {
+  "window": [
+   229,
+   300
+  ],
+  "cuts_from_scan": [
+   229,
+   264,
+   299
+  ],
+  "refs": [
+   228,
+   229,
+   263,
+   264,
+   298,
+   299,
+   300
+  ]
+ },
+ "trigger": {
+  "kind": "time",
+  "note": "The candidate cuts sit where one overlay ends and the next begins (File drop ends f228, NLE timeline f230-f263, Jiggle delete f269-f298). The effect takes its cut times from the user.",
+  "refs": [
+   228,
+   230,
+   263,
+   269,
+   298
+  ]
+ },
+ "sound": {
+  "note": "No sound tied to the cuts.",
+  "refs": [
+   229,
+   264,
+   299
+  ]
+ },
+ "keyframes": {
+  "reel_room_scale_vs_f300": {
+   "f228": 0.9999,
+   "f229": 0.9996,
+   "f263": 0.9989,
+   "f264": 0.9987,
+   "f298": 0.9997,
+   "f299": 0.9997,
+   "refs": [
+    228,
+    229,
+    263,
+    264,
+    298,
+    299
+   ]
+  },
+  "reel_zoom_ratio_across_cut": {
+   "f229": 0.9996,
+   "f264": 0.9998,
+   "f299": 1.0,
+   "hard_or_eased": "neither: no framing change",
+   "refs": [
+    229,
+    264,
+    299
+   ]
+  },
+  "reel_head_scale_vs_f300": {
+   "f229": 0.97,
+   "f232": 1.019,
+   "f236": 1.082,
+   "f250": 1.068,
+   "f262": 0.979,
+   "f264": 0.968,
+   "f272": 1.03,
+   "f296": 0.994,
+   "f299": 0.992,
+   "f303": 1.037,
+   "note": "the speaker leaning; continuous, no step at the cut frames",
+   "refs": [
+    229,
+    232,
+    236,
+    250,
+    262,
+    264,
+    272,
+    296,
+    299,
+    303
+   ]
+  },
+  "effect_default_cuts": {
+   "frames_from_start": [
+    0,
+    35,
+    70
+   ],
+   "scale": [
+    1.15,
+    1.0,
+    1.15
+   ],
+   "cy": [
+    0.45,
+    0.5,
+    0.45
+   ],
+   "note": "spacing from the candidate cuts; zoom levels [INFERRED], the reel has none",
+   "refs": [
+    229,
+    264,
+    299
+   ]
+  }
+ },
+ "layers": {
+  "list": [
+   "re-framed copy of the clip"
+  ],
+  "note": "The reel's checklist panel and overlays are other effects (p01, c07, c08, c09) and are not part of this one.",
+  "refs": [
+   229,
+   240,
+   280
+  ]
+ },
+ "geometry": {
+  "reel_room_centre_vs_f300": {
+   "x": 0.5,
+   "y": 0.5,
+   "max_dev": 0.001,
+   "refs": [
+    222,
+    264,
+    300,
+    306
+   ]
+  },
+  "reel_rotation_deg_max": {
+   "value": 0.04,
+   "refs": [
+    298,
+    299
+   ]
+  },
+  "effect": {
+   "scale_min": 1.0,
+   "scale_max": 4.0,
+   "centre_clamp": "cx, cy in [0.5/scale, 1 - 0.5/scale]",
+   "refs": [
+    229,
+    264,
+    299
+   ]
+  }
+ },
+ "colors": {
+  "note": "No colour change: the effect only re-frames the clip.",
+  "refs": [
+   229,
+   264,
+   299
+  ]
+ },
+ "font": {
+  "note": "No text.",
+  "refs": [
+   229
+  ]
+ },
+ "brand_slots": {
+  "note": "None. The effect has no colours, fonts or logos of its own.",
+  "refs": [
+   229
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 46" preserveAspectRatio="none">
+  <!-- neutral placeholder video thumbnail: light top band, warm wall, simple figure -->
+  <rect width="22" height="46" fill="#c2aea2"/>
+  <rect width="22" height="9" fill="#93928a"/>
+  <path d="M0 9 L5.5 3 L11 9 L16.5 3 L22 9 Z" fill="#4a463c"/>
+  <rect y="9" width="22" height="13" fill="#5f5649"/>
+  <circle cx="11" cy="20" r="5" fill="#d8c3b4"/>
+  <path d="M1 46 C2 32 6 28 11 28 C16 28 20 32 21 46 Z" fill="#e4d6c8"/>
+</svg>

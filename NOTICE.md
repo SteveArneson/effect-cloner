@@ -20,7 +20,7 @@ onto your Mac from its official source the first time, under its own license.
 
 ## About the starter effects
 
-The 8 starter effects are original rebuilds, in HTML, CSS and SVG, of common motion-graphics techniques.
+The 20 starter effects are original rebuilds, in HTML, CSS and SVG, of common motion-graphics techniques.
 They hold no footage, frames, audio, logos or likeness of any creator. Their previews were rendered on a
 generated background.
 

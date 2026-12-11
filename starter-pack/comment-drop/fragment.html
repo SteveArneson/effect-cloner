@@ -1,0 +1,260 @@
+<style>
+  /* sizes are fractions of the frame (x of W, y of H), measured on the original (spec.md) */
+  #{{UID}}-svgwrap, #{{UID}}-svgwrap > svg { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px; pointer-events: none; overflow: visible; }
+  [data-fx="{{UID}}"] .cd-big { font-family: var(--brand-font-heading, "Inter"), sans-serif; font-weight: 900; }
+  #{{UID}}-tone { color: var(--brand-surface, #efebdf); background: var(--brand-primary, #193626); }
+  #{{UID}}-root { position: absolute; inset: 0; pointer-events: none; }
+  #{{UID}}-box { position: absolute; left: calc({{W}}px * {{P.x}}); top: calc({{H}}px * {{P.y}});
+    width: calc({{W}}px * {{P.width}}); height: calc({{H}}px * 0.0563); opacity: 0;
+    background: #fdfdfd; border-radius: calc({{W}}px * 0.0208); overflow: hidden; }
+  #{{UID}}-box > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+  [data-fx="{{UID}}"] .cd-ui { font-family: var(--brand-font-body, "Inter"), sans-serif; }
+  [data-fx="{{UID}}"] .cd-typed { font-family: var(--brand-font-heading, "Inter"), sans-serif; font-weight: 900; fill: var(--brand-text, #141414); }
+  #{{UID}}-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
+<!-- 1. hidden shapes: the big letters are cut out of a copy of the clip with these (and recoloured by brightness) -->
+<div id="{{UID}}-svgwrap" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}">
+  <svg xmlns="http://www.w3.org/2000/svg" width="{{W}}" height="{{H}}" viewBox="0 0 {{W}} {{H}}">
+    <defs>
+      <clipPath id="{{UID}}-clip" clipPathUnits="userSpaceOnUse"></clipPath>
+      <!-- colour swap: dark background -> light letter, light background -> dark letter (hard switch at swap_luma) -->
+      <filter id="{{UID}}-swap" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"></feColorMatrix>
+        <feComponentTransfer>
+          <feFuncR id="{{UID}}-fr" type="discrete" tableValues="1"></feFuncR>
+          <feFuncG id="{{UID}}-fg" type="discrete" tableValues="1"></feFuncG>
+          <feFuncB id="{{UID}}-fb" type="discrete" tableValues="1"></feFuncB>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+    <!-- invisible copy of the big word, only used to read letter widths (kerning included) -->
+    <text id="{{UID}}-meas" class="cd-big" x="0" y="-2000" fill="none" opacity="0">{{P.word}}</text>
+  </svg>
+  <span id="{{UID}}-tone" style="position:absolute;left:-10px;top:-10px;width:1px;height:1px;opacity:0"></span>
+</div>
+<!-- 2. the big letters: a copy of the clip, recoloured by the swap filter and cut to the letter shapes -->
+<video id="{{UID}}-copy" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK1}}" muted playsinline
+  style="clip-path: url(#{{UID}}-clip); filter: url(#{{UID}}-swap)"></video>
+<!-- 3. the comment box, on top, so the falling letters vanish behind its top edge -->
+<div id="{{UID}}-root" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK2}}">
+  <div id="{{UID}}-box">
+    <svg xmlns="http://www.w3.org/2000/svg" id="{{UID}}-bs">
+      <defs><clipPath id="{{UID}}-avclip"><circle id="{{UID}}-avc" cx="0" cy="0" r="1"></circle></clipPath></defs>
+      <!-- avatar: a drawn default silhouette, or the image given in the avatar param -->
+      <g id="{{UID}}-avdraw" clip-path="url(#{{UID}}-avclip)">
+        <rect id="{{UID}}-avbg" fill="var(--brand-accent, #7c977e)"></rect>
+        <circle id="{{UID}}-avhead" fill="#ebf1da"></circle>
+        <ellipse id="{{UID}}-avbody" fill="#ebf1da"></ellipse>
+      </g>
+      <image id="{{UID}}-avimg" clip-path="url(#{{UID}}-avclip)" preserveAspectRatio="xMidYMid slice" visibility="hidden"></image>
+      <!-- empty state -->
+      <text id="{{UID}}-ph" class="cd-ui" font-weight="400" fill="var(--brand-muted, #a3a39e)">{{P.placeholder}}</text>
+      <rect id="{{UID}}-caret" fill="var(--brand-text, #141414)"></rect>
+      <!-- typing: one <text> per letter, added by the script; a hidden copy measures them -->
+      <text id="{{UID}}-tmeas" class="cd-typed" x="0" y="-500" opacity="0">{{P.word}}</text>
+      <g id="{{UID}}-typed"></g>
+      <!-- posted -->
+      <g id="{{UID}}-posted" visibility="hidden">
+        <text id="{{UID}}-label" class="cd-ui"><tspan font-weight="700" fill="var(--brand-text, #141414)">{{P.name}}</tspan><tspan font-weight="400" fill="var(--brand-muted, #9d9d9d)"> · {{P.when}}</tspan></text>
+        <text id="{{UID}}-pword" class="cd-typed">{{P.word}}</text>
+      </g>
+      <!-- button: grey (empty), dark (ready), then a heart once posted -->
+      <g id="{{UID}}-btn">
+        <rect id="{{UID}}-bgrey" fill="#e6e4d7"></rect>
+        <text id="{{UID}}-tgrey" class="cd-ui" font-weight="600" fill="#a09e91" text-anchor="middle">{{P.button}}</text>
+        <g id="{{UID}}-bon" opacity="0">
+          <rect id="{{UID}}-bdark" fill="var(--brand-secondary, #274130)"></rect>
+          <text id="{{UID}}-tdark" class="cd-ui" font-weight="600" fill="var(--brand-text-inverse, #deeee1)" text-anchor="middle">{{P.button}}</text>
+        </g>
+      </g>
+      <path id="{{UID}}-heart" fill="none" stroke="#929290" stroke-linejoin="round" opacity="0"
+        d="M12 21.2 C5.6 16.1 1.4 12.6 1.4 7.6 C1.4 4.3 3.9 1.8 7 1.8 C9 1.8 10.9 2.9 12 4.7 C13.1 2.9 15 1.8 17 1.8 C20.1 1.8 22.6 4.3 22.6 7.6 C22.6 12.6 18.4 16.1 12 21.2 Z"></path>
+    </svg>
+  </div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // Measured on the original at 30 fps (spec.md). Effect frame 0 = original f588 (the frame before the box shows).
+  // Everything is a pure function of the effect time, drawn by one tween over the whole effect.
+  var W = U.W, H = U.H, fps = U.fps, NS = 'http://www.w3.org/2000/svg';
+  var word = String(P.word), n = word.length;
+  var CAP = 0.727;                                  // Inter cap height (em)
+
+  // ---- box geometry (px), all from the original box: 425 x 72 px at 720 x 1280
+  var bx = P.x * W, by = P.y * H, bw = P.width * W, bh = 0.0563 * H;
+  var box = U.$('box');
+  var pxW = function (v) { return v * W; }, pxH = function (v) { return v * H; };
+  // avatar
+  var ar = pxW(0.0292), acx = pxW(0.0486), acy = bh / 2;
+  U.$('avc').setAttribute('cx', acx); U.$('avc').setAttribute('cy', acy); U.$('avc').setAttribute('r', ar);
+  var avbg = U.$('avbg');
+  avbg.setAttribute('x', acx - ar); avbg.setAttribute('y', acy - ar); avbg.setAttribute('width', 2 * ar); avbg.setAttribute('height', 2 * ar);
+  var hd = U.$('avhead'); hd.setAttribute('cx', acx); hd.setAttribute('cy', acy - ar * 0.27); hd.setAttribute('r', ar * 0.36);
+  var bd = U.$('avbody'); bd.setAttribute('cx', acx); bd.setAttribute('cy', acy + ar * 0.78); bd.setAttribute('rx', ar * 0.68); bd.setAttribute('ry', ar * 0.52);
+  if (P.avatar) {
+    var im = U.$('avimg');
+    im.setAttributeNS('http://www.w3.org/1999/xlink', 'href', P.avatar); im.setAttribute('href', P.avatar);
+    im.setAttribute('x', acx - ar); im.setAttribute('y', acy - ar); im.setAttribute('width', 2 * ar); im.setAttribute('height', 2 * ar);
+    im.setAttribute('visibility', 'visible'); U.$('avdraw').setAttribute('visibility', 'hidden');
+  }
+  // text column
+  var tx0 = pxW(0.0972);
+  // Long text shrinks to fit. Widths are estimated from the character count, never measured, so every frame renders
+  // the same whatever font has loaded. Below the floor, text is cut with an ellipsis instead.
+  var colRoom = bw - pxW(0.0167) - pxW(0.1153) - pxW(0.012) - tx0;      // up to just left of the button
+  function fitK(str, perEm, em, room) { var c = String(str).length; return c ? Math.min(1, room / (c * perEm * em)) : 1; }
+  function cut(el, str, perEm, em, room, floor) {
+    var k = fitK(str, perEm, em, room);
+    if (k < floor) { k = floor; el.textContent = String(str).slice(0, Math.max(1, Math.floor(room / (perEm * em * k)) - 1)).replace(/\s+$/, '') + '\u2026'; }
+    return k;
+  }
+  var ph = U.$('ph'), phK = cut(ph, P.placeholder, 0.5, pxH(0.0183), colRoom, 0.6);
+  ph.setAttribute('x', tx0); ph.setAttribute('y', pxH(0.0348)); ph.setAttribute('font-size', pxH(0.0183) * phK); ph.setAttribute('letter-spacing', (-0.015 * pxH(0.0183) * phK).toFixed(3));
+  var caret = U.$('caret'); caret.setAttribute('y', pxH(0.0188)); caret.setAttribute('width', pxW(0.0028)); caret.setAttribute('height', pxH(0.0195));
+  // typed word: baseline 0.0387 H below the box top, cap 0.0148 H
+  var tfs = pxH(0.0148) / CAP, tbase = pxH(0.0387);
+  tfs *= fitK(word, 0.72 + P.typed_tracking, tfs, colRoom);
+  var tmeas = U.$('tmeas'); tmeas.setAttribute('font-size', tfs); tmeas.setAttribute('letter-spacing', (P.typed_tracking * tfs).toFixed(3));
+  var tg = U.$('typed'), T = [];
+  for (var i = 0; i < n; i++) {
+    var te = document.createElementNS(NS, 'text');
+    te.setAttribute('class', 'cd-typed'); te.setAttribute('font-size', tfs); te.setAttribute('text-anchor', 'middle');
+    te.setAttribute('x', 0); te.setAttribute('y', 0); te.setAttribute('visibility', 'hidden');
+    te.textContent = word[i]; tg.appendChild(te); T.push(te);
+  }
+  // posted: small 'name · when' line, then the word a little lower and smaller
+  var lab = U.$('label'), labStr = String(P.name) + ' · ' + String(P.when), labK = fitK(labStr, 0.56, pxH(0.0125), colRoom);
+  if (labK < 0.7) {                                // very long name: keep 70% size and cut the name
+    labK = 0.7;
+    var keep = Math.max(1, Math.floor(colRoom / (0.56 * pxH(0.0125) * labK)) - String(P.when).length - 4);
+    lab.firstElementChild.textContent = String(P.name).slice(0, keep).replace(/\s+$/, '') + '\u2026';
+  }
+  lab.setAttribute('x', tx0); lab.setAttribute('y', pxH(0.0215)); lab.setAttribute('font-size', pxH(0.0125) * labK);
+  var pfs = pxH(0.0141) / CAP; pfs *= fitK(word, 0.72 + P.typed_tracking, pfs, colRoom);
+  var pw = U.$('pword'); pw.setAttribute('x', tx0); pw.setAttribute('y', pxH(0.0426)); pw.setAttribute('font-size', pfs);
+  pw.setAttribute('letter-spacing', (P.typed_tracking * pfs).toFixed(3));
+  // button pill, right end
+  var bW = pxW(0.1153), bH = pxH(0.0344), bX = bw - pxW(0.0167) - bW, bY = (bh - bH) / 2;
+  ['bgrey', 'bdark'].forEach(function (id) {
+    var r = U.$(id); r.setAttribute('x', bX); r.setAttribute('y', bY); r.setAttribute('width', bW); r.setAttribute('height', bH);
+    r.setAttribute('rx', bH / 2); r.setAttribute('ry', bH / 2);
+  });
+  ['tgrey', 'tdark'].forEach(function (id) {
+    var bfs = pxH(0.0102) / CAP, t = U.$(id); bfs *= cut(t, P.button, 0.6, bfs, bW * 0.84, 0.6);
+    t.setAttribute('x', bX + bW / 2); t.setAttribute('y', bY + bH / 2 + pxH(0.0102) / 2); t.setAttribute('font-size', bfs);
+  });
+  var btn = U.$('btn'), bon = U.$('bon');
+  var heart = U.$('heart'), hs = pxW(0.0333) / 24;     // heart: 24 px wide at 720
+  heart.setAttribute('transform', 'translate(' + (bX + bW / 2 - 12 * hs).toFixed(2) + ',' + (bh / 2 - 11.5 * hs).toFixed(2) + ') scale(' + hs.toFixed(4) + ')');
+  heart.setAttribute('stroke-width', (2.2 / hs * (W / 720)).toFixed(3));
+
+  // ---- big letters: one <text> per letter, straight inside the clip path
+  var fs = P.size * H, m = 0.025 * W, bigW = n * (0.72 + P.tracking) * fs;
+  if (bigW > W - 2 * m) { fs *= (W - 2 * m) / bigW; bigW = W - 2 * m; }
+  var bigCx = Math.max(bigW / 2 + m, Math.min(W - bigW / 2 - m, bx + bw / 2));   // slides over so the word stays in frame
+  var capB = CAP * fs;
+  var meas = U.$('meas'); meas.setAttribute('font-size', fs); meas.setAttribute('letter-spacing', (P.tracking * fs).toFixed(3));
+  var g = U.$('clip'), L = [];
+  for (i = 0; i < n; i++) {
+    var ti = document.createElementNS(NS, 'text');
+    ti.setAttribute('class', 'cd-big'); ti.setAttribute('font-size', fs); ti.setAttribute('text-anchor', 'middle');
+    ti.setAttribute('x', 0); ti.setAttribute('y', 0); ti.textContent = word[i];
+    g.appendChild(ti); L.push(ti);
+  }
+  // colours for the swap filter, read once from the brand slots
+  var tone = getComputedStyle(U.$('tone'));
+  function rgb(s) { var m = String(s).match(/[\d.]+/g) || [0, 0, 0]; return [m[0] / 255, m[1] / 255, m[2] / 255]; }
+  var light = rgb(tone.color), dark = rgb(tone.backgroundColor);
+  var N = 100, cut = Math.round(Math.max(0, Math.min(1, P.swap_luma)) * N);
+  ['fr', 'fg', 'fb'].forEach(function (id, c) {
+    var v = [];
+    for (var k = 0; k < N; k++) v.push((k < cut ? light[c] : dark[c]).toFixed(4));
+    U.$(id).setAttribute('tableValues', v.join(' '));
+  });
+
+  var E = function (name) { return gsap.parseEase(name); };
+  var cubIn = E('power2.in'), quadIn = E('power1.in');
+  function keys(t, ks) {                           // linear between [frame, value] keys, held outside
+    if (t <= ks[0][0]) return ks[0][1];
+    for (var k = 1; k < ks.length; k++) if (t <= ks[k][0]) {
+      var a = ks[k - 1], b = ks[k]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
+    }
+    return ks[ks.length - 1][1];
+  }
+  function fr(s) { return Math.round(s * fps * 100) / 100; }
+  var popF = fr(P.pop_at), stF = fr(P.stagger), fallF = fr(P.fall_at);
+  var FALL_X = 5, FALL_Y = 5.3;                    // frames: x and scale (power2.in), height (power1.in)
+  var arr = function (i) { return fallF + i * stF + FALL_X; };   // frame a letter lands in the box
+  var lastArr = arr(n - 1), postF = lastArr + 2;
+  var POP = [[0, 0.6], [1, 1.045], [2, 1.06], [3, 1]];          // big letter pop-in scale
+  var LAND_SY = [[0, 0.5], [1, 1]], LAND_SX = [[0, 1.22], [1, 1]]; // typed letter landing squash
+  var BOX_DIP = [[-1, 0], [0, 0.0025], [1, 0]];                   // the box dips on the last letter (frac H)
+  var BTN_OUT = [[-1, 1], [0, 0.89], [1, 0]];                     // Post button fades as the comment posts
+
+  function geo() {                                 // letter centres (px) of the big word and of the typed word
+    var big = [], typ = [], tb = 0, tt = 0;
+    try { tb = meas.getComputedTextLength(); tt = tmeas.getComputedTextLength(); } catch (e) {}
+    var cx = bigCx;
+    for (var i = 0; i < n; i++) {
+      var x0 = 0, w = 0, y0 = 0, v = 0;
+      try { x0 = meas.getStartPositionOfChar(i).x; w = meas.getSubStringLength(i, 1); } catch (e) {}
+      try { y0 = tmeas.getStartPositionOfChar(i).x; v = tmeas.getSubStringLength(i, 1); } catch (e) {}
+      big.push(cx + x0 + w / 2 - tb / 2);
+      typ.push({ c: tx0 + y0 + v / 2, r: tx0 + y0 + v });
+    }
+    return { big: big, typ: typ };
+  }
+
+  function draw(t) {
+    var e = Math.round(t * fps * 1e4) / 1e4;       // effect frame, rounded so whole frames land exactly
+    var G = geo();
+    // ---- box: fades in over 2 frames while it slides down 0.014 H and grows from 96%
+    var bo = Math.max(0, Math.min(1, e / 2));
+    var dip = keys(e - (lastArr + 1), BOX_DIP);
+    box.style.opacity = bo;
+    box.style.transform = 'translateY(' + ((-0.0141 * (1 - bo) + dip) * H).toFixed(2) + 'px) scale(' + (0.96 + 0.04 * bo).toFixed(4) + ')';
+    U.$('bs').style.transform = 'translateY(' + (-dip * H).toFixed(2) + 'px)';   // the contents hold still while the box dips
+    // ---- big letters: pop in one by one, then fly into the box one by one (shrinking to the typed size)
+    var base = P.word_y * H, cy0 = base - capB / 2, sT = tfs / fs, cyT = by + tbase - CAP * tfs / 2;
+    for (var i = 0; i < n; i++) {
+      var pk = e - (popF + i * stF), fk = e - (fallF + i * stF);
+      var hide = pk < -1e-3 || fk >= FALL_Y - 1e-3;
+      var s = keys(pk, POP), cx = G.big[i], cy = cy0;
+      if (fk > 0) {
+        var px = cubIn(Math.min(1, fk / FALL_X)), py = quadIn(Math.min(1, fk / FALL_Y));
+        cx = G.big[i] + px * (bx + G.typ[i].c - G.big[i]);
+        cy = cy0 + py * (cyT - cy0);
+        s = 1 + px * (sT - 1);
+      }
+      L[i].setAttribute('visibility', hide ? 'hidden' : 'visible');
+      L[i].setAttribute('transform', 'translate(' + cx.toFixed(2) + ',' + cy.toFixed(2) + ') scale(' + s.toFixed(4) + ') translate(0,' + (capB / 2).toFixed(2) + ')');
+    }
+    // ---- typing: each letter lands squashed, then stands up; placeholder goes with the first one
+    var typedN = 0;
+    for (i = 0; i < n; i++) {
+      var k = e - arr(i), on = k > -1e-3 && e < postF - 1e-3;
+      if (k > -1e-3) typedN = i + 1;
+      T[i].setAttribute('visibility', on ? 'visible' : 'hidden');
+      T[i].setAttribute('transform', 'translate(' + G.typ[i].c.toFixed(2) + ',' + tbase.toFixed(2) + ') scale(' +
+        keys(k, LAND_SX).toFixed(4) + ',' + keys(k, LAND_SY).toFixed(4) + ')');
+    }
+    ph.setAttribute('visibility', typedN > 0 ? 'hidden' : 'visible');
+    // ---- caret: blinks (3 on, 2 off) until the letters start to fall, solid while typing, gone on the last letter
+    var ke = Math.round(e), on = true;
+    if (ke >= 6 && e < fallF - 1e-3 && (((ke - 8) % 5) + 5) % 5 >= 3) on = false;
+    if (e >= lastArr + 1 - 1e-3) on = false;
+    caret.setAttribute('visibility', on ? 'visible' : 'hidden');
+    caret.setAttribute('x', (typedN > 0 ? G.typ[typedN - 1].r + pxW(0.0042) : tx0).toFixed(2));
+    // ---- button: grey -> dark as the first letter lands, fades out on post; heart in
+    bon.setAttribute('opacity', Math.max(0, Math.min(1, (e - (arr(0) - 0.07)) / 1.41)).toFixed(3));
+    btn.setAttribute('opacity', keys(e - postF, BTN_OUT).toFixed(3));
+    heart.setAttribute('opacity', keys(e - postF, [[0, 0], [1, 1]]).toFixed(3));
+    U.$('posted').setAttribute('visibility', e >= postF - 1e-3 ? 'visible' : 'hidden');
+  }
+  var cur = 0;
+  var S = { t: function (v) { if (arguments.length) { cur = v; draw(v); } return cur; } };
+  var DUR = {{DUR}};
+  draw(0);
+  tl.fromTo(S, { t: 0 }, { t: DUR, duration: DUR, ease: 'none', immediateRender: false }, 0);
+});
+</script>

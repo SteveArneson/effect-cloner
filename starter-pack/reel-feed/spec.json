@@ -1,0 +1,392 @@
+{
+ "effect": "reel-feed",
+ "fps": 30,
+ "frames": {
+  "start": 485,
+  "end": 506,
+  "first_rest_frame": 507,
+  "refs": [
+   484,
+   485,
+   506,
+   507
+  ]
+ },
+ "trigger": {
+  "kind": "word",
+  "word": "reel",
+  "word_start_s": 16.04,
+  "offset_s": 0.1,
+  "effect_zero_frame": 484.28,
+  "refs": [
+   481,
+   485
+  ]
+ },
+ "sound": {
+  "cue": null,
+  "note": "speech only (audio hit strength 1.35 at f504)",
+  "refs": [
+   504
+  ]
+ },
+ "recipe": {
+  "recipe": "treatment",
+  "needs": [
+   "video"
+  ],
+  "why": "the clip copy scrolls out and back in with the blur; cards replace the whole frame; nothing passes behind the person",
+  "refs": [
+   485,
+   505,
+   506
+  ]
+ },
+ "keyframes": [
+  {
+   "what": "scroll boundary y on streaked frames (outgoing bottom = incoming top)",
+   "values": {
+    "485": 0.55,
+    "488": 0.498,
+    "491": 0.482,
+    "494": 0.456,
+    "496": 0.449,
+    "499": 0.45,
+    "501": 0.449,
+    "503": 0.452,
+    "505": 0.387,
+    "506": 0.051
+   },
+   "refs": [
+    485,
+    488,
+    491,
+    494,
+    496,
+    499,
+    501,
+    503,
+    505,
+    506
+   ]
+  },
+  {
+   "what": "up-down blur sigma (frac H)",
+   "values": {
+    "485": 0.0367,
+    "488": 0.0371,
+    "491": 0.0383,
+    "494": 0.0406,
+    "496": 0.0398,
+    "499": 0.0402,
+    "501": 0.0395,
+    "503": 0.0406,
+    "505": 0.043,
+    "506": 0.0105
+   },
+   "refs": [
+    485,
+    488,
+    491,
+    494,
+    496,
+    499,
+    501,
+    503,
+    505,
+    506
+   ]
+  },
+  {
+   "what": "card-to-card scroll",
+   "ease": "none",
+   "span_frames": 1.6,
+   "starts_frames_from_zero": [
+    0,
+    2.92,
+    5.89,
+    8.85,
+    10.84,
+    13.84,
+    15.84,
+    17.84
+   ],
+   "inferred": true,
+   "refs": [
+    485,
+    488,
+    491,
+    494,
+    496,
+    499,
+    501,
+    503
+   ]
+  },
+  {
+   "what": "whip back to the clip",
+   "ease": "circ.out",
+   "f0": 504.58,
+   "f1": 506.6,
+   "rmse": 0.0099,
+   "runners_up": {
+    "power2.out": 0.015,
+    "power1.out": 0.024
+   },
+   "refs": [
+    504,
+    505,
+    506,
+    507
+   ]
+  },
+  {
+   "what": "card holds (sharp frames)",
+   "cards": {
+    "1": [
+     486,
+     487
+    ],
+    "2": [
+     489,
+     490
+    ],
+    "3": [
+     492,
+     493
+    ],
+    "4": [
+     495,
+     495
+    ],
+    "5": [
+     497,
+     498
+    ],
+    "6": [
+     500,
+     500
+    ],
+    "7": [
+     502,
+     502
+    ],
+    "8": [
+     504,
+     504
+    ]
+   },
+   "refs": [
+    486,
+    489,
+    492,
+    495,
+    497,
+    500,
+    502,
+    504
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "order": 1,
+   "what": "the clip (plate)",
+   "refs": [
+    484
+   ]
+  },
+  {
+   "order": 2,
+   "what": "clip copy scrolling out and back in, blurred",
+   "refs": [
+    485,
+    506
+   ]
+  },
+  {
+   "order": 3,
+   "what": "eight full-frame cards in one strip (original: third-party reels, not copied)",
+   "refs": [
+    486,
+    504
+   ]
+  },
+  {
+   "order": 4,
+   "what": "app chrome per card, scrolls and blurs with it",
+   "refs": [
+    486,
+    489
+   ]
+  },
+  {
+   "order": 5,
+   "what": "reference's own effect-list panel, not part of this effect",
+   "refs": [
+    485,
+    506
+   ]
+  }
+ ],
+ "geometry": {
+  "icon_column": {
+   "x": 0.93,
+   "spacing_h": 0.09,
+   "refs": [
+    486,
+    489,
+    492
+   ]
+  },
+  "bubble": {
+   "y": 0.6465,
+   "w": 0.0514,
+   "h": 0.0289,
+   "refs": [
+    486,
+    497,
+    502
+   ]
+  },
+  "loop": {
+   "y": 0.7359,
+   "w": 0.0486,
+   "h": 0.0359,
+   "refs": [
+    486,
+    497,
+    502
+   ]
+  },
+  "send": {
+   "y": 0.8281,
+   "w": 0.0514,
+   "h": 0.0266,
+   "refs": [
+    486,
+    497,
+    502
+   ]
+  },
+  "save": {
+   "y": 0.9168,
+   "w": 0.0431,
+   "h": 0.0273,
+   "refs": [
+    486,
+    497,
+    502
+   ]
+  },
+  "heart": {
+   "y": 0.5567,
+   "inferred": true,
+   "note": "under the reference's panel; one spacing above the bubble",
+   "refs": [
+    486,
+    489
+   ]
+  },
+  "count_offset_h": {
+   "value": 0.0359,
+   "digit_h": 0.0082,
+   "refs": [
+    486,
+    489
+   ]
+  },
+  "back_arrow": {
+   "x": 0.0854,
+   "y": 0.041,
+   "w": 0.0236,
+   "h": 0.025,
+   "refs": [
+    486,
+    497
+   ]
+  },
+  "search": {
+   "x": 0.925,
+   "y": 0.041,
+   "w": 0.05,
+   "h": 0.0273,
+   "refs": [
+    486,
+    497
+   ]
+  },
+  "handle_row": {
+   "y": 0.962,
+   "avatar_d_w": 0.081,
+   "avatar_x": 0.076,
+   "follow_h": 0.026,
+   "refs": [
+    486,
+    502
+   ]
+  },
+  "layout_variation": {
+   "note": "two cards sit 0.009 H higher",
+   "refs": [
+    500,
+    504
+   ]
+  },
+  "stroke_w": {
+   "value": 0.005,
+   "refs": [
+    486
+   ]
+  }
+ },
+ "colors": {
+  "chrome_white": {
+   "hex": [
+    "#fdf6f7",
+    "#f9f7f5",
+    "#f8f7fe"
+   ],
+   "drawn_as": "#ffffff",
+   "refs": [
+    486,
+    489,
+    497
+   ]
+  }
+ },
+ "font": {
+  "guess": "Inter",
+  "weight": [
+   600,
+   700
+  ],
+  "confidence": "inferred",
+  "refs": [
+   486
+  ]
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-text-inverse",
+   "original": "#ffffff",
+   "refs": [
+    486
+   ]
+  },
+  {
+   "var": "--brand-font-body",
+   "original": "app UI sans",
+   "refs": [
+    486
+   ]
+  },
+  {
+   "var": "--brand-primary",
+   "original": "none",
+   "refs": [
+    486
+   ]
+  }
+ ]
+}

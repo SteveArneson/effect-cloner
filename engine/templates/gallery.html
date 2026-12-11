@@ -25,6 +25,7 @@
   .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .name { font-weight: 700; font-size: 15px; }
   .what { color: var(--muted); font-size: 13px; }
+  .note { color: #8a6500; font-size: 12px; margin-top: 4px; }
   .meta { font-size: 12px; color: var(--muted); }
   .tags { display: flex; flex-wrap: wrap; gap: 4px; }
   .tags span { font-size: 11px; background: var(--chip); padding: 1px 7px; border-radius: 999px; }
@@ -95,6 +96,7 @@ function draw() {
       <div class="body">
         <div class="name">${esc(e.name)}</div>
         <div class="what">${esc(e.what)}</div>
+        ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
         <div class="meta">${e.dur.toFixed(2)} s · ${esc(e.recipe)}${e.needs.length ? ' · needs ' + esc(e.needs.join(', ')) : ''}${e.slots.length ? ' · ' + e.slots.length + ' brand slots' : ''}</div>
         <div class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
         ${e.credit ? `<div class="credit">Technique seen in <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.credit)}</a></div>` : ''}

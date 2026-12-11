@@ -1,0 +1,126 @@
+{
+ "id": "phone-frame-zoom",
+ "name": "Phone frame zoom",
+ "what": "The clip shrinks into a cream phone frame on a flat color background, a small video player bar fades in, then the phone zooms back up to full screen.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "treatment",
+ "tags": [
+  "treatment",
+  "zoom",
+  "scale",
+  "phone",
+  "mockup",
+  "device-frame",
+  "player-bar",
+  "transition"
+ ],
+ "fps": 30,
+ "duration_s": 0.5683,
+ "duration_from_params": "0.4133 + hold",
+ "needs": [
+  "video"
+ ],
+ "trigger": {
+  "kind": "time",
+  "offset_s": 0.0,
+  "note": "In the original it starts on the cut out of the title card (f427, mid-word 'card,') and lands back on full screen exactly as the next word 'playing' starts (14.80 s, f444). To reuse: place it so it ends on the start of the next phrase (at = word start - duration). No sound effect."
+ },
+ "params": {
+  "scale": {
+   "type": "number",
+   "default": 0.5183,
+   "min": 0.3,
+   "max": 0.85,
+   "label": "Screen size when shrunk (1 = full frame)"
+  },
+  "x": {
+   "type": "number",
+   "default": 0.3354,
+   "min": 0.2,
+   "max": 0.8,
+   "label": "Phone centre x when shrunk (fraction of frame width)"
+  },
+  "y": {
+   "type": "number",
+   "default": 0.4066,
+   "min": 0.25,
+   "max": 0.75,
+   "label": "Phone centre y when shrunk (fraction of frame height)"
+  },
+  "push": {
+   "type": "number",
+   "default": 1.0606,
+   "min": 1,
+   "max": 1.2,
+   "label": "Small push-in after the phone lands (1 = none)"
+  },
+  "hold": {
+   "type": "number",
+   "default": 0.155,
+   "min": 0.05,
+   "max": 5,
+   "unit": "s",
+   "label": "How long the phone stays small after it lands, before zooming back"
+  },
+  "time_now": {
+   "type": "string",
+   "default": "0:15",
+   "label": "Player bar: elapsed time (bright)"
+  },
+  "time_total": {
+   "type": "string",
+   "default": "0:21",
+   "label": "Player bar: total time (dim)"
+  },
+  "progress": {
+   "type": "number",
+   "default": 0.6895,
+   "min": 0,
+   "max": 1,
+   "label": "Player bar: playhead position at the start (fraction of the bar)"
+  },
+  "total_s": {
+   "type": "number",
+   "default": 21,
+   "min": 1,
+   "max": 3600,
+   "unit": "s",
+   "label": "Player bar: clip length the playhead runs against (it moves 1/total_s of the bar per second)"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-primary",
+   "original": "#173626",
+   "used_for": "background behind the phone"
+  },
+  {
+   "var": "--brand-surface",
+   "original": "#eeebe0",
+   "used_for": "phone body (side buttons are a darker mix of it)"
+  },
+  {
+   "var": "--brand-font-mono",
+   "original": "JetBrains Mono (closest bundled match to the original mono)",
+   "used_for": "player bar time"
+  }
+ ],
+ "layers": [
+  "flat background (brand primary)",
+  "phone body: side buttons, cream body with soft shadow, black screen rim",
+  "scaled copy of the clip as the screen (rounded corners)",
+  "player bar: dark band, time, track, playhead (clipped to the screen)"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 36,
+  "metrics": 36,
+  "failed": []
+ },
+ "variants": []
+}

@@ -1,0 +1,163 @@
+<style>
+  /* sizes are fractions of the frame width (W) or height (H), measured on the original at 720x1280 (spec.md) */
+  #{{UID}}-root { position: absolute; inset: 0; pointer-events: none; }
+  #{{UID}}-panel { position: absolute; box-sizing: border-box; opacity: 0;
+    left: calc({{W}}px * {{P.x}}); top: calc({{H}}px * {{P.y}}); height: calc({{W}}px * 0.2681);
+    background: var(--brand-surface, #efebdf); border-radius: calc({{W}}px * 0.0333);
+    box-shadow: inset 0 0 0 calc({{W}}px * 0.0014) rgba(255, 255, 255, 0.55),
+                0 calc({{W}}px * 0.008) calc({{W}}px * 0.03) rgba(0, 0, 0, 0.28); }
+  [data-fx="{{UID}}"] .hd { position: absolute; top: calc({{W}}px * 0.0215); white-space: pre; opacity: 0;
+    font: 500 calc({{W}}px * 0.0194) / 1 var(--brand-font-mono, "JetBrains Mono"), monospace; letter-spacing: 0.1em; }
+  #{{UID}}-title { left: calc({{W}}px * 0.0365); color: var(--brand-accent, #b2847f); text-transform: uppercase; }
+  #{{UID}}-count { right: calc({{W}}px * 0.0368); color: var(--brand-muted, #7d796d); }
+  #{{UID}}-count span { position: absolute; right: 0; top: 0; opacity: 0; }
+  [data-fx="{{UID}}"] .app { position: absolute; top: 0; left: 0; }
+  [data-fx="{{UID}}"] .ic { position: absolute; }
+  [data-fx="{{UID}}"] .tile { position: absolute; inset: 0; border-radius: 23%; overflow: hidden;
+    box-shadow: 0 calc({{W}}px * 0.0028) calc({{W}}px * 0.007) rgba(0, 0, 0, 0.22); }
+  [data-fx="{{UID}}"] .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  [data-fx="{{UID}}"] .tile svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* delete badge: dark disc with a cream ring and a white minus; the pressed copy is pink (the badge grows 1.33x) */
+  [data-fx="{{UID}}"] .bd { position: absolute; width: calc({{W}}px * 0.034); height: calc({{W}}px * 0.034);
+    left: calc({{W}}px * -0.0104); top: calc({{W}}px * -0.0104); transform: scale(0); }
+  [data-fx="{{UID}}"] .bd i { position: absolute; inset: 0; border-radius: 50%; background: #141210;
+    box-shadow: 0 0 0 calc({{W}}px * 0.0021) var(--brand-surface, #efebdf); }
+  [data-fx="{{UID}}"] .bd i.pk { background: var(--brand-alert, #bd5a6f); opacity: 0; }
+  [data-fx="{{UID}}"] .bd b { position: absolute; left: 30%; right: 30%; top: 45.5%; height: 9%;
+    border-radius: calc({{W}}px * 0.002); background: #ffffff; }
+  [data-fx="{{UID}}"] .lb { position: absolute; left: calc({{W}}px * -0.1); width: calc({{W}}px * 0.2); text-align: center;
+    white-space: nowrap; font: 600 calc({{W}}px * 0.0236) / 1 var(--brand-font-body, "Inter"), sans-serif;
+    letter-spacing: -0.01em; color: var(--brand-text, #26231a); }
+</style>
+<div id="{{UID}}-root" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}">
+  <div id="{{UID}}-panel">
+    <div id="{{UID}}-title" class="hd">{{P.title}}</div>
+    <div id="{{UID}}-count" class="hd"></div>
+    <div id="{{UID}}-apps"></div>
+  </div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // t = 0 is original frame 268.5 (spec.md). F(n) = effect time of original frame n.
+  var W = U.W, H = U.H, f = U.f;
+  var F = function (n) { return f(n - 268.5); };
+  var E = function (n) { return gsap.parseEase(n); };
+  var seg = function (t, t0, t1, v0, v1, ease) {
+    if (t <= t0) return v0;
+    if (t >= t1) return v1;
+    return v0 + (v1 - v0) * E(ease)((t - t0) / (t1 - t0));
+  };
+  var media = (P.media || []).filter(function (m) { return !!m; });
+  var labels = P.labels || [];
+  var N = Math.max(1, Math.min(8, media.length || labels.length || 4));
+  var hold = Math.max(0, +P.hold || 0), step = Math.max(0, +P.delete_step);
+  var sp = P.spacing * W, sz = P.icon_size * W, pad = 0.1215 * W;
+  var panel = U.$('panel'), apps = U.$('apps');
+  panel.style.width = (2 * pad + (N - 1) * sp) + 'px';
+
+  // stagger (s) per app for the pop-in; past the list it keeps going 2/3 frame apart
+  var stg = P.in_stagger || [];
+  var dly = function (i) {
+    if (i < stg.length) return +stg[i];
+    var last = stg.length ? +stg[stg.length - 1] : 0;
+    return last + (i - stg.length + 1) * f(2 / 3);
+  };
+  // jiggle phase per app (cycles); past the list a fixed pseudo-random value (seeded by the index)
+  var ph = P.jiggle_phase || [];
+  var phase = function (i) {
+    if (i < ph.length) return +ph[i];
+    var s = Math.sin((i + 1) * 12.9898) * 43758.5453;
+    return s - Math.floor(s);
+  };
+
+  // neutral placeholder tiles (drawn here, no real app icons)
+  var PH = [
+    '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffffff"/><circle cx="50" cy="50" r="20" fill="none" stroke="#141414" stroke-width="9"/></svg>',
+    '<svg viewBox="0 0 100 100"><defs><linearGradient id="{{UID}}-g1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8a3cf0"/><stop offset="1" stop-color="#ff9a3c"/></linearGradient></defs><rect width="100" height="100" fill="#121214"/><rect x="27" y="27" width="46" height="46" rx="12" fill="none" stroke="url(#{{UID}}-g1)" stroke-width="7"/></svg>',
+    '<svg viewBox="0 0 100 100"><defs><linearGradient id="{{UID}}-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f23a6a"/><stop offset="1" stop-color="#f0603e"/></linearGradient></defs><rect width="100" height="100" fill="url(#{{UID}}-g2)"/><path d="M34 62 L50 34 L66 62 Z" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/></svg>',
+    '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0c0c52"/><rect x="28" y="36" width="44" height="9" rx="4.5" fill="#a9a2ff"/><rect x="28" y="55" width="30" height="9" rx="4.5" fill="#a9a2ff"/></svg>'
+  ];
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
+
+  // count text: one span per value, switched with sets
+  var cnt = U.$('count'), word = String(P.count_word == null ? 'apps' : P.count_word), cs = [];
+  for (var c = 0; c <= N; c++) {
+    var s = document.createElement('span');
+    s.textContent = c + (word ? ' ' + word : '');
+    cnt.appendChild(s);
+    cs.push(s);
+  }
+  cnt.style.width = '0px';
+
+  var A = +P.jiggle_deg, per = Math.max(0.02, +P.jiggle_period);
+  var D0 = F(288) + hold;                                         // first delete press
+  var X = D0 + (N - 1) * step + f(5.8);                           // exit start (f296.8 in the original)
+  var END = X + f(1.15);
+  var Dl = END + f(1);                                            // driver tween length
+
+  // one linear driver tween per channel; its custom ease maps progress to the measured path (playing-grid pattern)
+  var drive = function (el, prop, path, scale) {
+    var from = {}, to = { duration: Dl, immediateRender: true,
+      ease: function (p) { return path(p * Dl) / scale; } };
+    from[prop] = 0; to[prop] = scale;
+    tl.fromTo(el, from, to, 0);
+  };
+
+  for (var i = 0; i < N; i++) {
+    var d = dly(i), cx = pad + i * sp, cy = 0.1326 * W;
+    var app = document.createElement('div'); app.className = 'app'; app.id = '{{UID}}-a' + i;
+    var tile = media[i] ? '<img src="' + esc(media[i]) + '">' : PH[i % PH.length];
+    app.innerHTML = '<div class="ic" id="{{UID}}-i' + i + '"><div class="tile">' + tile + '</div>' +
+      '<div class="bd" id="{{UID}}-b' + i + '"><i></i><i class="pk" id="{{UID}}-k' + i + '"></i><b></b></div></div>' +
+      '<div class="lb" id="{{UID}}-l' + i + '"></div>';
+    apps.appendChild(app);
+    U.$('l' + i).textContent = labels[i] == null ? '' : String(labels[i]);
+    var ic = U.$('i' + i), lb = U.$('l' + i), bd = U.$('b' + i), pk = U.$('k' + i);
+    gsap.set(app, { x: cx, y: cy });
+    gsap.set(ic, { left: -sz / 2, top: -sz / 2, width: sz, height: sz, transformOrigin: '50% 50%' });
+    gsap.set(bd, { transformOrigin: '50% 50%' });
+    gsap.set(lb, { top: 0.0853 * W, opacity: 1 });
+
+    // pop in: whole app (tile + label) scale 0.6 -> 1, opacity 0 -> 1, power1.out over 2 frames from f269 + stagger
+    var a0 = F(269) + d;
+    tl.fromTo(app, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: f(2), ease: 'power1.out', immediateRender: true }, a0);
+    // delete badge pops in (back.out 2.1, peak 1.13x) from f271.9 + stagger
+    var b0 = F(271.9) + d;
+    tl.fromTo(bd, { scale: 0 }, { scale: 1, duration: f(4.75), ease: 'back.out(2.1)', immediateRender: true }, b0);
+
+    // jiggle: sine, amplitude ramps in over 1.5 frames ending half a frame after the badge starts; keeps going to the end
+    var Di = D0 + i * step;
+    (function (b0, phs) {
+      drive(ic, 'rotation', function (t) {
+        var env = seg(t, b0 - f(1), b0 + f(0.5), 0, 1, 'none');
+        return A * env * Math.sin(2 * Math.PI * (t / per + phs));
+      }, 100);
+    })(b0, phase(i));
+
+    // delete: badge turns pink (and 1.26x) half a frame after the press; icon shrinks to 0 (power4.in, 3.75 frames),
+    // the label fades out on the same curve; the count drops 2.5 frames after the press
+    (function (Di) {
+      drive(ic, 'scale', function (t) { return seg(t, Di, Di + f(3.75), 1, 0, 'power4.in'); }, 1);
+    })(Di);
+    tl.fromTo(lb, { opacity: 1 }, { opacity: 0, duration: f(3.75), ease: 'power4.in', immediateRender: false }, Di);
+    // press: the badge grows to 1.33x (back.out 1.7, f287.92 -> f290.02 for the first icon) and turns pink at f288.5
+    tl.fromTo(bd, { scale: 1 }, { scale: 1.33, duration: f(2.1), ease: 'back.out(1.7)', immediateRender: false }, Di - f(0.08));
+    tl.set(pk, { opacity: 1 }, Di + f(0.5));
+  }
+  // count: N until the first drop, then N-1 ... 0
+  tl.set(cs[N], { opacity: 1 }, 0);
+  for (var k = 0; k < N; k++) {
+    var tc = D0 + k * step + f(2.5);
+    tl.set(cs[N - k], { opacity: 0 }, tc);
+    tl.set(cs[N - k - 1], { opacity: 1 }, tc);
+  }
+
+  // panel: in (power4.out, 5 frames) from 0.958 scale, 14 px low and clear; out (linear, 1.15 frames) the same way back
+  var y0 = 0.0113 * H;
+  tl.fromTo(panel, { opacity: 0, scale: 0.958, y: y0 }, { opacity: 1, scale: 1, y: 0, duration: f(5), ease: 'power4.out',
+    immediateRender: true }, 0);
+  tl.to(panel, { opacity: 0, scale: 0.958, y: y0, duration: f(1.15), ease: 'none' }, X);
+  // header text fades in f271.2 -> f272.8
+  tl.fromTo([U.$('title'), cnt], { opacity: 0 }, { opacity: 1, duration: f(1.6), ease: 'power1.out', immediateRender: true }, F(271.2));
+});
+</script>

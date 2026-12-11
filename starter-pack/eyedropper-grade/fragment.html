@@ -1,0 +1,178 @@
+<style>
+  [data-fx="{{UID}}"] { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  #{{UID}}-panel { position: absolute; left: calc({{W}}px * 0.0375); top: calc({{H}}px * {{P.panel_y}});
+    width: calc({{W}}px * 0.8653); height: calc({{H}}px * 0.0578); box-sizing: border-box;
+    border-radius: calc({{W}}px * 0.0167); background: var(--brand-surface, #efebdf);
+    box-shadow: 0 calc({{H}}px * 0.003) calc({{H}}px * 0.01) rgba(0, 0, 0, 0.25); will-change: transform; }
+  #{{UID}}-panel .cap { position: absolute; top: calc({{H}}px * 0.0076); white-space: nowrap;
+    font: 600 calc({{H}}px * 0.0070)/1 var(--brand-font-body, "Inter"), sans-serif; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--brand-muted, #9b968a); }
+  #{{UID}}-title { left: calc({{W}}px * 0.0181); }
+  #{{UID}}-gradecap { right: calc({{W}}px * 0.0786); }
+  #{{UID}}-dots { position: absolute; right: calc({{W}}px * 0.0181); top: calc({{H}}px * 0.0094); display: flex;
+    gap: calc({{W}}px * 0.0049); }
+  #{{UID}}-dots i { display: block; width: calc({{W}}px * 0.0139); height: calc({{H}}px * 0.0039); box-sizing: border-box;
+    border-radius: 99px; border: calc({{W}}px * 0.0014) solid rgba(29, 26, 18, 0.35); }
+  #{{UID}}-dots i.on { background: var(--brand-text, #1d1a12); border-color: var(--brand-text, #1d1a12); }
+  [data-fx="{{UID}}"] .slot { position: absolute; top: calc({{H}}px * 0.0219); width: calc({{W}}px * 0.0514); height: calc({{W}}px * 0.0514);
+    box-sizing: border-box; border-radius: calc({{W}}px * 0.0125); border: 1px solid rgba(29, 26, 18, 0.07); }
+  [data-fx="{{UID}}"] .fill { position: absolute; inset: -1px; border-radius: calc({{W}}px * 0.0125); opacity: 0; }
+  [data-fx="{{UID}}"] .hex { position: absolute; top: calc({{H}}px * 0.0245); white-space: nowrap;
+    font: 500 calc({{H}}px * 0.0101)/1 var(--brand-font-mono, "JetBrains Mono"), monospace; color: var(--brand-text, #1d1a12); }
+  [data-fx="{{UID}}"] .lab { position: absolute; top: calc({{H}}px * 0.0394); white-space: nowrap;
+    font: 600 calc({{H}}px * 0.0056)/1 var(--brand-font-body, "Inter"), sans-serif; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--brand-muted, #a7a397); }
+  [data-fx="{{UID}}"] .ring { position: absolute; left: 0; top: 0; width: 0; height: 0;
+    box-sizing: border-box; border-radius: 50%; border: calc({{W}}px * 0.0042) solid #fbfaf4;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.2); opacity: 0; }
+  [data-fx="{{UID}}"] .chip { position: absolute; left: 0; top: 0; width: calc({{W}}px * 0.042); height: calc({{W}}px * 0.042);
+    box-sizing: border-box; border-radius: calc({{W}}px * 0.0097); border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 calc({{H}}px * 0.002) calc({{H}}px * 0.005) rgba(0, 0, 0, 0.25); opacity: 0; }
+  #{{UID}}-cur { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transform-origin: 0 0; }
+  #{{UID}}-cur .rot { position: absolute; left: 0; top: 0; transform: rotate(45deg); transform-origin: 0 0; }
+  #{{UID}}-cur svg { position: absolute; left: calc({{W}}px * -0.01257); top: calc({{W}}px * -0.12771);
+    width: calc({{W}}px * 0.03354); height: calc({{W}}px * 0.13416); display: block; overflow: visible; }
+</style>
+<video id="{{UID}}-g1" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}"
+  data-track-index="{{TRACK0}}" muted playsinline data-color-grading='{{P.grade_1}}'
+  style="clip-path: polygon(0px 0px, 0px 0px, 0px 0px, 0px 0px)"></video>
+<video id="{{UID}}-g2" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}"
+  data-track-index="{{TRACK1}}" muted playsinline data-color-grading='{{P.grade_2}}'
+  style="clip-path: polygon(0px 0px, 0px 0px, 0px 0px, 0px 0px)"></video>
+<video id="{{UID}}-g3" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}"
+  data-track-index="{{TRACK2}}" muted playsinline data-color-grading='{{P.grade_3}}'
+  style="clip-path: polygon(0px 0px, 0px 0px, 0px 0px, 0px 0px)"></video>
+<div id="{{UID}}-ui" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK3}}">
+  <div id="{{UID}}-panel">
+    <div class="cap" id="{{UID}}-title">{{P.title}}</div>
+    <div class="cap" id="{{UID}}-gradecap">{{P.grade_label}}</div>
+    <div id="{{UID}}-dots"><i></i><i></i><i></i></div>
+  </div>
+</div>
+<div id="{{UID}}-fx" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK4}}">
+  <div id="{{UID}}-cur"><div class="rot"><svg viewBox="0 0 26 104">
+    <g fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">
+      <rect x="6" y="2" width="14" height="30" rx="7"/><rect x="3" y="30" width="20" height="7" rx="2.5"/>
+      <rect x="7" y="37" width="12" height="5"/><rect x="8" y="42" width="10" height="40" rx="1.5"/>
+      <path d="M9 82 L17 82 L14.2 99 L11.8 99 Z"/></g>
+    <g fill="#141414"><rect x="6" y="2" width="14" height="30" rx="7"/><rect x="3" y="30" width="20" height="7" rx="2.5"/>
+      <rect x="7" y="37" width="12" height="5"/><path d="M9 82 L17 82 L14.2 99 L11.8 99 Z"/></g>
+    <rect x="8" y="42" width="10" height="40" rx="1.5" fill="#f1efe8" stroke="#141414" stroke-width="1.8"/>
+    <rect x="10" y="64" width="6" height="15" fill="#141414" opacity="0.85"/>
+  </svg></div></div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // Timings measured on the original at 30 fps (spec.md). t = 0 is original frame f335.
+  var W = U.W, H = U.H, f = U.f;
+  var F = function (n) { return f(n - 335); };
+  var full = 'polygon(0px 0px, ' + W + 'px 0px, ' + W + 'px ' + H + 'px, 0px ' + H + 'px)';
+  var panel = U.$('panel'), layer = U.$('fx'), cur = U.$('cur');
+  var dots = U.$('dots').children;
+
+  // ---- color steps for a swatch: an explicit list of 4 hex codes, or one hex code pushed through the fitted curves
+  var CURVES = [
+    [[2.2,11.3,21.5,32.6,44.6,57.3,70.7,84.6,99,113.7,128.8,144,159.3,174.6,189.7,204.9,220.6],
+     [2.1,13.7,26,38.9,52.2,66,80.2,94.6,109.2,124,138.8,153.7,168.4,183,197.4,211.2,225],
+     [2.3,15.4,29.4,43.9,58.9,74.2,89.6,104.9,120,134.7,148.7,162,174.3,186,199.1,212.3,225.4]],
+    [[0,5.9,13.2,21.7,31.2,41.7,53.1,65.2,77.9,91.2,104.8,118.8,133,147.3,161.6,176.1,192],
+     [0,9.6,20.4,31.7,43.5,55.7,68.3,81.3,94.6,108.3,122.3,136.6,151.1,166,181.1,194,206],
+     [0,13.5,28.2,42.6,56.8,70.7,84.6,98.3,111.9,125.5,139.1,152.8,166.6,180.4,193.3,206.3,219.2]],
+    [[0,1.6,6.3,12.5,20,28.8,38.6,49.3,60.7,72.7,85,97.5,110,122.4,134.4,146.7,161.4],
+     [0,5.9,15,24.7,35.1,46,57.5,69.4,81.8,94.4,107.5,120.7,134.2,147.8,161.6,175,188.4],
+     [0,12.1,25.7,38.9,51.9,64.7,77.5,90.5,103.6,117.2,131.1,145.7,160.9,176.3,189.5,202.6,215.8]]];
+  function curve(c, v) { var x = v / 255 * 16, i = Math.min(15, Math.floor(x)); return c[i] + (c[i + 1] - c[i]) * (x - i); }
+  function hex2(n) { n = Math.max(0, Math.min(255, Math.round(n))); return (n < 16 ? '0' : '') + n.toString(16).toUpperCase(); }
+  function steps(h) {
+    if (Array.isArray(h)) return h.map(function (s) { return s.toUpperCase(); });
+    h = String(h).replace('#', '');
+    var rgb = [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); });
+    var out = ['#' + h.toUpperCase()];
+    for (var k = 0; k < 3; k++) out.push('#' + rgb.map(function (v, c) { return hex2(curve(CURVES[k][c], v)); }).join(''));
+    return out;
+  }
+
+  // ---- build the slots, rings and chips from the samples param
+  var S = (P.samples || []).slice(0, 5), every = P.pick_every;
+  var slotX = function (i) { return 0.0167 + 0.1667 * i; };              // slot left inside the panel (frac W)
+  var items = S.map(function (s, i) {
+    var it = { s: s, col: steps(s.hex), p: F(339) + i * every };
+    var slot = document.createElement('div'); slot.className = 'slot'; slot.style.left = (slotX(i) * W) + 'px';
+    var fill = document.createElement('div'); fill.className = 'fill'; slot.appendChild(fill);
+    var hx = document.createElement('div'); hx.className = 'hex'; hx.style.left = ((slotX(i) + 0.0639) * W) + 'px';
+    var lb = document.createElement('div'); lb.className = 'lab'; lb.style.left = ((slotX(i) + 0.0639) * W) + 'px';
+    lb.textContent = s.label || ''; lb.style.visibility = 'hidden';
+    panel.appendChild(slot); panel.appendChild(hx); panel.appendChild(lb);
+    var ring = document.createElement('div'); ring.className = 'ring'; ring.style.background = it.col[0];
+    var chip = document.createElement('div'); chip.className = 'chip'; chip.style.background = it.col[0];
+    layer.insertBefore(ring, cur); layer.insertBefore(chip, cur);
+    it.fill = fill; it.hx = hx; it.lb = lb; it.ring = ring; it.chip = chip;
+    it.slotCx = (0.0375 + slotX(i) + 0.0257) * W;                       // slot centre in the frame (panel at rest)
+    it.slotCy = (P.panel_y + 0.0219) * H + 0.0257 * W;
+    return it;
+  });
+
+  // ---- grade steps (three graded copies of the clip, hard cuts)
+  var gAt = P.grade_at, gStep = P.grade_step;
+  var gT = [gAt, gAt + gStep, gAt + 2 * gStep];
+  ['g1', 'g2', 'g3'].forEach(function (id, k) { tl.set(U.$(id), { clipPath: full }, gT[k] - f(0.5)); });
+  var exitAt = gT[2] + P.hold;                                          // f366.25 in the original
+
+  // ---- text, swatch colours and grade dots follow the playhead (typing 2 characters a frame)
+  function stageAt(t) { var k = 0; for (var i = 0; i < 3; i++) if (t >= gT[i] - f(0.5)) k = i + 1; return k; }
+  var clock = { t: 0 };
+  function paint() {
+    var t = clock.t, k = stageAt(t);
+    for (var d = 0; d < 3; d++) dots[d].className = d < k ? 'on' : '';
+    items.forEach(function (it) {
+      var c = it.col[k];
+      it.fill.style.background = c;
+      var t0 = it.p + f(7.5 + (it.s.type_shift || 0));                 // first 2 characters show on frame p+8
+      var n = t < t0 ? 0 : Math.min(7, 2 * Math.floor((t - t0) / f(1) + 1e-6) + 2);
+      it.hx.textContent = c.slice(0, n);
+      it.lb.style.visibility = n > 0 ? 'visible' : 'hidden';
+    });
+  }
+  tl.fromTo(clock, { t: 0 }, { t: exitAt + f(6), duration: exitAt + f(6), ease: 'none', onUpdate: paint, immediateRender: true }, 0);
+  paint();
+
+  // ---- panel: slides in from the left, out to the left
+  tl.fromTo(panel, { x: -1.0 * W }, { x: 0, duration: F(342.75), ease: 'power4.out', immediateRender: true }, 0);
+  tl.to(panel, { x: -0.95 * W, duration: f(4.5), ease: 'power4.in' }, exitAt);
+
+  // ---- cursor: hops between sample points, presses (scale 0.9 for one frame), then drifts off and fades
+  var cx = function (s) { return s.x * W; }, cy = function (s) { return s.y * H; };
+  if (items.length) {
+    var s0 = items[0].s;
+    tl.set(cur, { x: (s0.x + P.cursor_from[0]) * W, y: (s0.y + P.cursor_from[1]) * H, opacity: 1 }, F(336.5));
+    tl.to(cur, { x: cx(s0), y: cy(s0), duration: f(1.75), ease: 'power2.out' }, F(337));
+  }
+  items.forEach(function (it, i) {
+    var p = it.p, s = it.s, last = i === items.length - 1;
+    tl.set(cur, { scale: 0.9 }, p - f(0.5));
+    tl.set(cur, { scale: 1 }, p + f(0.5));
+    if (!last) {
+      var n = items[i + 1].s;
+      tl.to(cur, { x: cx(n), y: cy(n), duration: f(1.75), ease: 'sine.inOut' }, p);
+    } else {
+      tl.to(cur, { x: (s.x - 0.2766) * W, y: (s.y - 0.156) * H, duration: f(4), ease: 'power2.in' }, p + f(1));
+      tl.to(cur, { opacity: 0, duration: f(1.5), ease: 'none' }, p + f(3.25));
+    }
+    // sample ring: grows at the tip, filled with the picked colour
+    // (the ring's diameter grows, its white border stays the same width)
+    var D = 0.058 * W, B = 0.0084 * W;
+    tl.set(it.ring, { x: cx(s), y: cy(s), xPercent: -50, yPercent: -50, width: B, height: B, opacity: 1 }, p - f(0.5));
+    tl.to(it.ring, { width: D, height: D, duration: f(1.35), ease: 'none' }, p - f(0.5));
+    if (!last) tl.set(it.ring, { opacity: 0 }, p + f(1.5));
+    else { tl.to(it.ring, { width: 0.9 * D, height: 0.9 * D, duration: f(1), ease: 'none' }, p + f(1)); tl.set(it.ring, { opacity: 0 }, p + f(2.5)); }
+    // chip: flies from the sample point into its slot, then the slot fills
+    tl.set(it.chip, { x: cx(s), y: cy(s), xPercent: -50, yPercent: -50 }, p + f(2));
+    tl.to(it.chip, { x: it.slotCx, y: it.slotCy, duration: f(3.25), ease: 'power1.in' }, p + f(2));
+    tl.set(it.chip, { opacity: 1 }, p + f(2.5));                      // shows once it clears the ring
+    tl.set(it.chip, { opacity: 0 }, p + f(5.25));
+    tl.set(it.fill, { opacity: 1 }, p + f(5.25));
+    // exit: each swatch shrinks away, left to right
+    tl.to(it.fill, { scale: 0, duration: f(1.6), ease: 'power2.in' }, exitAt - f(0.15) + i * f(0.55));
+  });
+});
+</script>

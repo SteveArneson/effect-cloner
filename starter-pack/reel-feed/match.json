@@ -1,0 +1,287 @@
+{
+ "effect": "reel-feed",
+ "pass": true,
+ "round": 2,
+ "orig_frames": [
+  485,
+  506
+ ],
+ "timing": {
+  "orig_first": 485,
+  "orig_last": 506,
+  "rebuild_frame_of_f485": 15,
+  "cards_orig": {
+   "1": [
+    486,
+    487
+   ],
+   "2": [
+    489,
+    490
+   ],
+   "3": [
+    492,
+    493
+   ],
+   "4": [
+    495,
+    495
+   ],
+   "5": [
+    497,
+    498
+   ],
+   "6": [
+    500,
+    500
+   ],
+   "7": [
+    502,
+    502
+   ],
+   "8": [
+    504,
+    504
+   ]
+  },
+  "cards_rebuild": {
+   "1": [
+    486,
+    487
+   ],
+   "2": [
+    489,
+    490
+   ],
+   "3": [
+    492,
+    493
+   ],
+   "4": [
+    495,
+    495
+   ],
+   "5": [
+    497,
+    498
+   ],
+   "6": [
+    500,
+    500
+   ],
+   "7": [
+    502,
+    502
+   ],
+   "8": [
+    504,
+    504
+   ]
+  }
+ },
+ "summary": {
+  "metrics": 18,
+  "passed": 18,
+  "failed": []
+ },
+ "metrics": [
+  {
+   "name": "mid-scroll frames (geo rebuild)",
+   "unit": "opacity",
+   "tol": 0.35,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 24,
+   "note": "1 = vertically streaked frame (|d/dy| / |d/dx| on x < 0.6 W under 0.75 x the sharper neighbour), 0 = sharp; holds the card rhythm 2,2,2,1,2,1,1,1"
+  },
+  {
+   "name": "mid-scroll frames (chrome rebuild)",
+   "unit": "opacity",
+   "tol": 0.35,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 24,
+   "note": "1 = vertically streaked frame (|d/dy| / |d/dx| on x < 0.6 W under 0.75 x the sharper neighbour), 0 = sharp; holds the card rhythm 2,2,2,1,2,1,1,1"
+  },
+  {
+   "name": "effect starts (first/last streaked frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "effect ends (first/last streaked frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "scroll boundary y (outgoing card bottom = incoming top)",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0109,
+   "mean": 0.0034,
+   "frames": 10,
+   "note": "fit of each streaked frame as the sharp frames before/after, scrolled and box-blurred (row profiles, x < 0.6 W)"
+  },
+  {
+   "name": "up-down blur sigma",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0051,
+   "mean": 0.0021,
+   "frames": 10,
+   "note": "same fit (Gaussian sigma of the vertical blur)"
+  },
+  {
+   "name": "card hold frames (first and last sharp frame of each card)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 8,
+   "note": "key = card number; worst of |first frame diff| and |last frame diff|. Stored as the first frame, error from both"
+  },
+  {
+   "name": "icon column: icon centre y (worst of 4)",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.009,
+   "mean": 0.0029,
+   "frames": 12,
+   "note": "white blobs taller than 28 px in x 0.885-0.985, y 0.60-0.985 (bubble, loop, send, save); the heart is under the reference's panel in the original"
+  },
+  {
+   "name": "icon column: icon centre x (worst of 4)",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 12,
+   "note": "white blobs taller than 28 px in x 0.885-0.985, y 0.60-0.985 (bubble, loop, send, save); the heart is under the reference's panel in the original"
+  },
+  {
+   "name": "icon column: icon height (worst of 4)",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0031,
+   "mean": 0.0025,
+   "frames": 12,
+   "note": "white blobs taller than 28 px in x 0.885-0.985, y 0.60-0.985 (bubble, loop, send, save); the heart is under the reference's panel in the original"
+  },
+  {
+   "name": "icon column: icon width (worst of 4)",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0028,
+   "mean": 0.0028,
+   "frames": 12,
+   "note": "white blobs taller than 28 px in x 0.885-0.985, y 0.60-0.985 (bubble, loop, send, save); the heart is under the reference's panel in the original"
+  },
+  {
+   "name": "count text centre y (worst of 4)",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0102,
+   "mean": 0.0064,
+   "frames": 12,
+   "note": "small white blob under each icon"
+  },
+  {
+   "name": "top bar back arrow centre x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0014,
+   "mean": 0.0008,
+   "frames": 12,
+   "note": ""
+  },
+  {
+   "name": "top bar back arrow centre y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.009,
+   "mean": 0.0026,
+   "frames": 12,
+   "note": ""
+  },
+  {
+   "name": "top bar search icon centre x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0007,
+   "mean": 0.0007,
+   "frames": 12,
+   "note": ""
+  },
+  {
+   "name": "top bar search icon centre y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0086,
+   "mean": 0.0028,
+   "frames": 12,
+   "note": ""
+  },
+  {
+   "name": "handle row centre y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0195,
+   "mean": 0.0069,
+   "frames": 12,
+   "note": "handle text + follow button"
+  },
+  {
+   "name": "chrome icon colour (dE)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "feature",
+   "pass": true,
+   "worst": 5.4689,
+   "mean": 3.1951,
+   "frames": 12,
+   "note": "median of the bright stroke pixels of the 4 icons"
+  }
+ ]
+}

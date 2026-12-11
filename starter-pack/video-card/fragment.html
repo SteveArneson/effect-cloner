@@ -1,0 +1,187 @@
+<style>
+  /* every size is a share of the card width (u); the script places and sizes the boxes (see spec.md) */
+  #{{UID}}-back, #{{UID}}-ui { position: absolute; inset: 0; pointer-events: none; }
+  [data-fx="{{UID}}"] .ab { position: absolute; box-sizing: border-box; }
+  /* card back: green panel with the dark video well on top */
+  #{{UID}}-card { background: var(--brand-primary, #1f3d2b); overflow: hidden; }
+  #{{UID}}-well { left: 0; top: 0; width: 100%; background: #050505; overflow: hidden; }
+  #{{UID}}-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  /* the picture: your clip (or a video in `media`), sized to the well */
+  #root > video#{{UID}}-vid { position: absolute; inset: auto; left: 0; top: 0; width: 10px; height: 10px;
+    object-fit: cover; object-position: 50% 50%; }
+  /* UI over the picture */
+  #{{UID}}-shade { left: 0; width: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.92) 45%, rgba(0, 0, 0, 0.95)); }
+  #{{UID}}-track1, #{{UID}}-track2 { background: rgba(255, 255, 255, 0.36); }
+  #{{UID}}-fill1, #{{UID}}-fill2 { background: #f2f2e6; }
+  #{{UID}}-knob { border-radius: 50%; background: var(--brand-accent, #b0b063); }
+  #{{UID}}-play { border-radius: 50%; background: var(--brand-surface, #f1ebdf); transform-origin: 50% 50%; }
+  #{{UID}}-play svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #{{UID}}-play path { fill: color-mix(in srgb, var(--brand-primary, #1f3d2b) 70%, #333320); }
+  #{{UID}}-tclip, #{{UID}}-mclip { overflow: hidden; }
+  #{{UID}}-title { left: 0; white-space: pre; line-height: 1; transform-origin: 0 0;
+    font-family: var(--brand-font-serif, "EB Garamond"), serif; font-weight: 400;
+    color: var(--brand-text-inverse, #e4f8ea); }
+  [data-fx="{{UID}}"] .line { left: 0; white-space: pre; line-height: 1; visibility: hidden; }
+  [data-fx="{{UID}}"] .kick { font-family: var(--brand-font-body, "Inter"), sans-serif; font-weight: 600;
+    letter-spacing: 0.13em; color: var(--brand-accent, #b6bf92); }
+  [data-fx="{{UID}}"] .num { font-family: var(--brand-font-mono, "JetBrains Mono"), monospace; font-weight: 500;
+    color: color-mix(in srgb, color-mix(in srgb, var(--brand-accent, #b0b063) 65%, var(--brand-muted, #9dbfab)) 85%, var(--brand-primary, #1f3d2b)); }
+  [data-fx="{{UID}}"] .sub { font-family: var(--brand-font-body, "Inter"), sans-serif; font-weight: 400;
+    color: var(--brand-muted, #9dbfab); }
+  [data-fx="{{UID}}"] .chap { font-family: var(--brand-font-body, "Inter"), sans-serif; font-weight: 500;
+    color: color-mix(in srgb, var(--brand-text-inverse, #e4f8ea) 82%, var(--brand-primary, #1f3d2b)); }
+</style>
+<div id="{{UID}}-back" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}">
+  <div id="{{UID}}-card" class="ab">
+    <div id="{{UID}}-well" class="ab"><img id="{{UID}}-img" alt=""></div>
+  </div>
+</div>
+<video id="{{UID}}-vid" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}"
+  data-track-index="{{TRACK1}}" muted playsinline></video>
+<div id="{{UID}}-ui" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK2}}">
+  <div id="{{UID}}-uibox" class="ab">
+    <div id="{{UID}}-shade" class="ab"></div>
+    <div id="{{UID}}-track1" class="ab"></div><div id="{{UID}}-track2" class="ab"></div>
+    <div id="{{UID}}-fill1" class="ab"></div><div id="{{UID}}-fill2" class="ab"></div>
+    <div id="{{UID}}-knob" class="ab"></div>
+    <div id="{{UID}}-play" class="ab">
+      <svg viewBox="-1 -1 2 2" xmlns="http://www.w3.org/2000/svg"><path d="M-0.094 -0.211 L0.281 0 L-0.094 0.211 Z"/></svg>
+    </div>
+    <div id="{{UID}}-tclip" class="ab"><div id="{{UID}}-title" class="ab">{{P.title}}</div></div>
+    <div id="{{UID}}-mclip" class="ab">
+      <div id="{{UID}}-l0" class="ab line"><span class="kick">{{P.kicker}}</span><span class="sub">{{P.count_text}}</span></div>
+      <div id="{{UID}}-l1" class="ab line"><span class="num">01</span><span class="chap">{{P.chapter_1}}</span></div>
+      <div id="{{UID}}-l2" class="ab line"><span class="num">02</span><span class="chap">{{P.chapter_2}}</span></div>
+    </div>
+  </div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // Measured on the original at 30 fps (spec.md). Effect frame 0 = original f513; o below = original frame number.
+  // Everything is a pure function of the effect time, drawn by one tween that spans the effect (seek-safe).
+  var W = U.W, H = U.H, fps = U.fps;
+  var E = function (n) { return gsap.parseEase(n); };
+  var eExpoOut = E('expo.out'), eExpoIn = E('expo.in'), eP2Out = E('power2.out'), eP3In = E('power3.in'),
+      eSineOut = E('sine.out'), eP1Out = E('power1.out'), eBack = E('back.out(1.7)');
+  function seg(t, t0, t1, v0, v1, ez) {
+    if (t <= t0) return v0; if (t >= t1) return v1;
+    return v0 + (v1 - v0) * (ez ? ez((t - t0) / (t1 - t0)) : (t - t0) / (t1 - t0));
+  }
+  var hold = Math.max(0, +P.hold || 0) * fps;          // extra frames before the exit (chapter 2 keeps playing)
+
+  // ---- geometry (px). u = card width; every inner size is a share of it (measured at u = 428 px on 720 x 1280)
+  var u = P.width * W, ch = 0.7640 * u, vh = 0.5607 * u;
+  var cx = P.x * W, cy = P.y * H, X0 = cx - u / 2, Y0 = cy - ch / 2;
+  var R = 0.0374 * u;                                  // corner radius at full size
+  var back = U.$('card'), well = U.$('well'), img = U.$('img'), vid = U.$('vid'), ui = U.$('uibox');
+  [back, ui].forEach(function (el) {
+    el.style.left = X0 + 'px'; el.style.top = Y0 + 'px'; el.style.width = u + 'px'; el.style.height = ch + 'px';
+  });
+  well.style.height = vh + 'px';
+  vid.style.left = X0 + 'px'; vid.style.top = Y0 + 'px'; vid.style.width = u + 'px'; vid.style.height = vh + 'px';
+  // media: your clip by default, or an image / video file given in `media`
+  var m = P.media || '';
+  if (m && !/\.(mp4|mov|m4v|webm)$/i.test(m)) {
+    img.setAttribute('src', m); img.style.display = 'block'; vid.style.visibility = 'hidden';
+  } else if (m) {
+    vid.setAttribute('src', m); vid.setAttribute('data-media-start', (+P.clip_offset || 0).toFixed(4));
+  } else {
+    vid.setAttribute('data-media-start', (parseFloat(vid.getAttribute('data-media-start')) + (+P.clip_offset || 0)).toFixed(4));
+  }
+  function box(el, l, t, w, h) { el.style.left = l + 'px'; el.style.top = t + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px'; }
+  var shade = U.$('shade'); box(shade, 0, vh * 0.75, u, vh * 0.25);
+  // progress bar: two chapter tracks under the picture, a white fill and a round knob
+  var bt = 0.5257 * u, bh = 0.00935 * u;
+  var s1 = [0.0257 * u, 0.4907 * u], s2 = [0.5023 * u, 0.9743 * u];
+  var tr1 = U.$('track1'), tr2 = U.$('track2'), fi1 = U.$('fill1'), fi2 = U.$('fill2'), knob = U.$('knob');
+  box(tr1, s1[0], bt, s1[1] - s1[0], bh); box(tr2, s2[0], bt, s2[1] - s2[0], bh);
+  [tr1, tr2, fi1, fi2].forEach(function (el) { el.style.borderRadius = (bh / 2) + 'px'; });
+  var kd = 0.0280 * u; knob.style.width = kd + 'px'; knob.style.height = kd + 'px'; knob.style.top = (bt + bh / 2 - kd / 2) + 'px';
+  // play button: centred on the picture
+  var play = U.$('play'), pr = 0.0748 * u;
+  box(play, u / 2 - pr, 0.2804 * u - pr, 2 * pr, 2 * pr);
+  // title and the small line under it, each in its own clip window (text rises in from below the window)
+  var tclip = U.$('tclip'), title = U.$('title');
+  var tTop = 0.5794 * u, tBot = 0.6799 * u;            // title window (px from the card top)
+  box(tclip, 0.0467 * u, tTop, u - 0.0934 * u, tBot - tTop);
+  // Long text shrinks to fit the card. Width is estimated from the character count (~0.46 em per serif letter), never
+  // measured, so every frame renders the same whatever font has loaded.
+  var room = u - 0.0934 * u, tn = String(P.title || '').length, tk = tn ? Math.min(1, room / (tn * 0.46 * P.title_size * u * P.title_squeeze)) : 1;
+  title.style.fontSize = (P.title_size * u * tk) + 'px';
+  title.style.transform = 'scaleX(' + P.title_squeeze + ')';
+  var mclip = U.$('mclip'), mTop = 0.6939 * u, mBot = 0.7453 * u;
+  box(mclip, 0.0467 * u, mTop, u - 0.0934 * u, mBot - mTop);
+  var lines = [U.$('l0'), U.$('l1'), U.$('l2')];
+  lines.forEach(function (ln) {
+    ln.querySelectorAll('.kick').forEach(function (s) { s.style.fontSize = (0.0280 * u) + 'px'; });
+    ln.querySelectorAll('.num').forEach(function (s) { s.style.fontSize = (0.0304 * u) + 'px'; });
+    ln.querySelectorAll('.sub, .chap').forEach(function (s) { s.style.fontSize = (0.0350 * u) + 'px'; });
+    ln.firstElementChild.style.marginRight = (0.0234 * u) + 'px';
+    // whole line too wide (estimate: caps ~0.75 em with their tracking, digits ~0.6 em, text ~0.52 em): shrink it all
+    var w = 0.0234 * u;
+    ln.querySelectorAll('.kick').forEach(function (s) { w += s.textContent.length * 0.75 * 0.0280 * u; });
+    ln.querySelectorAll('.num').forEach(function (s) { w += s.textContent.length * 0.6 * 0.0304 * u; });
+    ln.querySelectorAll('.sub, .chap').forEach(function (s) { w += s.textContent.length * 0.52 * 0.0350 * u; });
+    if (w > room) ln.querySelectorAll('span').forEach(function (s) { s.style.fontSize = (parseFloat(s.style.fontSize) * room / w) + 'px'; });
+  });
+  var tPx = 0.0841 * u, mPx = 0.0467 * u;              // slide distances (title 36 px, line 20 px at u = 428)
+
+  // a clip-path inset that shows the card box scaled by s about its centre (radius r), cut to a sub-box of the card
+  function inset(s, r, top, bot) {                     // top/bot: the element's span inside the card (px from card top)
+    var mw = u * s, mh = ch * s;
+    var L = (u - mw) / 2, T = (ch - mh) / 2, B = T + mh;
+    var it = Math.max(0, T - top), ib = Math.max(0, (bot - top) - (B - top));
+    var rt = T >= top - 0.5 ? r : 0, rb = B <= bot + 0.5 ? r : 0;
+    return 'inset(' + it.toFixed(2) + 'px ' + L.toFixed(2) + 'px ' + ib.toFixed(2) + 'px ' + L.toFixed(2) + 'px round ' +
+      rt.toFixed(2) + 'px ' + rt.toFixed(2) + 'px ' + rb.toFixed(2) + 'px ' + rb.toFixed(2) + 'px)';
+  }
+  function draw(t) {
+    var fr = Math.round(t * fps * 1e4) / 1e4;          // effect frame; rounded so whole frames land exactly
+    var o = fr + 513;                                  // original frame number
+    var x = o - hold;                                  // the exit runs on the original clock after the hold
+    // ---- card mask: grows from a dot at the card centre (expo.out), shrinks away with square corners (expo.in)
+    var sIn = o <= 513.75 ? 0 : seg(o, 513.75, 522.25, 0, 1, eExpoOut);
+    var out = seg(x, 543.5, 546.7, 0, 1, eExpoIn);
+    var s = sIn * (1 - out), r = out > 0 ? 0 : R * s;
+    var vis = s > 0.001;
+    back.style.visibility = ui.style.visibility = vis ? 'visible' : 'hidden';
+    vid.style.opacity = vis ? 1 : 0;
+    if (vis) {
+      back.style.clipPath = ui.style.clipPath = inset(s, r, 0, ch);
+      vid.style.clipPath = inset(s, r, 0, vh);
+    }
+    // ---- title rises into its window (power2.out)
+    title.style.top = ((0.5794 * u - tTop) + seg(o, 516.25, 522.75, tPx, 0, eP2Out)) + 'px';
+    // ---- small line: intro (kicker + count) in, then out and swapped for chapter 1, then chapter 2
+    var base = 0.6951 * u - mTop;                      // line box top inside its window
+    var y0 = o < 525 ? seg(o, 519.5, 524.75, mPx, 0, eP2Out) : seg(o, 525, 529.25, 0, -mPx, eP3In);
+    var y1 = o < 533 ? seg(o, 530, 533.25, mPx, 0, eSineOut) : seg(o, 533, 537.25, 0, -mPx, eP3In);
+    var y2 = seg(o, 538, 541.25, mPx, 0, eSineOut);
+    var ys = [y0, y1, y2], on = [o >= 519.5 && o < 529.25, o >= 530 && o < 537.25, o >= 538];
+    lines.forEach(function (ln, i) {
+      ln.style.visibility = on[i] ? 'visible' : 'hidden';
+      ln.style.top = (base + ys[i]) + 'px';
+    });
+    // ---- play button: pops in (back.out + fade), is pressed at f530, then swells and fades as playback starts
+    var ps, pa;
+    if (o < 529) { ps = o <= 518.25 ? 0.5 : seg(o, 518.25, 525, 0.5, 1, eBack); pa = o <= 518.25 ? 0 : seg(o, 518.25, 521, 0, 1, eP1Out); }
+    else if (o < 530) { ps = seg(o, 529, 530, 1, 0.85); pa = 1; }
+    else { ps = seg(o, 530, 533, 0.85, 1.31, eSineOut); pa = seg(o, 530, 533, 1, 0, eSineOut); }
+    play.style.opacity = pa; play.style.transform = 'scale(' + ps.toFixed(4) + ')';
+    // ---- progress: chapter 1 runs from f530 (knob on track 1), chapter 2 from f538 (track 1 full, knob on track 2)
+    var kx = null, f1 = 0, f2 = 0;
+    if (o >= 530 && o < 538) { kx = Math.min(s1[1], s1[0] + P.speed_1 * (s1[1] - s1[0]) * (o - 530) / fps); f1 = kx - s1[0]; }
+    else if (o >= 538) { kx = Math.min(s2[1], s2[0] + P.speed_2 * (s2[1] - s2[0]) * (o - 538) / fps); f1 = s1[1] - s1[0]; f2 = kx - s2[0]; }
+    knob.style.visibility = kx === null ? 'hidden' : 'visible';
+    if (kx !== null) knob.style.left = (kx - kd / 2) + 'px';
+    box(fi1, s1[0], bt, f1, bh); box(fi2, s2[0], bt, f2, bh);
+    fi1.style.visibility = f1 > 0.5 ? 'visible' : 'hidden'; fi2.style.visibility = f2 > 0.5 ? 'visible' : 'hidden';
+  }
+  var cur = 0;
+  var S = { t: function (v) { if (arguments.length) { cur = v; draw(v); } return cur; } };
+  var DUR = {{DUR}};
+  draw(0);
+  tl.fromTo(S, { t: 0 }, { t: DUR, duration: DUR, ease: 'none', immediateRender: false }, 0);
+});
+</script>

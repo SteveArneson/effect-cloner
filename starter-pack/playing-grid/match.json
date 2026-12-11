@@ -1,0 +1,294 @@
+{
+ "effect": "playing-grid",
+ "pass": true,
+ "round": 3,
+ "orig_frames": [
+  447,
+  479
+ ],
+ "timing": {
+  "fit": "drop: circ.in, centre from y -0.1406 H to 0.0055 H above the slot in 5.25 f; starts at f443.375 + [0, 2.75, 5.75, 7.75, 10.75, 13.75] f (slots 0,5,2,3,4,1) | tilt [-9,9,9,-9,9,-9] deg -> 0 linear over landing +-2.5 f | settle sine.inOut landing+3.5 -> +6.5 f | exit power2.in 3.875 f to top -0.2891 H, starts f474.375 + [0,0,1,1,1,2] f"
+ },
+ "summary": {
+  "metrics": 25,
+  "passed": 25,
+  "failed": []
+ },
+ "metrics": [
+  {
+   "name": "column 1: top edge",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0062,
+   "mean": 0.0011,
+   "frames": 32,
+   "note": "highest card in the column (falling, resting or flying off)"
+  },
+  {
+   "name": "column 1: lowest edge",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0117,
+   "mean": 0.0027,
+   "frames": 32,
+   "note": "bottom of the lowest card run (columns 2 and 3 read above the bottom row only, see feat.Y_CUT)"
+  },
+  {
+   "name": "column 2: top edge",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0164,
+   "mean": 0.0025,
+   "frames": 22,
+   "note": "highest card in the column (falling, resting or flying off)"
+  },
+  {
+   "name": "column 2: lowest edge",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0086,
+   "mean": 0.0032,
+   "frames": 22,
+   "note": "bottom of the lowest card run (columns 2 and 3 read above the bottom row only, see feat.Y_CUT)"
+  },
+  {
+   "name": "column 3: top edge",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.007,
+   "mean": 0.0015,
+   "frames": 29,
+   "note": "highest card in the column (falling, resting or flying off)"
+  },
+  {
+   "name": "column 3: lowest edge",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0109,
+   "mean": 0.0024,
+   "frames": 29,
+   "note": "bottom of the lowest card run (columns 2 and 3 read above the bottom row only, see feat.Y_CUT)"
+  },
+  {
+   "name": "column 1: left edge (top card)",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0111,
+   "mean": 0.0033,
+   "frames": 32,
+   "note": ""
+  },
+  {
+   "name": "column 3: right edge (top card)",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0139,
+   "mean": 0.0039,
+   "frames": 29,
+   "note": "the reference's list panel starts at x 0.65 below y 0.145 and is masked out on both"
+  },
+  {
+   "name": "column 1: tilt of the top card",
+   "unit": "deg",
+   "tol": 2,
+   "method": "feature",
+   "pass": true,
+   "worst": 1.3074,
+   "mean": 0.7522,
+   "frames": 32,
+   "note": "from the card's top edge; only frames where the top edge is on screen (frame top cuts it off otherwise)"
+  },
+  {
+   "name": "column 2: tilt of the top card",
+   "unit": "deg",
+   "tol": 2,
+   "method": "feature",
+   "pass": true,
+   "worst": 1.5343,
+   "mean": 0.5194,
+   "frames": 22,
+   "note": "from the card's top edge; only frames where the top edge is on screen (frame top cuts it off otherwise)"
+  },
+  {
+   "name": "column 3: tilt of the top card",
+   "unit": "deg",
+   "tol": 2,
+   "method": "feature",
+   "pass": true,
+   "worst": 1.2643,
+   "mean": 0.5167,
+   "frames": 28,
+   "note": "from the card's top edge; only frames where the top edge is on screen (frame top cuts it off otherwise)"
+  },
+  {
+   "name": "column 1: first card appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "column 1: last card leaves (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "column 2: first card appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "column 2: last card leaves (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "column 3: first card appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "column 3: last card leaves (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "card showing through the head: bottom-right slot (card 2)",
+   "unit": "share",
+   "tol": 0.35,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.1525,
+   "mean": 0.1434,
+   "frames": 7,
+   "note": "occluded share check (cutout.md): ~0 = card behind the person. Reference f450, frames f452-f458"
+  },
+  {
+   "name": "card showing through the head: bottom-middle slot (card 5)",
+   "unit": "share",
+   "tol": 0.35,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0294,
+   "mean": 0.0152,
+   "frames": 7,
+   "note": "occluded share check (cutout.md): ~0 = card behind the person. Reference f458, frames f460-f466"
+  },
+  {
+   "name": "card height on the hold (slot 0)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0054,
+   "mean": 0.0048,
+   "frames": 10,
+   "note": "top run height, f466-f475"
+  },
+  {
+   "name": "card width on the hold (slot 0)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.007,
+   "mean": 0.0007,
+   "frames": 10,
+   "note": "left to right edge of the top card, f466-f475"
+  },
+  {
+   "name": "card height on the hold (slot 2)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0108,
+   "mean": 0.0108,
+   "frames": 10,
+   "note": "top run height, f466-f475"
+  },
+  {
+   "name": "card width on the hold (slot 2)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0214,
+   "mean": 0.0214,
+   "frames": 10,
+   "note": "left to right edge of the top card, f466-f475"
+  },
+  {
+   "name": "color: card border line (top-row cards, f470)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 2.7473,
+   "mean": 2.7473,
+   "frames": 1,
+   "note": "both sit on the same static wall; orig #f9faed rebuild #f5f3ea"
+  },
+  {
+   "name": "color: drop shadow on the wall under card 0 (f470)",
+   "unit": "dE",
+   "tol": 6,
+   "method": "pixel",
+   "pass": true,
+   "worst": 2.3147,
+   "mean": 2.3147,
+   "frames": 1,
+   "note": "both sit on the same static wall; orig #1e190b rebuild #211d0c"
+  }
+ ]
+}

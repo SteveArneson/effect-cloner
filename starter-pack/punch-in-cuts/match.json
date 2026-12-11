@@ -1,0 +1,211 @@
+{
+ "effect": "punch-in-cuts",
+ "pass": true,
+ "round": 2,
+ "orig_frames": [
+  229,
+  300
+ ],
+ "timing": {
+  "fit": "reel: no framing change at f229/f264/f299 (room scale 1.000 +-0.2%); the tight/wide look is the speaker leaning (head scale 0.97 -> 1.08 vs f300 over 3-5 frames, continuous). Effect: framing switches on frame round(at*30) of each cut; optional eased zoom or settle.",
+  "renders": [
+   "hard cuts (defaults): cuts at effect frames [0, 35, 70]",
+   "eased 0.2 s power2.inOut: cuts at effect frames [0, 35, 70]",
+   "hard cuts + 4% settle: cuts at effect frames [0, 35, 70]"
+  ]
+ },
+ "summary": {
+  "metrics": 17,
+  "passed": 17,
+  "failed": []
+ },
+ "metrics": [
+  {
+   "name": "shot scale vs f300 (room)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0013,
+   "mean": 0.0004,
+   "frames": 85,
+   "note": "ECC on the empty room only (ceiling or left wall). None on both where overlays cover both patches"
+  },
+  {
+   "name": "shot centre x (room)",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0009,
+   "mean": 0.0003,
+   "frames": 85,
+   "note": "ECC on the empty room only (ceiling or left wall). None on both where overlays cover both patches"
+  },
+  {
+   "name": "shot centre y (room)",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0004,
+   "mean": 0.0001,
+   "frames": 85,
+   "note": "ECC on the empty room only (ceiling or left wall). None on both where overlays cover both patches"
+  },
+  {
+   "name": "zoom ratio across each cut (after / before)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0004,
+   "mean": 0.0002,
+   "frames": 3,
+   "note": "room scale on the cut frame over the frame before it; original cuts f229, f264, f299"
+  },
+  {
+   "name": "rotation across the window (room)",
+   "unit": "deg",
+   "tol": 2,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0351,
+   "mean": 0.012,
+   "frames": 85,
+   "note": ""
+  },
+  {
+   "name": "hard cuts (defaults): scale vs params",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0002,
+   "mean": 0.0001,
+   "frames": 79,
+   "note": "target = the path the params ask for (the reel has no zoom to copy); keyed by reel frame. Measured by ECC of each render frame against the unscaled plate"
+  },
+  {
+   "name": "hard cuts (defaults): centre x vs params",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0002,
+   "mean": 0.0001,
+   "frames": 79,
+   "note": "target = the path the params ask for (the reel has no zoom to copy); keyed by reel frame. Measured by ECC of each render frame against the unscaled plate"
+  },
+  {
+   "name": "hard cuts (defaults): centre y vs params",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0001,
+   "mean": 0.0,
+   "frames": 79,
+   "note": "target = the path the params ask for (the reel has no zoom to copy); keyed by reel frame. Measured by ECC of each render frame against the unscaled plate"
+  },
+  {
+   "name": "hard cuts (defaults): cut lands (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 3,
+   "note": "per cut: first frame whose scale differs from the frame before the cut by > 1% (or the first frame of the effect for the opening framing)"
+  },
+  {
+   "name": "eased 0.2 s power2.inOut: scale vs params",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0034,
+   "mean": 0.0002,
+   "frames": 79,
+   "note": "target = the path the params ask for (the reel has no zoom to copy); keyed by reel frame. Measured by ECC of each render frame against the unscaled plate"
+  },
+  {
+   "name": "eased 0.2 s power2.inOut: centre x vs params",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0002,
+   "mean": 0.0001,
+   "frames": 79,
+   "note": "target = the path the params ask for (the reel has no zoom to copy); keyed by reel frame. Measured by ECC of each render frame against the unscaled plate"
+  },
+  {
+   "name": "eased 0.2 s power2.inOut: centre y vs params",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0012,
+   "mean": 0.0001,
+   "frames": 79,
+   "note": "target = the path the params ask for (the reel has no zoom to copy); keyed by reel frame. Measured by ECC of each render frame against the unscaled plate"
+  },
+  {
+   "name": "eased 0.2 s power2.inOut: cut lands (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 2,
+   "note": "per cut: first frame whose scale differs from the frame before the cut by > 1% (or the first frame of the effect for the opening framing)"
+  },
+  {
+   "name": "hard cuts + 4% settle: scale vs params",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0009,
+   "mean": 0.0001,
+   "frames": 79,
+   "note": "target = the path the params ask for (the reel has no zoom to copy); keyed by reel frame. Measured by ECC of each render frame against the unscaled plate"
+  },
+  {
+   "name": "hard cuts + 4% settle: centre x vs params",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0002,
+   "mean": 0.0001,
+   "frames": 79,
+   "note": "target = the path the params ask for (the reel has no zoom to copy); keyed by reel frame. Measured by ECC of each render frame against the unscaled plate"
+  },
+  {
+   "name": "hard cuts + 4% settle: centre y vs params",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0001,
+   "mean": 0.0001,
+   "frames": 79,
+   "note": "target = the path the params ask for (the reel has no zoom to copy); keyed by reel frame. Measured by ECC of each render frame against the unscaled plate"
+  },
+  {
+   "name": "hard cuts + 4% settle: cut lands (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 3,
+   "note": "per cut: first frame whose scale differs from the frame before the cut by > 1% (or the first frame of the effect for the opening framing)"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+<style>
+  #{{UID}}-bg { position: absolute; inset: 0; background: var(--brand-primary, #173626); }
+  #{{UID}}-phone, #{{UID}}-ui { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px; transform-origin: 50% 50%; pointer-events: none; }
+  #{{UID}}-screen { transform-origin: 50% 50%; clip-path: inset(0px round calc({{W}}px * 0.086)); }
+  /* the phone: cream body, black screen rim, two side buttons. Sizes are in the UNSCALED frame (the whole phone is scaled) */
+  #{{UID}}-body { position: absolute; left: calc({{W}}px * -0.0611); top: calc({{W}}px * -0.0611);
+    width: calc({{W}}px * 1.1222); height: calc({{H}}px + {{W}}px * 0.1222); box-sizing: border-box;
+    border-radius: calc({{W}}px * 0.147); background: var(--brand-surface, #eeebe0);
+    box-shadow: 0 calc({{W}}px * 0.03) calc({{W}}px * 0.12) rgba(0, 0, 0, 0.30); }
+  #{{UID}}-rim { position: absolute; inset: calc({{W}}px * 0.042); border-radius: calc({{W}}px * 0.105); background: #11110e; }
+  [data-fx="{{UID}}"] .btn { position: absolute; left: calc({{W}}px * -0.084); width: calc({{W}}px * 0.04);
+    border-radius: calc({{W}}px * 0.012); background: color-mix(in srgb, var(--brand-surface, #eeebe0) 86%, #2a1a10); }
+  #{{UID}}-b1 { top: calc({{H}}px * 0.2217); height: calc({{H}}px * 0.0815); }
+  #{{UID}}-b2 { top: calc({{H}}px * 0.332); height: calc({{H}}px * 0.1316); }
+  /* player bar inside the screen */
+  #{{UID}}-ui { clip-path: inset(0px round calc({{W}}px * 0.086)); }
+  #{{UID}}-bar { position: absolute; inset: 0; opacity: 0; }
+  #{{UID}}-band { position: absolute; left: 0; right: 0; top: calc({{H}}px * 0.8535); bottom: 0; background: rgba(0, 0, 0, 0.46); }
+  #{{UID}}-time { position: absolute; left: calc({{W}}px * 0.0627); top: calc({{H}}px * 0.9031 - {{W}}px * 0.0563 * 0.86);
+    font: 400 calc({{W}}px * 0.0563)/1 var(--brand-font-mono, "JetBrains Mono"), monospace; letter-spacing: 0.05em;
+    white-space: pre; color: #f6ebdf; }
+  #{{UID}}-time span { color: rgba(246, 235, 223, 0.62); }
+  #{{UID}}-track { position: absolute; left: calc({{W}}px * 0.0632); width: calc({{W}}px * 0.8583);
+    top: calc({{H}}px * 0.9352 - {{W}}px * 0.0055); height: calc({{W}}px * 0.011); border-radius: calc({{W}}px * 0.005);
+    background: rgba(244, 235, 224, 0.30); overflow: hidden; }
+  #{{UID}}-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #f2eae2; transform-origin: 0 50%; }
+  #{{UID}}-knob { position: absolute; left: calc({{W}}px * (0.0632 - 0.01665)); top: calc({{H}}px * 0.9348 - {{W}}px * 0.01665);
+    width: calc({{W}}px * 0.0333); height: calc({{W}}px * 0.0333); border-radius: 50%; background: #f3ebe0; }
+</style>
+<div id="{{UID}}-bg" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}"></div>
+<div id="{{UID}}-phone" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK1}}">
+  <div class="btn" id="{{UID}}-b1"></div>
+  <div class="btn" id="{{UID}}-b2"></div>
+  <div id="{{UID}}-body"><div id="{{UID}}-rim"></div></div>
+</div>
+<video id="{{UID}}-screen" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}"
+  data-track-index="{{TRACK2}}" muted playsinline></video>
+<div id="{{UID}}-ui" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK3}}">
+  <div id="{{UID}}-bar">
+    <div id="{{UID}}-band"></div>
+    <div id="{{UID}}-time">{{P.time_now}} <span>/ {{P.time_total}}</span></div>
+    <div id="{{UID}}-track"><div id="{{UID}}-fill"></div></div>
+    <div id="{{UID}}-knob"></div>
+  </div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // Measured on the original at 30 fps (spec.md). Frame 0 here = original f426.95.
+  var W = U.W, H = U.H, f = U.f;
+  var E = function (n) { return gsap.parseEase(n); };
+  var seg = function (fr, f0, f1, v0, v1, ease) {
+    if (fr <= f0) return v0;
+    if (fr >= f1) return v1;
+    return v0 + (v1 - v0) * E(ease)((fr - f0) / (f1 - f0));
+  };
+  var holdF = P.hold * U.fps;
+  var A1 = 8.3;                  // shrink: f426.95 -> f435.25, power4.out
+  var B0 = 7.3, B1 = 13.05;      // settle push-in: f434.25 -> f440, expo.out (about the phone's own centre)
+  var C0 = B0 + holdF, C1 = C0 + 5.1;   // zoom back: f438.9 -> f444, power2.in
+  var D = C1;                    // frames
+  var sA = P.scale, bump = P.push, px = P.x, py = P.y;
+  // a = the big move (shrink then grow), b = the small push-in; total scale = a * b
+  function a(fr) { return fr < C0 ? seg(fr, 0, A1, 1, sA, 'power4.out') : seg(fr, C0, C1, sA, 1 / bump, 'power2.in'); }
+  function b(fr) { return seg(fr, B0, B1, 1, bump, 'expo.out'); }
+  function cx(fr) { return fr < C0 ? seg(fr, 0, A1, 0.5, px, 'power4.out') : seg(fr, C0, C1, px, 0.5, 'power2.in'); }
+  function cy(fr) { return fr < C0 ? seg(fr, 0, A1, 0.5, py, 'power4.out') : seg(fr, C0, C1, py, 0.5, 'power2.in'); }
+  // one linear tween per transform channel; a custom ease maps tween progress to the measured path
+  var els = [U.$('phone'), U.$('screen'), U.$('ui')];
+  // (the tweens run one frame past the end so the last frame is never the tween's own end state)
+  var dur = f(D), DT = D + 1;
+  tl.fromTo(els, { scale: 1 }, { scale: 0, duration: f(DT), immediateRender: true,
+    ease: function (p) { var fr = p * DT; return 1 - a(fr) * b(fr); } }, 0);
+  tl.fromTo(els, { x: 0 }, { x: 100, duration: f(DT), immediateRender: true,
+    ease: function (p) { return (cx(p * DT) - 0.5) * W / 100; } }, 0);
+  tl.fromTo(els, { y: 0 }, { y: 100, duration: f(DT), immediateRender: true,
+    ease: function (p) { return (cy(p * DT) - 0.5) * H / 100; } }, 0);
+  // player bar: fades in as the phone lands, playhead runs in real time, fades out on the way back
+  var bar = U.$('bar');
+  tl.fromTo(bar, { opacity: 0 }, { opacity: 1, duration: f(2.75), ease: 'power2.out' }, f(4.55));
+  tl.to(bar, { opacity: 0, duration: f(3.5), ease: 'none' }, f(C0 + 0.85));
+  var tw = 0.8583 * W, p0 = P.progress, p1 = P.progress + dur / P.total_s;
+  tl.fromTo(U.$('knob'), { x: p0 * tw }, { x: p1 * tw, duration: dur, ease: 'none', immediateRender: true }, 0);
+  tl.fromTo(U.$('fill'), { scaleX: p0 }, { scaleX: p1, duration: dur, ease: 'none', immediateRender: true }, 0);
+});
+</script>

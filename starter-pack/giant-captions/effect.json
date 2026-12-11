@@ -1,0 +1,157 @@
+{
+ "id": "giant-captions",
+ "name": "Giant captions",
+ "what": "A huge bold word on a dark green plate pops in over the face and flies up to the top left, a second italic serif line slams in under it, then both plates wipe off to the left.",
+ "version": 1,
+ "status": "draft",
+ "recipe": "overlay",
+ "tags": [
+  "overlay",
+  "caption",
+  "title",
+  "kinetic-type",
+  "text",
+  "plate",
+  "fly-in",
+  "wipe",
+  "two-line"
+ ],
+ "fps": 30,
+ "duration_s": 0.9417,
+ "duration_from_params": "cap_at + hold + 0.0853",
+ "needs": [],
+ "trigger": {
+  "kind": "word",
+  "offset_s": 0.233,
+  "note": "In the original line 1 appears 0.23 s after the whisper start of the first word ('giant', f60) and line 2 lands 0.27 s after the start of the second word ('captions', f74). Set cap_at to the gap between the two words plus about 0.04 s."
+ },
+ "params": {
+  "line1": {
+   "type": "string",
+   "default": "GIANT",
+   "label": "Big bold line (top plate)"
+  },
+  "line2": {
+   "type": "string",
+   "default": "captions.",
+   "label": "Italic serif line (bottom plate)"
+  },
+  "cap_at": {
+   "type": "number",
+   "default": 0.5,
+   "min": 0.1,
+   "max": 5,
+   "unit": "s",
+   "label": "When line 2 cuts in, after the effect starts"
+  },
+  "hold": {
+   "type": "number",
+   "default": 0.3563,
+   "min": 0.05,
+   "max": 10,
+   "unit": "s",
+   "label": "How long both lines stay before the wipe-out starts"
+  },
+  "giant_x": {
+   "type": "number",
+   "default": 0.045,
+   "min": 0,
+   "max": 0.6,
+   "label": "Left edge of the top plate (fraction of frame width)"
+  },
+  "giant_y": {
+   "type": "number",
+   "default": 0.1375,
+   "min": 0.02,
+   "max": 0.85,
+   "label": "Top edge of the top plate (fraction of frame height); line 2 sits right under it"
+  },
+  "giant_size": {
+   "type": "number",
+   "default": 0.0907,
+   "min": 0.03,
+   "max": 0.2,
+   "label": "Line 1 font size (fraction of frame height)"
+  },
+  "caption_size": {
+   "type": "number",
+   "default": 0.0775,
+   "min": 0.03,
+   "max": 0.2,
+   "label": "Line 2 font size (fraction of frame height)"
+  },
+  "from_x": {
+   "type": "number",
+   "default": 0.398,
+   "min": 0,
+   "max": 1,
+   "label": "Where line 1 pops in: centre x (fraction of width)"
+  },
+  "from_y": {
+   "type": "number",
+   "default": 0.42,
+   "min": 0,
+   "max": 1,
+   "label": "Where line 1 pops in: centre y (fraction of height)"
+  },
+  "from_scale": {
+   "type": "number",
+   "default": 0.65,
+   "min": 0.1,
+   "max": 2,
+   "label": "Line 1 size when it pops in (1 = final size)"
+  },
+  "caption_from_scale": {
+   "type": "number",
+   "default": 1.25,
+   "min": 0.5,
+   "max": 3,
+   "label": "Line 2 word height when it cuts in (1 = final size); the plate and word width start at 1 + 2 x (this - 1)"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-primary",
+   "original": "#183626",
+   "used_for": "both plates"
+  },
+  {
+   "var": "--brand-surface",
+   "original": "#eeece0",
+   "used_for": "line 1 text"
+  },
+  {
+   "var": "--brand-accent",
+   "original": "#bbae72",
+   "used_for": "line 2 text"
+  },
+  {
+   "var": "--brand-font-heading",
+   "original": "Inter Black (closest bundled match to the original heavy grotesque)",
+   "used_for": "line 1"
+  },
+  {
+   "var": "--brand-font-serif",
+   "original": "Playfair Display Italic (closest bundled match to the original italic serif)",
+   "used_for": "line 2"
+  }
+ ],
+ "layers": [
+  "line 1: cream heavy sans on a dark green plate",
+  "line 2: gold italic serif on a dark green plate, drawn over line 1's plate"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": false,
+  "passed": 23,
+  "metrics": 24,
+  "failed": [
+   "line 2 scale curve (height / settled)"
+  ]
+ },
+ "variants": [],
+ "draft_note": "Known issue: line 2's grow-in curve is a little off from the reference (1 of 24 checks missed)."
+}

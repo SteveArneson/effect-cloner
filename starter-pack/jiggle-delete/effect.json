@@ -1,0 +1,197 @@
+{
+ "id": "jiggle-delete",
+ "name": "Jiggle delete",
+ "what": "A light phone-style 'EDIT MODE' panel pops up with a row of app icons; the icons jiggle with minus badges, get deleted one by one left to right while the app count drops to 0, and the empty panel fades away.",
+ "version": 1,
+ "status": "draft",
+ "recipe": "overlay",
+ "tags": [
+  "overlay",
+  "ui",
+  "phone",
+  "app-icons",
+  "jiggle",
+  "wiggle",
+  "delete",
+  "remove",
+  "edit-mode",
+  "stagger",
+  "panel"
+ ],
+ "fps": 30,
+ "duration_s": 0.9817,
+ "duration_from_params": "0.8817 + hold + 3 * delete_step",
+ "needs": [],
+ "trigger": {
+  "kind": "word",
+  "offset_s": -0.08,
+  "note": "In the original the panel starts at f268.5 (8.95 s), 0.08 s before the spoken word 'delete' (9.03 s), during 'jiggle delete'. Place it at the word you want minus 0.08 s. The first delete lands 0.65 s after the start; lengthen the jiggle with hold. duration_from_params assumes 4 apps: with more or fewer, add or remove delete_step per app (or pass a duration). No sound effect in the original."
+ },
+ "params": {
+  "media": {
+   "type": "list",
+   "default": [],
+   "label": "Your own icon images (square PNG/JPG/SVG paths), left to right, up to 8. Empty = 4 drawn placeholder tiles. render.py copies them into the project"
+  },
+  "labels": {
+   "type": "list",
+   "default": [
+    "Studio",
+    "Clips",
+    "Frame",
+    "Timeline"
+   ],
+   "label": "Name under each icon, left to right. With no media, the number of labels sets how many placeholder icons show"
+  },
+  "title": {
+   "type": "string",
+   "default": "EDIT MODE",
+   "label": "Small header at the top left of the panel"
+  },
+  "count_word": {
+   "type": "string",
+   "default": "apps",
+   "label": "Word after the count at the top right ('4 apps' ... '0 apps')"
+  },
+  "x": {
+   "type": "number",
+   "default": 0.0549,
+   "min": 0,
+   "max": 0.6,
+   "label": "Panel left edge (fraction of frame width)"
+  },
+  "y": {
+   "type": "number",
+   "default": 0.6066,
+   "min": 0,
+   "max": 0.85,
+   "label": "Panel top edge (fraction of frame height)"
+  },
+  "icon_size": {
+   "type": "number",
+   "default": 0.1389,
+   "min": 0.06,
+   "max": 0.2,
+   "label": "Icon width and height (fraction of frame width)"
+  },
+  "spacing": {
+   "type": "number",
+   "default": 0.1847,
+   "min": 0.08,
+   "max": 0.3,
+   "label": "Distance between icon centres (fraction of frame width). The panel grows with the number of icons"
+  },
+  "in_stagger": {
+   "type": "list",
+   "default": [
+    0,
+    0.0333,
+    0.0333,
+    0.0667
+   ],
+   "unit": "s",
+   "label": "Extra delay for each icon's pop-in and badge, left to right (later icons keep going 0.022 s apart)"
+  },
+  "jiggle_deg": {
+   "type": "number",
+   "default": 2.5,
+   "min": 0,
+   "max": 10,
+   "unit": "deg",
+   "label": "How far each icon rocks either way while jiggling"
+  },
+  "jiggle_period": {
+   "type": "number",
+   "default": 0.1333,
+   "min": 0.05,
+   "max": 0.6,
+   "unit": "s",
+   "label": "Time for one full rock left and right (original: 4 frames)"
+  },
+  "jiggle_phase": {
+   "type": "list",
+   "default": [
+    0.65,
+    0.878,
+    0.395,
+    0.633
+   ],
+   "label": "Where each icon starts in its rock (0 to 1 of a cycle), so they don't move in sync. Later icons get a fixed pseudo-random phase"
+  },
+  "hold": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 30,
+   "unit": "s",
+   "label": "Extra jiggle time before the first icon is deleted"
+  },
+  "delete_step": {
+   "type": "number",
+   "default": 0.0333,
+   "min": 0,
+   "max": 1,
+   "unit": "s",
+   "label": "Time between one icon's delete and the next"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-surface",
+   "original": "#efebdf",
+   "used_for": "panel fill and the thin ring around each badge"
+  },
+  {
+   "var": "--brand-accent",
+   "original": "#b2847f (dusty rose; thin text measures #9f7c79)",
+   "used_for": "header text (EDIT MODE)"
+  },
+  {
+   "var": "--brand-muted",
+   "original": "#7d796d",
+   "used_for": "app count text"
+  },
+  {
+   "var": "--brand-text",
+   "original": "#26231a",
+   "used_for": "icon labels"
+  },
+  {
+   "var": "--brand-alert",
+   "original": "#bd5a6f",
+   "used_for": "pressed delete badge"
+  },
+  {
+   "var": "--brand-font-mono",
+   "original": "monospace, uppercase, letter-spaced (JetBrains Mono used)",
+   "used_for": "header and count"
+  },
+  {
+   "var": "--brand-font-body",
+   "original": "sans semibold (Inter 600 used)",
+   "used_for": "icon labels"
+  }
+ ],
+ "layers": [
+  "the clip (plate), untouched",
+  "light rounded panel with a soft shadow; header text top left, app count top right",
+  "one app per slot: a rounded icon tile (your image or a drawn placeholder) with a soft shadow, its label under it, and a dark minus badge on its top-left corner that turns pink when pressed"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": false,
+  "passed": 75,
+  "metrics": 79,
+  "failed": [
+   "icon 1 rotation",
+   "icon 3 rotation",
+   "icon 4 rotation",
+   "badge 1 size"
+  ]
+ },
+ "variants": [],
+ "draft_note": "Known issue: icons 1, 3 and 4 wobble at a slightly different angle, and badge 1 is a bit small (4 of 79 checks missed)."
+}

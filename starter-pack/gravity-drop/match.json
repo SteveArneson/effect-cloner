@@ -1,0 +1,415 @@
+{
+ "effect": "gravity-drop",
+ "pass": true,
+ "round": 2,
+ "orig_frames": [
+  31,
+  64
+ ],
+ "timing": {
+  "fit": "letters land f37/f39/f41/f43 (fall power1.in from 0.42 H above over 2.3 f; squash 0.81 x 1.05 on the landing frame, rebound keys); word thump peak f48 (+0.018 H); exit power1.in, 3.7 f per frame height, R f57.4, D/O f58.4, P f59.4; kicker expo.out f34->f41 in, power1.in f57.9->f59.9 out"
+ },
+ "summary": {
+  "metrics": 36,
+  "passed": 36,
+  "failed": []
+ },
+ "metrics": [
+  {
+   "name": "D top y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0031,
+   "mean": 0.0005,
+   "frames": 25,
+   "note": "topmost letter row in the letter's column band (clear of the head)"
+  },
+  {
+   "name": "D centre x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0069,
+   "mean": 0.0017,
+   "frames": 25,
+   "note": "centre of the letter's top 45% (clear of the head)"
+  },
+  {
+   "name": "D width / settled (scale x)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0113,
+   "mean": 0.0033,
+   "frames": 23,
+   "note": "top-45% width over own settled width (orig 0.1278, rebuild 0.1306); skips frames where the letter is cut by the frame top or sits below y 0.30 (falling away)"
+  },
+  {
+   "name": "D appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "D disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "R top y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0164,
+   "mean": 0.0014,
+   "frames": 21,
+   "note": "topmost letter row in the letter's column band (clear of the head)"
+  },
+  {
+   "name": "R centre x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0111,
+   "mean": 0.003,
+   "frames": 21,
+   "note": "centre of the letter's top 45% (clear of the head)"
+  },
+  {
+   "name": "R width / settled (scale x)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0247,
+   "mean": 0.0026,
+   "frames": 20,
+   "note": "top-45% width over own settled width (orig 0.1153, rebuild 0.1069); skips frames where the letter is cut by the frame top or sits below y 0.30 (falling away)"
+  },
+  {
+   "name": "R appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "R disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "O top y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0023,
+   "mean": 0.001,
+   "frames": 19,
+   "note": "topmost letter row in the letter's column band (clear of the head)"
+  },
+  {
+   "name": "O centre x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0028,
+   "mean": 0.0023,
+   "frames": 19,
+   "note": "centre of the letter's top 45% (clear of the head)"
+  },
+  {
+   "name": "O width / settled (scale x)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0238,
+   "mean": 0.0093,
+   "frames": 19,
+   "note": "top-45% width over own settled width (orig 0.1194, rebuild 0.1250); skips frames where the letter is cut by the frame top or sits below y 0.30 (falling away)"
+  },
+  {
+   "name": "O appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "O disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": "O and P go behind the head when they fall away"
+  },
+  {
+   "name": "P top y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0047,
+   "mean": 0.001,
+   "frames": 18,
+   "note": "topmost letter row in the letter's column band (clear of the head)"
+  },
+  {
+   "name": "P centre x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0049,
+   "mean": 0.0042,
+   "frames": 18,
+   "note": "centre of the letter's top 45% (clear of the head)"
+  },
+  {
+   "name": "P width / settled (scale x)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0122,
+   "mean": 0.0012,
+   "frames": 18,
+   "note": "top-45% width over own settled width (orig 0.1153, rebuild 0.1069); skips frames where the letter is cut by the frame top or sits below y 0.30 (falling away)"
+  },
+  {
+   "name": "P appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "P disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": "O and P go behind the head when they fall away"
+  },
+  {
+   "name": "D height / settled (scale y)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0138,
+   "mean": 0.0034,
+   "frames": 23,
+   "note": "top to foot-serif row (thin tails ignored) over own settled height (orig 0.1117, rebuild 0.1125); skips frames where the letter is cut by the frame top, and the exit fall (top below y 0.30)"
+  },
+  {
+   "name": "D bottom y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0156,
+   "mean": 0.0013,
+   "frames": 24,
+   "note": "baseline / landing point; skips the frame where the letter is cut by the frame top"
+  },
+  {
+   "name": "R height / settled (scale y)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0139,
+   "mean": 0.0058,
+   "frames": 20,
+   "note": "top to foot-serif row (thin tails ignored) over own settled height (orig 0.1125, rebuild 0.1148); skips frames where the letter is cut by the frame top, and the exit fall (top below y 0.30)"
+  },
+  {
+   "name": "R bottom y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0133,
+   "mean": 0.0025,
+   "frames": 21,
+   "note": "baseline / landing point; skips the frame where the letter is cut by the frame top"
+  },
+  {
+   "name": "D opacity (ink luma / settled)",
+   "unit": "ratio",
+   "tol": 0.35,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0587,
+   "mean": 0.0032,
+   "frames": 25,
+   "note": "median luma of the letter's bright cream pixels; settled orig 236.4, rebuild 234.7"
+  },
+  {
+   "name": "R opacity (ink luma / settled)",
+   "unit": "ratio",
+   "tol": 0.35,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0052,
+   "mean": 0.001,
+   "frames": 21,
+   "note": "median luma of the letter's bright cream pixels; settled orig 237.1, rebuild 234.7"
+  },
+  {
+   "name": "kicker top y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0055,
+   "mean": 0.0026,
+   "frames": 25,
+   "note": ""
+  },
+  {
+   "name": "kicker bottom y (slide line)",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0047,
+   "mean": 0.0005,
+   "frames": 25,
+   "note": ""
+  },
+  {
+   "name": "kicker centre x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0021,
+   "mean": 0.002,
+   "frames": 25,
+   "note": ""
+  },
+  {
+   "name": "kicker width",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0014,
+   "mean": 0.0014,
+   "frames": 25,
+   "note": "absolute width (font match): settled orig 0.2347, rebuild 0.2361"
+  },
+  {
+   "name": "kicker appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "kicker disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "cream share in the cap box (behind-head check)",
+   "unit": "frac box",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0082,
+   "mean": 0.003,
+   "frames": 14,
+   "note": "share of the cap crown box x 0.33-0.60, y 0.335-0.42 that is cream; the head is steady f44-f57 (cap x 0.322-0.331), so only letters drawn over it could move this. Plate f34 alone: see spec.md"
+  },
+  {
+   "name": "letter cream (over dark) dE",
+   "unit": "dE",
+   "tol": 6.0,
+   "method": "feature",
+   "pass": true,
+   "worst": 1.5028,
+   "mean": 1.5028,
+   "frames": 1,
+   "note": "orig #efeadf rebuild #eeebde; f50-f56 median of the mask"
+  },
+  {
+   "name": "letter green (over light: the swap) dE",
+   "unit": "dE",
+   "tol": 6.0,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.9859,
+   "mean": 0.9859,
+   "frames": 1,
+   "note": "orig #1b3322 rebuild #183020; f50-f56 median of the mask"
+  },
+  {
+   "name": "kicker gold dE",
+   "unit": "dE",
+   "tol": 6.0,
+   "method": "feature",
+   "pass": true,
+   "worst": 1.7567,
+   "mean": 1.7567,
+   "frames": 1,
+   "note": "orig #bcae75 rebuild #b6ad74; f50-f56 median of the mask"
+  }
+ ]
+}

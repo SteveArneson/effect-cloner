@@ -4,35 +4,25 @@ See a reel with a cool effect? Copy the effect, then put it on your own videos i
 
 Effect Cloner is a plugin for Claude Code. You paste a reel link. Claude finds every motion effect in it (title cards, color looks, pop-up comments, sliding cards), asks which ones you want, and rebuilds them from scratch. Each rebuild is checked against the original with real measurements before it goes in your library. Then you say "put the title card on my clip when I say *money*" and get a finished video back.
 
-It comes with **8 starter effects**, so you can try it before cloning anything.
+It comes with **20 starter effects**, so you can try it before cloning anything. 17 are fully checked. 3 are marked *draft* because they still have a small known flaw, and the gallery says what it is.
 
-**You need:** a Mac, [Claude Code](https://claude.com/claude-code) on a paid Claude plan, an internet connection, and about 2 GB of free space. Cloning effects uses a lot of Claude usage. The Max plan is best if you clone often.
+**You need:** a Mac, the [Claude desktop app](https://claude.com/download) on a paid Claude plan, an internet connection, and about 2 GB of free space. Cloning effects uses a lot of Claude usage. The Max plan is best if you clone often.
 
 ---
 
 ## Install (3 steps)
 
-**1. Add the plugin store.** Open Claude Code and type:
+**1. Download the plugin.** Download [effect-cloner.zip](https://github.com/SteveArneson/effect-cloner/releases/latest/download/effect-cloner.zip). Don't unzip it.
 
-```
-/plugin marketplace add SteveArneson/effect-cloner
-```
+**2. Add it to Claude.** In the Claude desktop app, open **Settings > Plugins > Add > Upload plugin** and pick the zip you just downloaded.
 
-**2. Install the plugin.** Type:
-
-```
-/plugin install effect-cloner@effect-cloner-marketplace
-```
-
-Then quit Claude Code and open it again.
-
-**3. Run setup.** Type:
+**3. Run setup.** Open the **Code** tab, pick any folder, and type:
 
 ```
 /effect-cloner:effects-setup
 ```
 
-Setup checks your Mac and installs what it can by itself. It makes a folder for your effects (`Movies/Effect Cloner`) with the 8 starter effects inside, and helps you make a brand file with your colors, fonts and logo. If your Mac is missing an app, it tells you exactly what to paste and where. The first run takes about 5 to 10 minutes.
+Setup checks your Mac and installs what it can by itself. It makes a folder for your effects (`Movies/Effect Cloner`) with the 20 starter effects inside, and helps you make a brand file with your colors, fonts and logo. If your Mac is missing an app, it tells you exactly what to paste and where. The first run takes about 5 to 10 minutes.
 
 ## Use (3 steps)
 
@@ -79,15 +69,18 @@ You don't have to use the slash commands. You can also just ask: *"clone the eff
 - `Movies/Effect Cloner/clone-sessions`: reels you studied. These stay on your Mac and are never shared.
 - `~/.effect-cloner`: the tools setup downloaded (about 600 MB)
 
-**How do I update?** Type `/plugin update effect-cloner@effect-cloner-marketplace`, then restart Claude Code. Your effects and brand files are never touched.
+**How do I update?** Download the newest zip and upload it the same way (**Settings > Plugins > Add > Upload plugin**). Your effects and brand files are never touched.
 
-**How do I remove it?** Type `/plugin uninstall effect-cloner@effect-cloner-marketplace`. To also free the space the tools use, delete the `.effect-cloner` folder in your home folder. Your `Effect Cloner` folder of effects stays until you delete it.
+**How do I remove it?** Open **Settings > Plugins** and remove Effect Cloner. To also free the space the tools use, delete the `.effect-cloner` folder in your home folder. Your `Effect Cloner` folder of effects stays until you delete it.
 
-## No plugin store? Use the zip
+## Use Claude Code in the Terminal instead?
 
-1. Download [effect-cloner.zip](https://github.com/SteveArneson/effect-cloner/releases/latest/download/effect-cloner.zip) and double-click it to unzip.
-2. In Finder, press Shift+Command+G, go to `~/.claude/skills`, and drag the unzipped `effect-cloner` folder in. If that folder doesn't exist, create it.
-3. Restart Claude Code and run `/effect-cloner:effects-setup`. To update later, replace the folder with a newer zip.
+Type these two lines in Claude Code, restart it, then run `/effect-cloner:effects-setup`:
+
+```
+/plugin marketplace add SteveArneson/effect-cloner
+/plugin install effect-cloner@effect-cloner-marketplace
+```
 
 ## Credits
 

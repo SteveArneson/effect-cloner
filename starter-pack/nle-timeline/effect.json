@@ -1,0 +1,180 @@
+{
+ "id": "nle-timeline",
+ "name": "NLE timeline",
+ "what": "A dark editing-app timeline panel switches on from a thin bar, fills with clips, waveforms and a gold title clip, runs its playhead to the end, then switches off like an old TV into a light line.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "overlay",
+ "tags": [
+  "overlay",
+  "ui",
+  "timeline",
+  "editor",
+  "panel",
+  "playhead",
+  "waveform",
+  "tv-off",
+  "build-up"
+ ],
+ "fps": 30,
+ "duration_s": 1.2833,
+ "duration_from_params": "1.2833 + hold",
+ "needs": [],
+ "trigger": {
+  "kind": "word",
+  "offset_s": 0.0,
+  "note": "In the original the bar first shows at f230, 0.067 s after the whisper start of 'NLE' (7.60 s, f228). Place the effect at word start + 0.10 s (the effect's t = 0 is 1/4 frame before the bar is visible)."
+ },
+ "params": {
+  "x": {
+   "type": "number",
+   "default": 0.4736,
+   "min": 0.43,
+   "max": 0.57,
+   "label": "Panel centre x (fraction of frame width)"
+  },
+  "y": {
+   "type": "number",
+   "default": 0.6828,
+   "min": 0.1,
+   "max": 0.9,
+   "label": "Panel centre y (fraction of frame height)"
+  },
+  "hold": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "unit": "s",
+   "label": "Extra time the finished timeline stays up before it switches off"
+  },
+  "title": {
+   "type": "string",
+   "default": "Timeline",
+   "label": "Panel title (top left)"
+  },
+  "top_clip": {
+   "type": "string",
+   "default": "running list",
+   "label": "Text on the gold title clip (track V3)"
+  },
+  "timeline_s": {
+   "type": "number",
+   "default": 20.5,
+   "min": 1,
+   "max": 3600,
+   "unit": "s",
+   "label": "Timecode shown when the playhead reaches the end (seconds)"
+  },
+  "chip_labels": {
+   "type": "list",
+   "default": [
+    "f01",
+    "f02",
+    "f03",
+    "f04",
+    "f05",
+    "f06",
+    "f07",
+    "f08",
+    "f09",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14",
+    "f15",
+    "f16",
+    "f17",
+    "f18"
+   ],
+   "label": "Labels on the white clips (track V2), left to right"
+  },
+  "chip_widths": {
+   "type": "list",
+   "default": [
+    26,
+    27,
+    30,
+    24,
+    32,
+    30,
+    28,
+    33,
+    26,
+    30,
+    32,
+    31,
+    32,
+    32,
+    28,
+    31,
+    33,
+    23
+   ],
+   "label": "Relative widths of the white clips (measured on the original). They are scaled to fill the track"
+  },
+  "thumbs": {
+   "type": "list",
+   "default": [
+    "{{ASSET}}/thumb.svg"
+   ],
+   "label": "Images for the filmstrip on track V1, cycled left to right. Use your own frames (paths reachable from the render project). Default is a neutral placeholder"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-primary",
+   "original": "#0f1c13",
+   "used_for": "panel background"
+  },
+  {
+   "var": "--brand-accent",
+   "original": "#c2a85d",
+   "used_for": "gold title clip (V3) and timecode digits (#cdbb7c)"
+  },
+  {
+   "var": "--brand-alert",
+   "original": "#b55b75",
+   "used_for": "playhead and in/out markers"
+  },
+  {
+   "var": "--brand-text",
+   "original": "#eff7ef",
+   "used_for": "panel title"
+  },
+  {
+   "var": "--brand-muted",
+   "original": "#6f7c72",
+   "used_for": "ruler labels"
+  },
+  {
+   "var": "--brand-font-body",
+   "original": "Inter (closest bundled match to the title font)",
+   "used_for": "panel title"
+  },
+  {
+   "var": "--brand-font-mono",
+   "original": "JetBrains Mono (closest bundled match)",
+   "used_for": "timecode, ruler labels, track labels, clip labels"
+  }
+ ],
+ "layers": [
+  "panel background (rounded, drop shadow)",
+  "header: title, timecode, tool icons, zoom slider, ruler",
+  "track rows V3 (gold title clip), V2 (white clips), V1 (filmstrip), A1 (speech waveform), A2 (music waveform)",
+  "in/out markers and playhead",
+  "switch-off line"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 47,
+  "metrics": 47,
+  "failed": []
+ },
+ "variants": []
+}

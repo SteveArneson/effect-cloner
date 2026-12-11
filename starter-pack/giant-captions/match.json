@@ -1,0 +1,285 @@
+{
+ "effect": "giant-captions",
+ "pass": false,
+ "round": 1,
+ "orig_frames": [
+  64,
+  97
+ ],
+ "timing": {
+  "fit": "line 1 expo.out f67->f75.75 (pos+scale) | line 2 cut in f81.75, power2.out scale 1.25->1 f82->f86 | knock y f84-f87 | push 1->1.03 f86->f95 | wipe line 2 power1.in f92.44+2.02, line 1 power1.in f93.38+1.6"
+ },
+ "summary": {
+  "metrics": 24,
+  "passed": 23,
+  "failed": [
+   "line 2 scale curve (height / settled)"
+  ]
+ },
+ "metrics": [
+  {
+   "name": "line 1 text centre x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0105,
+   "mean": 0.0008,
+   "frames": 26,
+   "note": "cream text pixels inside the plate"
+  },
+  {
+   "name": "line 1 text top y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0055,
+   "mean": 0.0038,
+   "frames": 26,
+   "note": ""
+  },
+  {
+   "name": "line 1 text centre y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0047,
+   "mean": 0.0029,
+   "frames": 26,
+   "note": "f82-f83 line 2's plate covers the bottom of line 1 in both"
+  },
+  {
+   "name": "line 1 text width (scale)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0223,
+   "mean": 0.006,
+   "frames": 26,
+   "note": ""
+  },
+  {
+   "name": "line 1 plate left x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0056,
+   "mean": 0.0031,
+   "frames": 26,
+   "note": ""
+  },
+  {
+   "name": "line 1 plate right x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0056,
+   "mean": 0.0036,
+   "frames": 26,
+   "note": ""
+  },
+  {
+   "name": "line 1 plate top y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0024,
+   "mean": 0.0008,
+   "frames": 26,
+   "note": ""
+  },
+  {
+   "name": "line 2 text right x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0056,
+   "mean": 0.004,
+   "frames": 11,
+   "note": ""
+  },
+  {
+   "name": "line 2 text left x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0098,
+   "mean": 0.0038,
+   "frames": 11,
+   "note": "f82-f83 the left of the word is off the frame in both"
+  },
+  {
+   "name": "line 2 text centre y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0063,
+   "mean": 0.003,
+   "frames": 11,
+   "note": ""
+  },
+  {
+   "name": "line 2 text height",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0042,
+   "mean": 0.0026,
+   "frames": 11,
+   "note": "absolute size (font match)"
+  },
+  {
+   "name": "line 2 scale curve (height / settled)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": false,
+   "worst": 0.0451,
+   "mean": 0.0152,
+   "frames": 11,
+   "note": "settled height orig 0.0696 rebuild 0.0665"
+  },
+  {
+   "name": "line 2 plate left x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0056,
+   "mean": 0.0013,
+   "frames": 11,
+   "note": "f82-f83 the plate runs off the left edge in both"
+  },
+  {
+   "name": "line 2 plate right x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0069,
+   "mean": 0.0054,
+   "frames": 11,
+   "note": ""
+  },
+  {
+   "name": "line 2 plate bottom y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0032,
+   "mean": 0.0017,
+   "frames": 11,
+   "note": ""
+  },
+  {
+   "name": "line 1 wipe edge x (f92-f95)",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0056,
+   "mean": 0.0042,
+   "frames": 3,
+   "note": "rightmost plate column on the line's rows"
+  },
+  {
+   "name": "line 2 wipe edge x (f92-f95)",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0056,
+   "mean": 0.0037,
+   "frames": 3,
+   "note": "rightmost plate column on the line's rows"
+  },
+  {
+   "name": "line 1 appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "line 1 disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "line 2 appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "line 2 disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "plate green dE",
+   "unit": "dE",
+   "tol": 6.0,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.955,
+   "mean": 0.955,
+   "frames": 1,
+   "note": "orig #173626 rebuild #163523; f86-f91 median of the mask"
+  },
+  {
+   "name": "line 1 cream dE",
+   "unit": "dE",
+   "tol": 6.0,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.4835,
+   "mean": 0.4835,
+   "frames": 1,
+   "note": "orig #eeece0 rebuild #edece0; f86-f91 median of the mask"
+  },
+  {
+   "name": "line 2 gold dE",
+   "unit": "dE",
+   "tol": 6.0,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.7027,
+   "mean": 0.7027,
+   "frames": 1,
+   "note": "orig #bbae72 rebuild #baaf74; f86-f91 median of the mask"
+  }
+ ]
+}

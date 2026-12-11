@@ -1,0 +1,107 @@
+<style>
+  #{{UID}}-defs { position: absolute; inset: 0; pointer-events: none; }
+  #{{UID}}-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  #{{UID}}-svg text, [data-fx="{{UID}}"] .warm { font-family: var(--brand-font-heading, "Inter"), sans-serif; font-weight: 900; white-space: pre; }
+  [data-fx="{{UID}}"] .warm { position: absolute; left: 0; top: 0; opacity: 0; font-size: calc({{H}}px * 0.02); }
+  #{{UID}}-t1 { transform: translateY(var(--ky, 0px)); }
+  #{{UID}}-t2 { transform-box: fill-box; transform-origin: 50% 68%; transform: scale(var(--s, 1)); visibility: hidden; }
+  #{{UID}}-mul, #{{UID}}-scr { position: absolute; inset: 0; pointer-events: none; clip-path: url(#{{UID}}-clip); }
+  #{{UID}}-mul { mix-blend-mode: multiply; color: var(--brand-surface, #efebdf); background: var(--brand-surface, #efebdf); }
+  #{{UID}}-scr { mix-blend-mode: screen; color: var(--brand-primary, #193626); background: var(--brand-primary, #193626); }
+  #{{UID}}-tone { clip-path: url(#{{UID}}-clip); }
+</style>
+<div id="{{UID}}-defs" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}">
+  <svg id="{{UID}}-svg" xmlns="http://www.w3.org/2000/svg" width="{{W}}" height="{{H}}" aria-hidden="true">
+    <defs>
+      <clipPath id="{{UID}}-box1" clipPathUnits="userSpaceOnUse"><rect id="{{UID}}-r1" x="0" y="0" width="0" height="0"/></clipPath>
+      <clipPath id="{{UID}}-box2" clipPathUnits="userSpaceOnUse"><rect id="{{UID}}-r2" x="0" y="0" width="0" height="0"/></clipPath>
+      <clipPath id="{{UID}}-clip" clipPathUnits="userSpaceOnUse">
+        <text id="{{UID}}-t1" clip-path="url(#{{UID}}-box1)"></text>
+        <text id="{{UID}}-t2" clip-path="url(#{{UID}}-box2)"></text>
+      </clipPath>
+    </defs>
+  </svg>
+  <span class="warm">{{P.top_text}} {{P.text}}</span>
+</div>
+<!-- two-tone: a thresholded copy of the clip, cut to the letters (dark under the letters -> cream, light -> green) -->
+<video id="{{UID}}-tone" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}"
+  data-track-index="{{TRACK1}}" muted playsinline></video>
+<div id="{{UID}}-mul" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK2}}"></div>
+<div id="{{UID}}-scr" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK3}}"></div>
+<!-- the person, cut out, on top of the letters -->
+<video id="{{UID}}-person" src="{{MATTE}}" data-start="{{AT}}" data-media-start="{{MATTE_AT}}" data-duration="{{DUR}}"
+  data-track-index="{{TRACK4}}" muted playsinline></video>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // Timings measured on the original at 30 fps (spec.md). t = 0 is original frame 7.0.
+  var W = U.W, H = U.H, f = U.f, NS = 'http://www.w3.org/2000/svg';
+  var s1 = P.top_size * H, s2 = P.size * H, b1 = P.top_y * H, b2 = P.y * H;
+  // Long text shrinks to fit (right edge kept 4.5% in). Width is estimated from the letter count (~0.72 em per black
+  // capital, plus tracking), never measured, so every frame renders the same whatever font has loaded.
+  function fitSize(str, size, x) {
+    var n = String(str || '').length, w = n * (0.72 + P.tracking) * size, room = W * (0.955 - x);
+    return n && w > room ? size * room / w : size;
+  }
+  s1 = fitSize(P.top_text, s1, P.top_x); s2 = fitSize(P.text, s2, P.x);
+  var t1 = U.$('t1'), t2 = U.$('t2');
+  function build(el, str, size, base, x) {
+    el.setAttribute('x', x);
+    el.setAttribute('y', base);
+    el.style.fontSize = size + 'px';
+    el.style.letterSpacing = (P.tracking * size) + 'px';
+    var out = [];
+    Array.from(String(str)).forEach(function (ch) {
+      var t = document.createElementNS(NS, 'tspan');
+      t.textContent = ch === ' ' ? ' ' : ch;
+      t.setAttribute('y', base);
+      el.appendChild(t);
+      out.push(t);
+    });
+    return out;
+  }
+  var L1 = build(t1, P.top_text, s1, b1, P.top_x * W), L2 = build(t2, P.text, s2, b2, P.x * W);
+  if (!P.behind) U.$('person').style.opacity = 0;
+  // line boxes the letters slide through (line 1: font ascent to just under the baseline; line 2: open on top)
+  var r1 = U.$('r1'), r2 = U.$('r2');
+  r1.setAttribute('x', -W); r1.setAttribute('width', 3 * W);
+  r1.setAttribute('y', b1 - 0.97 * s1); r1.setAttribute('height', 1.18 * s1);
+  r2.setAttribute('x', -W); r2.setAttribute('width', 3 * W);
+  r2.setAttribute('y', b2 - 3 * s2); r2.setAttribute('height', 3.1 * s2);
+
+  // two-tone colors: the clip copy is thresholded to white (dark background) / black (light background),
+  // multiplied by K, then screened with green: white -> cream, black -> green. K = 1 - (1 - cream) / (1 - green)
+  var tone = U.$('tone'), mul = U.$('mul'), scr = U.$('scr');
+  var rgb = function (el) { return (getComputedStyle(el).color.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(function (v) { return v / 255; }); };
+  var cream = rgb(mul), green = rgb(scr);
+  if (P.two_tone) {
+    var k = cream.map(function (c, i) { return Math.round(255 * Math.max(0, Math.min(1, 1 - (1 - c) / Math.max(1e-3, 1 - green[i])))); });
+    mul.style.background = 'rgb(' + k.join(',') + ')';
+    tone.style.filter = 'grayscale(1) brightness(' + (0.5 / Math.max(0.02, P.threshold)).toFixed(4) + ') contrast(40) invert(1)';
+  } else {
+    tone.style.display = 'none';
+    scr.style.display = 'none';
+    mul.style.mixBlendMode = 'normal';
+  }
+
+  // 1. line 1 letters rise into place one after another (expo.out, 0.6 frame apart)
+  L1.forEach(function (t, i) {
+    tl.fromTo(t, { attr: { y: b1 + 0.095 * H } }, { attr: { y: b1 }, duration: f(6.5), ease: 'expo.out' }, f(i * 0.6));
+  });
+  // 2. line 2 cuts in big and lands (power4.out), line 1 gets a small knock down
+  var hk = P.hook_at;
+  tl.set(t2, { visibility: 'visible' }, hk);
+  tl.fromTo(t2, { '--s': P.land_scale }, { '--s': 1, duration: f(6.5), ease: 'power4.out' }, Math.max(0, hk - f(0.75)));
+  tl.fromTo(t1, { '--ky': '0px' }, { '--ky': (0.0055 * H) + 'px', duration: f(1), ease: 'power2.out', immediateRender: false }, hk + f(1.5));
+  tl.fromTo(t1, { '--ky': (0.0055 * H) + 'px' }, { '--ky': '0px', duration: f(2), ease: 'power2.in', immediateRender: false }, hk + f(2.5));
+  // 3. slow push-in on line 2
+  tl.fromTo(t2, { '--s': 1 }, { '--s': P.push, duration: f(6), ease: 'none', immediateRender: false }, hk + f(5.75));
+  // 4. exit: line 1 letters fly up out of their box, line 2 letters drop out of theirs (power2.in, left to right)
+  var ex = P.exit_at;
+  L1.forEach(function (t, i) {
+    tl.fromTo(t, { attr: { y: b1 } }, { attr: { y: b1 - 0.11 * H }, duration: f(2), ease: 'power2.in', immediateRender: false }, ex + f(i * 0.2));
+  });
+  L2.forEach(function (t, i) {
+    tl.fromTo(t, { attr: { y: b2 } }, { attr: { y: b2 + 0.13 * H }, duration: f(2.5), ease: 'power2.in', immediateRender: false }, ex - f(0.25) + f(i * 0.3));
+  });
+});
+</script>

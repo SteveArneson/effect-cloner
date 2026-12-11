@@ -2,7 +2,7 @@
  "name": "effect-cloner",
  "displayName": "Effect Cloner",
  "version": "1.0.0",
- "description": "Copy the motion effects from any reel you like into your own effect library, then put them on your clips in your brand. Comes with 8 starter effects.",
+ "description": "Copy the motion effects from any reel you like into your own effect library, then put them on your clips in your brand. Comes with 20 starter effects.",
  "author": {"name": "Effect Cloner contributors"},
  "license": "MIT",
  "keywords": ["video", "reels", "motion graphics", "effects", "editing", "brand", "hyperframes"]

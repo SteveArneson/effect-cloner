@@ -1,0 +1,61 @@
+<style>
+  #{{UID}}-wrap, #{{UID}}-push, #{{UID}}-bump { position: absolute; inset: 0; pointer-events: none; }
+  #{{UID}}-push { transform-origin: 34% 22%; }
+  [data-fx="{{UID}}"] .plate { position: absolute; box-sizing: border-box; display: flex; align-items: center;
+    white-space: nowrap; background: var(--brand-primary, #183626); opacity: 0; will-change: transform; }
+  [data-fx="{{UID}}"] .plate span { display: block; line-height: 1; }
+  #{{UID}}-g { left: calc({{W}}px * {{P.giant_x}}); top: calc({{H}}px * {{P.giant_y}}); height: calc({{H}}px * 0.0845);
+    font-size: calc({{H}}px * {{P.giant_size}}); padding: 0 calc({{W}}px * 0.0415 - 0.036em) 0 calc({{W}}px * 0.0265);
+    color: var(--brand-surface, #eeece0); transform-origin: 50% 50%; }
+  #{{UID}}-g span { font-family: var(--brand-font-heading, "Inter"), sans-serif; font-weight: 900; letter-spacing: -0.036em;
+    position: relative; top: 0.035em; }
+  #{{UID}}-c { left: calc({{W}}px * ({{P.giant_x}} + 0.041)); top: calc({{H}}px * ({{P.giant_y}} + 0.0805)); height: calc({{H}}px * 0.087);
+    font-size: calc({{H}}px * {{P.caption_size}}); padding: 0 calc({{W}}px * 0.049) 0 calc({{W}}px * 0.034);
+    color: var(--brand-accent, #bbae72);
+    transform-origin: 100% 50%; }
+  #{{UID}}-c span { font-family: var(--brand-font-serif, "Playfair Display"), serif; font-style: italic; font-weight: 400;
+    letter-spacing: -0.05em; position: relative; top: -0.06em; transform-origin: 50% 50%; }
+</style>
+<div id="{{UID}}-wrap" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}">
+  <div id="{{UID}}-push"><div id="{{UID}}-bump">
+    <div class="plate" id="{{UID}}-g"><span>{{P.line1}}</span></div>
+    <div class="plate" id="{{UID}}-c"><span id="{{UID}}-ct">{{P.line2}}</span></div>
+  </div></div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // Timings measured on the original at 30 fps (spec.md). t = 0 is original frame 66.75.
+  var W = U.W, H = U.H, f = U.f;
+  var g = U.$('g'), c = U.$('c'), push = U.$('push'), bump = U.$('bump');
+  var F = function (n) { return f(n - 66.75); };
+  var cap = P.cap_at, wipe = cap + P.hold;            // caption entry (orig f81.75) and caption wipe start (orig f92.44)
+  var R = function (n) { return cap + f(n - 81.75); }; // times tied to the caption entry
+  // 0. Long text shrinks to fit the frame (right edge kept 4.5% in). Width is estimated from the character count, never
+  //    measured, so every frame renders the same whatever font has loaded: ~0.72 em per black capital, ~0.5 em per italic letter.
+  [[g, P.line1, P.giant_size, 0.72, W * (0.955 - P.giant_x) - W * 0.068],
+   [c, P.line2, P.caption_size, 0.5, W * (0.955 - P.giant_x - 0.041) - W * 0.083]].forEach(function (a) {
+    var n = String(a[1] || '').length, em = H * a[2], k = n ? Math.min(1, a[4] / (n * a[3] * em)) : 1;
+    if (k < 1) a[0].querySelector('span').style.fontSize = (em * k).toFixed(2) + 'px';
+  });
+  // 1. Line 1 pops in over the middle of the frame and flies up to its spot (one expo.out move: position + scale)
+  // start centre = (from_x, from_y); xPercent -50 covers half the plate width (it depends on the text), no layout reads
+  tl.set(g, { opacity: 1, x: (P.from_x - P.giant_x) * W, xPercent: -50, y: (P.from_y - P.giant_y - 0.0845 / 2) * H, scale: P.from_scale }, 0);
+  tl.to(g, { x: 0, xPercent: 0, y: 0, scale: 1, duration: F(75.75) - F(67), ease: 'expo.out' }, F(67));
+  // 2. Line 2 cuts in big (plate 1.5x, anchored on its right edge and its middle) and snaps into place on top of line 1.
+  //    The words inside start squashed and a little low: they measure 1.5x wide but only 1.25x tall at f82.
+  var s0 = P.caption_from_scale, sp = 1 + 2 * (s0 - 1), ct = U.$('ct');
+  tl.set(c, { opacity: 1, scale: sp }, cap);
+  tl.set(ct, { scaleY: s0 / sp, y: 0.006 * H }, cap);
+  tl.to(c, { scale: 1, duration: f(4), ease: 'power2.out' }, R(82));
+  tl.to(ct, { scaleY: 1, y: 0, duration: f(4), ease: 'power2.out' }, R(82));
+  // 3. A small knock down when line 2 lands, then a slow push-in until the end
+  tl.to(bump, { y: 0.0065 * H, duration: f(1), ease: 'none' }, R(84));
+  tl.to(bump, { y: 0, duration: f(2), ease: 'power1.out' }, R(85));
+  var pushAt = R(86), end = wipe + f(95 - 92.44);
+  tl.fromTo(push, { scale: 1 }, { scale: 1 + 0.00333 * (end - pushAt) * U.fps, duration: end - pushAt, ease: 'none' }, pushAt);
+  // 4. Exit: each plate is wiped from the right, line 2 first
+  tl.fromTo(c, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 100% 0% 0%)', duration: f(1.95), ease: 'power1.in', immediateRender: false }, wipe);
+  tl.fromTo(g, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 100% 0% 0%)', duration: f(1.6), ease: 'power1.in', immediateRender: false }, wipe + f(0.94));
+  tl.set([g, c], { opacity: 0 }, end);
+});
+</script>

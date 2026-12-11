@@ -1,0 +1,245 @@
+{
+ "id": "playing-grid",
+ "name": "Playing grid",
+ "what": "Six playing video cards drop in one by one from above the frame and snap into a 3 by 2 grid behind the speaker's head, then fly back up and off.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "cutout",
+ "tags": [
+  "cutout",
+  "behind-person",
+  "grid",
+  "video-wall",
+  "cards",
+  "drop-in",
+  "stagger",
+  "montage",
+  "b-roll"
+ ],
+ "fps": 30,
+ "duration_s": 1.2292,
+ "duration_from_params": "exit_at + exit_time + 0.0667",
+ "needs": [
+  "video",
+  "matte"
+ ],
+ "trigger": {
+  "kind": "word",
+  "offset_s": -0.0208,
+  "note": "In the original the first card starts falling at f443.4 and shows at f447, just as the speaker says 'playing grid' (word at f444). Place it at the start of the word you want it on; the first card appears about 0.12 s later. The grid holds about 0.6 s once the last card lands; lengthen it with exit_at. No sound effect in the original."
+ },
+ "params": {
+  "fill": {
+   "type": "string",
+   "default": "clip",
+   "label": "What the cards show when no media is given: 'clip' = your own clip, each card from a later moment; 'placeholder' = plain drawn cards"
+  },
+  "media": {
+   "type": "list",
+   "default": [],
+   "label": "Your own videos or images for the cards, in drop order (up to 6). Paths must be inside the render project, e.g. assets/... (render.py does not copy them yet)"
+  },
+  "clip_step": {
+   "type": "number",
+   "default": 0.8,
+   "min": 0,
+   "max": 10,
+   "unit": "s",
+   "label": "Clip mode: each card plays your clip this many seconds later than the one before"
+  },
+  "x": {
+   "type": "number",
+   "default": 0.0292,
+   "min": 0,
+   "max": 0.5,
+   "label": "Grid left edge (fraction of frame width)"
+  },
+  "y": {
+   "type": "number",
+   "default": 0.1555,
+   "min": 0,
+   "max": 0.7,
+   "label": "Grid top edge (fraction of frame height)"
+  },
+  "tile_w": {
+   "type": "number",
+   "default": 0.1958,
+   "min": 0.08,
+   "max": 0.32,
+   "label": "Card width (fraction of frame width)"
+  },
+  "tile_h": {
+   "type": "number",
+   "default": 0.1457,
+   "min": 0.05,
+   "max": 0.3,
+   "label": "Card height (fraction of frame height)"
+  },
+  "gap_x": {
+   "type": "number",
+   "default": 0.0125,
+   "min": 0,
+   "max": 0.05,
+   "label": "Space between columns (fraction of frame width)"
+  },
+  "gap_y": {
+   "type": "number",
+   "default": 0.0055,
+   "min": 0,
+   "max": 0.05,
+   "label": "Space between rows (fraction of frame height)"
+  },
+  "order": {
+   "type": "list",
+   "default": [
+    0,
+    5,
+    2,
+    3,
+    4,
+    1
+   ],
+   "label": "Which slot each card lands in, in drop order (slots 0 1 2 = top row left to right, 3 4 5 = bottom row)"
+  },
+  "delays": {
+   "type": "list",
+   "default": [
+    0,
+    0.0917,
+    0.1917,
+    0.2583,
+    0.3583,
+    0.4583
+   ],
+   "unit": "s",
+   "label": "When each card starts to fall, from the effect start, in drop order"
+  },
+  "drop_from": {
+   "type": "number",
+   "default": -0.1406,
+   "min": -0.6,
+   "max": -0.08,
+   "label": "Where a falling card's centre starts (fraction of frame height, negative = above the frame)"
+  },
+  "drop_time": {
+   "type": "number",
+   "default": 0.175,
+   "min": 0.05,
+   "max": 1,
+   "unit": "s",
+   "label": "How long each card takes to fall into its slot (speeds up as it falls)"
+  },
+  "tilt": {
+   "type": "list",
+   "default": [
+    -9,
+    9,
+    9,
+    -9,
+    9,
+    -9
+   ],
+   "unit": "deg",
+   "label": "Each card's tilt while falling, in drop order (+ = clockwise). It straightens as it lands"
+  },
+  "settle": {
+   "type": "number",
+   "default": 0.0055,
+   "min": 0,
+   "max": 0.03,
+   "label": "Cards land this far above the slot and ease down into it (fraction of frame height)"
+  },
+  "exit_at": {
+   "type": "number",
+   "default": 1.0333,
+   "min": 0.6,
+   "max": 30,
+   "unit": "s",
+   "label": "When the first cards fly back up, from the effect start"
+  },
+  "exit_delays": {
+   "type": "list",
+   "default": [
+    0,
+    0,
+    0.0333,
+    0.0333,
+    0.0333,
+    0.0667
+   ],
+   "unit": "s",
+   "label": "Extra wait before each card flies up, in drop order (keep the largest at 0.0667 s or less)"
+  },
+  "exit_tilt": {
+   "type": "list",
+   "default": [
+    2,
+    -2.5,
+    -2.5,
+    2,
+    -2.5,
+    3.5
+   ],
+   "unit": "deg",
+   "label": "Tilt each card reaches as it flies off, in drop order (+ = clockwise)"
+  },
+  "exit_time": {
+   "type": "number",
+   "default": 0.1292,
+   "min": 0.05,
+   "max": 1,
+   "unit": "s",
+   "label": "How long each card takes to fly up and off"
+  },
+  "exit_to": {
+   "type": "number",
+   "default": -0.2891,
+   "min": -0.8,
+   "max": -0.15,
+   "label": "Where a card's top edge ends when it flies off (fraction of frame height, negative = above the frame)"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-surface",
+   "original": "#f3f3ec (thin card border, measured as a near-white line)",
+   "used_for": "card border"
+  },
+  {
+   "var": "--brand-primary",
+   "original": "none (the original cards show third-party reels)",
+   "used_for": "placeholder card 1 gradient"
+  },
+  {
+   "var": "--brand-muted",
+   "original": "none",
+   "used_for": "placeholder card 2 gradient"
+  },
+  {
+   "var": "--brand-secondary",
+   "original": "none",
+   "used_for": "placeholder card 3 gradient"
+  },
+  {
+   "var": "--brand-accent",
+   "original": "none",
+   "used_for": "placeholder card 4 gradient"
+  }
+ ],
+ "layers": [
+  "the clip (plate)",
+  "six cards, one per grid slot: a copy of your clip, your own media, or a drawn placeholder; thin light border, rounded corners, soft drop shadow; bottom-row cards draw over top-row cards",
+  "the person, cut out with the matte, on top of every card"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 25,
+  "metrics": 25,
+  "failed": []
+ },
+ "variants": []
+}

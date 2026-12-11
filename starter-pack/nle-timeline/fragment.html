@@ -1,0 +1,226 @@
+<style>
+  /* every size is a fraction of the frame: x and widths of W, y and heights of H (measured on the original, see spec.md) */
+  #{{UID}}-root { position: absolute; inset: 0; pointer-events: none; }
+  #{{UID}}-panel { position: absolute; box-sizing: border-box;
+    left: calc({{W}}px * ({{P.x}} - 0.4264)); width: calc({{W}}px * 0.8528);
+    top: calc({{H}}px * ({{P.y}} - 0.0805)); height: calc({{H}}px * 0.1609);
+    background: var(--brand-primary, #0f1c13); border-radius: calc({{W}}px * 0.011);
+    box-shadow: 0 calc({{H}}px * 0.003) calc({{H}}px * 0.009) rgba(0, 0, 0, 0.45);
+    transform-origin: 50% 50%; visibility: hidden; overflow: hidden; }
+  [data-fx="{{UID}}"] .ab { position: absolute; }
+  [data-fx="{{UID}}"] .mono { font-family: var(--brand-font-mono, "JetBrains Mono"), monospace; white-space: nowrap; }
+  /* header */
+  #{{UID}}-title { left: calc({{W}}px * 0.0178); top: calc({{H}}px * 0.0050); height: calc({{H}}px * 0.0235); line-height: calc({{H}}px * 0.0235);
+    font: 500 calc({{H}}px * 0.0101) var(--brand-font-body, "Inter"), sans-serif; color: var(--brand-text, #eff7ef); }
+  #{{UID}}-tc { left: calc({{W}}px * 0.3600); width: calc({{W}}px * 0.1300); text-align: center; top: 0;
+    height: calc({{H}}px * 0.0235); line-height: calc({{H}}px * 0.0235); font-size: calc({{H}}px * 0.0111);
+    color: var(--brand-accent, #cdbb7c); }
+  #{{UID}}-sep { left: 0; right: 0; top: calc({{H}}px * 0.0211); height: calc({{H}}px * 0.0008); background: #1a271e; }
+  #{{UID}}-icons { left: calc({{W}}px * 0.6218); top: calc({{H}}px * 0.0074); width: calc({{W}}px * 0.0780); height: calc({{H}}px * 0.0086); }
+  #{{UID}}-icons svg { width: 100%; height: 100%; display: block; }
+  #{{UID}}-track { left: calc({{W}}px * 0.7288); width: calc({{W}}px * 0.1020); top: calc({{H}}px * 0.0121); height: calc({{H}}px * 0.0009);
+    background: #34413a; }
+  #{{UID}}-knob { left: calc({{W}}px * (0.791 - 0.0472 - 0.0064)); top: calc({{H}}px * 0.0125 - {{W}}px * 0.0064);
+    width: calc({{W}}px * 0.0128); height: calc({{W}}px * 0.0128); border-radius: 50%; background: #e8f3eb; }
+  /* ruler */
+  #{{UID}}-ruler { left: 0; top: calc({{H}}px * 0.0215); width: 100%; height: calc({{H}}px * 0.0170); }
+  [data-fx="{{UID}}"] .tick { width: calc({{W}}px * 0.0015); background: #55625a; }
+  [data-fx="{{UID}}"] .tick.mn { top: calc({{H}}px * 0.0120); height: calc({{H}}px * 0.0032); background: #4c5852; }
+  [data-fx="{{UID}}"] .tick.mj { top: calc({{H}}px * 0.0070); height: calc({{H}}px * 0.0082); background: #46534b; }
+  [data-fx="{{UID}}"] .rl { top: calc({{H}}px * 0.0028); line-height: calc({{H}}px * 0.0070); font-size: calc({{H}}px * 0.0066);
+    color: var(--brand-muted, #6f7c72); }
+  [data-fx="{{UID}}"] .mk { top: calc({{H}}px * 0.0204); width: 0; height: 0; margin-left: calc({{W}}px * -0.0070);
+    border-left: calc({{W}}px * 0.0070) solid transparent; border-right: calc({{W}}px * 0.0070) solid transparent;
+    border-top: calc({{H}}px * 0.0055) solid var(--brand-alert, #b55b75); opacity: 0; }
+  /* playhead */
+  #{{UID}}-ph { left: 0; top: calc({{H}}px * 0.0204); width: 0; height: calc({{H}}px * 0.1345); opacity: 0; }
+  #{{UID}}-phhead { left: calc({{W}}px * -0.0076); top: 0; width: calc({{W}}px * 0.0152); height: calc({{H}}px * 0.0118);
+    background: var(--brand-alert, #b55b75); border-radius: calc({{W}}px * 0.002) calc({{W}}px * 0.002) 50% 50% / calc({{W}}px * 0.002) calc({{W}}px * 0.002) 45% 45%; }
+  #{{UID}}-phline { left: calc({{W}}px * -0.0007); top: 0; width: calc({{W}}px * 0.0014); height: 100%;
+    background: var(--brand-alert, #b55b75); opacity: 0.45; }
+  /* rows */
+  [data-fx="{{UID}}"] .row { left: 0; width: 100%; transform-origin: 50% 50%; }
+  [data-fx="{{UID}}"] .head { left: calc({{W}}px * 0.0056); width: calc({{W}}px * 0.0486); top: 0; height: 100%;
+    background: #19271d; border-radius: calc({{W}}px * 0.003); }
+  [data-fx="{{UID}}"] .hl { left: calc({{W}}px * 0.0098); top: 0; height: 100%; display: flex; align-items: center;
+    font-size: calc({{H}}px * 0.0066); color: #98a59c; }
+  [data-fx="{{UID}}"] .dot { left: calc({{W}}px * 0.0390); top: calc(50% - {{W}}px * 0.0026); width: calc({{W}}px * 0.0052);
+    height: calc({{W}}px * 0.0052); border-radius: 50%; background: #758279; }
+  [data-fx="{{UID}}"] .lane { left: calc({{W}}px * 0.0653); width: calc({{W}}px * 0.7681); top: 0; height: 100%;
+    background: #16231a; border-radius: calc({{W}}px * 0.003); overflow: hidden; }
+  #{{UID}}-gold { left: 0; top: 0; width: 100%; height: 100%; background: var(--brand-accent, #c2a85d);
+    border-radius: calc({{W}}px * 0.004); transform-origin: 50% 50%; display: flex; align-items: center; box-sizing: border-box;
+    padding-left: calc({{W}}px * 0.0060); font-size: calc({{H}}px * 0.0072); font-weight: 600; color: #4c3505; }
+  [data-fx="{{UID}}"] .chip { top: 0; height: 100%; background: #ebeae2; border-radius: calc({{W}}px * 0.003);
+    display: flex; align-items: center; box-sizing: border-box; padding-left: calc({{W}}px * 0.0055);
+    font-size: calc({{H}}px * 0.0068); font-weight: 600; color: #4c4b43; opacity: 0; overflow: hidden; }
+  [data-fx="{{UID}}"] .reveal { left: 0; top: 0; height: 100%; width: 100%; }
+  #{{UID}}-film { display: flex; gap: calc({{W}}px * 0.0014); border-radius: calc({{W}}px * 0.002); overflow: hidden; }
+  [data-fx="{{UID}}"] .th { flex: 0 0 calc({{W}}px * 0.0153); height: 100%; background-size: 100% 100%; }
+  [data-fx="{{UID}}"] .wave { box-sizing: border-box; border-radius: calc({{W}}px * 0.003); }
+  [data-fx="{{UID}}"] .wave svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #{{UID}}-a1 { background: #2f3d31; border: calc({{H}}px * 0.0008) solid #56645a; }
+  #{{UID}}-a2 { background: #32351e; border: calc({{H}}px * 0.0008) solid #575a42; }
+  /* switch-off line */
+  #{{UID}}-line { position: absolute; left: calc({{W}}px * ({{P.x}} - 0.4264)); width: calc({{W}}px * 0.8528);
+    top: calc({{H}}px * ({{P.y}} - 0.0009)); height: calc({{H}}px * 0.0018); background: #fdfcf2;
+    box-shadow: 0 0 0 calc({{H}}px * 0.0008) rgba(0, 0, 0, 0.45); transform-origin: 53.7% 50%; opacity: 0; }
+</style>
+<div id="{{UID}}-root" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}">
+  <div id="{{UID}}-panel">
+    <div id="{{UID}}-hdr" class="ab" style="left:0;top:0;width:100%;height:100%;opacity:0">
+      <div id="{{UID}}-title" class="ab">{{P.title}}</div>
+      <div id="{{UID}}-tc" class="ab mono">00:00:00:00</div>
+      <div id="{{UID}}-icons" class="ab"><svg viewBox="0 0 56 11" preserveAspectRatio="none"><g fill="none" stroke="#d3dfd7" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1.2 0.8 L1.2 9.6 L3.4 7.4 L5.2 10.4 L6.5 9.7 L4.8 6.8 L7.9 6.5 Z" fill="#d3dfd7" stroke="none"/>
+        <path d="M28 0.4 V10.6"/><path d="M26 5.2 L28 3.2 L30 5.2 L28 7.2 Z"/>
+        <rect x="44.8" y="3.4" width="6.4" height="4.2" rx="2.1"/><rect x="49.4" y="3.4" width="6.4" height="4.2" rx="2.1"/></g></svg></div>
+      <div id="{{UID}}-track" class="ab"></div>
+      <div id="{{UID}}-knob" class="ab"></div>
+      <div id="{{UID}}-sep" class="ab"></div>
+      <div id="{{UID}}-ruler" class="ab"></div>
+    </div>
+    <div id="{{UID}}-r0" class="ab row" style="top:calc({{H}}px * 0.0399);height:calc({{H}}px * 0.0164)">
+      <div class="ab head"></div><div class="ab hl mono">V3</div><div class="ab dot"></div>
+      <div class="ab lane"><div id="{{UID}}-gold" class="ab mono">{{P.top_clip}}</div></div></div>
+    <div id="{{UID}}-r1" class="ab row" style="top:calc({{H}}px * 0.0641);height:calc({{H}}px * 0.0164)">
+      <div class="ab head"></div><div class="ab hl mono">V2</div><div class="ab dot"></div>
+      <div class="ab lane" id="{{UID}}-chips"></div></div>
+    <div id="{{UID}}-r2" class="ab row" style="top:calc({{H}}px * 0.0868);height:calc({{H}}px * 0.0187)">
+      <div class="ab head"></div><div class="ab hl mono">V1</div><div class="ab dot"></div>
+      <div class="ab lane"><div id="{{UID}}-film" class="ab reveal"></div></div></div>
+    <div id="{{UID}}-r3" class="ab row" style="top:calc({{H}}px * 0.1110);height:calc({{H}}px * 0.0187)">
+      <div class="ab head"></div><div class="ab hl mono">A1</div><div class="ab dot"></div>
+      <div class="ab lane"><div id="{{UID}}-a1" class="ab reveal wave"></div></div></div>
+    <div id="{{UID}}-r4" class="ab row" style="top:calc({{H}}px * 0.1344);height:calc({{H}}px * 0.0203)">
+      <div class="ab head"></div><div class="ab hl mono">A2</div><div class="ab dot"></div>
+      <div class="ab lane"><div id="{{UID}}-a2" class="ab reveal wave"></div></div></div>
+    <div id="{{UID}}-mk0" class="ab mk"></div><div id="{{UID}}-mk1" class="ab mk"></div>
+    <div id="{{UID}}-ph" class="ab"><div id="{{UID}}-phline" class="ab"></div><div id="{{UID}}-phhead" class="ab"></div></div>
+  </div>
+  <div id="{{UID}}-line"></div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // t = 0 is original frame 228.75 (spec.md). F(n) = time of original frame n.
+  var W = U.W, H = U.H, f = U.f;
+  var F = function (n) { return f(n - 228.75); };
+  var hold = Math.max(0, P.hold), C = F(259) + hold;          // C = playhead arrives at the end + hold
+  var PX0 = P.x - 0.4264;                                     // panel left edge (frac W)
+  var LANE0 = 0.1125, LANE1 = 0.8806;                         // lane start / end (frac W, absolute)
+  var rel = function (x) { return (x - PX0) * W; };            // absolute frac W -> px inside the panel
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  // ---- ruler: ticks every second over the visible span, labels every 5 s
+  var ruler = U.$('ruler'), html = '';
+  var secW = (0.8632 - 0.1118) / 20;                          // 1 s on the ruler (frac W), measured
+  for (var k = 0; k <= 20; k++) {
+    var x = rel(0.1118 + k * secW);
+    html += '<div class="ab tick ' + (k % 5 ? 'mn' : 'mj') + '" style="left:' + x + 'px"></div>';
+    if (k % 5 === 0) html += '<div class="ab rl mono" style="left:' + (x + W * 0.0028) + 'px">0:' + (k < 10 ? '0' : '') + k + '</div>';
+  }
+  ruler.innerHTML = html;
+  var mk0 = U.$('mk0'), mk1 = U.$('mk1');
+  mk0.style.left = rel(0.1132) + 'px'; mk1.style.left = rel(0.4000) + 'px';
+
+  // ---- V2 chips: widths measured on the original (px at 720 wide), scaled to fill the lane
+  var labels = P.chip_labels, wts = P.chip_widths, n = Math.min(labels.length, wts.length);
+  var gap = 0.0021, tot = 0;
+  for (var i = 0; i < n; i++) tot += wts[i];
+  var unit = ((LANE1 - LANE0) - gap * (n - 1)) / tot, cx = LANE0, chips = [], chipHtml = '';
+  for (i = 0; i < n; i++) {
+    var cw = wts[i] * unit;
+    chipHtml += '<div class="ab chip mono" style="left:' + (cx - LANE0) * W + 'px;width:' + cw * W + 'px">' + esc(labels[i]) + '</div>';
+    chips.push(cx + cw); cx += cw + gap;
+  }
+  U.$('chips').innerHTML = chipHtml;
+
+  // ---- V1 filmstrip: the user's own images (cycled), or the neutral placeholder
+  var thumbs = (P.thumbs && P.thumbs.length) ? P.thumbs : ['{{ASSET}}/thumb.svg'], film = '';
+  for (i = 0; i < 48; i++) film += '<div class="th" style="background-image:url(\'' + esc(thumbs[i % thumbs.length]) + '\')"></div>';
+  U.$('film').innerHTML = film;
+
+  // ---- waveforms (seeded, deterministic). A1 = speech bursts, A2 = dense music bed with one quiet gap
+  function wave(el, color, bars, burst) {
+    var r = el.getBoundingClientRect(), w = 400, h = 40, d = '';
+    var x = 3, on = true, left = 6 + Math.floor(rnd() * 8);
+    for (var b = 0; b < bars; b++) {
+      var amp;
+      if (burst === 'speech') {
+        if (left-- <= 0) { on = !on; left = on ? 7 + Math.floor(rnd() * 7) : 1 + Math.floor(rnd() * 2); }
+        amp = on ? 0.3 + 0.65 * Math.sin(Math.PI * (left + 1) / 14) * (0.6 + 0.4 * rnd()) : 0.03;
+      } else {
+        var p = b / bars;
+        amp = (p > 0.34 && p < 0.42) ? 0.04 : 0.2 + 0.75 * Math.pow(rnd(), 1.6);
+      }
+      amp = Math.max(0.03, Math.min(0.95, amp));
+      d += 'M' + x.toFixed(2) + ' ' + (h / 2 - amp * h / 2).toFixed(2) + 'V' + (h / 2 + amp * h / 2).toFixed(2);
+      x += (w - 6) / bars;
+    }
+    el.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none"><path d="M3 20H397" stroke="' + color +
+      '" stroke-width="0.8" opacity="0.6"/><path d="' + d + '" stroke="' + color + '" stroke-width="1.1" fill="none"/></svg>';
+  }
+  wave(U.$('a1'), '#9aaa9c', 230, 'speech');
+  wave(U.$('a2'), '#a9a275', 230, 'music');
+
+  // ---- timecode follows the playhead
+  var tc = U.$('tc'), tot_s = P.timeline_s;
+  function pad(v) { return (v < 10 ? '0' : '') + v; }
+  function setTC(p) {
+    var fr = Math.round(p * tot_s * 30), s = Math.floor(fr / 30);
+    tc.textContent = '00:' + pad(Math.floor(s / 60)) + ':' + pad(s % 60) + ':' + pad(fr % 30);
+  }
+
+  var panel = U.$('panel'), hdr = U.$('hdr');
+  var clipR = function (frac) { return 'inset(0px ' + Math.max(0, W * 0.8528 - rel(frac)) + 'px 0px 0px)'; };
+  var reveal = function (el, frac) { return 'inset(0px ' + Math.max(0, (LANE1 - frac) * W) + 'px 0px 0px)'; };
+
+  // OPEN: a dark bar grows from the panel's middle line (power3.inOut), width starts at 90%
+  tl.set(panel, { visibility: 'hidden' }, 0);
+  tl.set(panel, { visibility: 'visible' }, F(229.5));
+  tl.fromTo(panel, { scaleY: 0.0001, scaleX: 0.9 }, { scaleY: 1, scaleX: 1, duration: f(4), ease: 'power3.inOut', immediateRender: true }, 0);
+  // header fades in, ruler draws left to right, track labels fade in just after
+  tl.fromTo(hdr, { opacity: 0 }, { opacity: 1, duration: f(5), ease: 'power4.out', immediateRender: true }, F(231));
+  tl.fromTo(ruler, { clipPath: clipR(LANE0) }, { clipPath: clipR(0.878), duration: f(3.75), ease: 'power1.out', immediateRender: true }, F(231));
+  tl.set(ruler, { clipPath: 'none' }, F(234.8));               // fully drawn: let the last label show past the last tick
+  var heads = [].concat([].slice.call(U.all('.head')), [].slice.call(U.all('.hl')), [].slice.call(U.all('.dot')), [].slice.call(U.all('.lane')));
+  tl.fromTo(heads, { opacity: 0 }, { opacity: 1, duration: f(3.75), ease: 'power3.out', immediateRender: true }, F(231.75));
+  // V1 then A1 (1 frame later) grow from the left
+  tl.fromTo(U.$('film'), { clipPath: reveal(null, LANE0) }, { clipPath: reveal(null, LANE1), duration: f(5.8), ease: 'power3.out', immediateRender: true }, F(232.95));
+  tl.fromTo(U.$('a1'), { clipPath: reveal(null, LANE0) }, { clipPath: reveal(null, LANE1), duration: f(5.8), ease: 'power3.out', immediateRender: true }, F(233.95));
+  // V2 chips: one after another, 3 per frame; chip i is (nearly) solid at f237.83 + i/3 and fades in over 1 frame
+  var fade = f(1), step = f(1 / 3) * 17 / Math.max(1, n - 1);                   // keep the whole row's build at 17/3 frames for any count
+  var chipEls = U.all('.chip');
+  for (i = 0; i < chipEls.length; i++) {
+    tl.fromTo(chipEls[i], { opacity: 0 }, { opacity: 1, duration: fade, ease: 'none', immediateRender: true }, F(237.83) + i * step - 0.79 * fade);
+  }
+  // V3 title clip pops open vertically, A2 grows from the left
+  tl.fromTo(U.$('gold'), { scaleY: 0 }, { scaleY: 1, duration: f(1.5), ease: 'power2.out', immediateRender: true }, F(244.5));
+  tl.fromTo(U.$('a2'), { clipPath: reveal(null, LANE0) }, { clipPath: reveal(null, LANE1), duration: f(5.8), ease: 'power3.out', immediateRender: true }, F(243.95));
+  // in / out markers, then the playhead runs 0:00 -> end (power2.inOut) with the timecode
+  tl.set(mk0, { opacity: 1 }, F(245.5));
+  tl.set(mk1, { opacity: 1 }, F(246.5));
+  var ph = U.$('ph'), pos = { p: 0 };
+  setTC(0);
+  tl.set(ph, { opacity: 1 }, F(245.5));
+  tl.fromTo(ph, { left: rel(0.112) }, { left: rel(0.882), duration: F(259) - F(246), ease: 'power2.inOut', immediateRender: true }, F(246));
+  tl.fromTo(pos, { p: 0 }, { p: 1, duration: F(259) - F(246), ease: 'power2.inOut', immediateRender: true,
+    onUpdate: function () { setTC(pos.p); } }, F(246));
+  tl.fromTo(U.$('knob'), { x: 0 }, { x: (0.863 - 0.791) * W, duration: f(5.5), ease: 'power2.inOut', immediateRender: true }, F(246.75));
+  tl.set(ph, { opacity: 0 }, F(259.5));
+  // CLOSE (C = f259 + hold): header and markers drop out, rows squash outer -> inner, panel squashes to a line
+  tl.to([hdr, mk0, mk1], { opacity: 0, duration: f(1), ease: 'none' }, C + f(2));
+  tl.to([U.$('r0'), U.$('r4')], { scaleY: 0, duration: f(1), ease: 'none' }, C + f(2.4));
+  tl.to([U.$('r1'), U.$('r3')], { scaleY: 0, duration: f(1), ease: 'none' }, C + f(2.9));
+  tl.to(U.$('r2'), { scaleY: 0, duration: f(1), ease: 'none' }, C + f(3.45));
+  tl.to(panel, { scaleY: 0.0001, duration: f(1.8), ease: 'power1.in' }, C + f(3.2));
+  tl.set(panel, { visibility: 'hidden' }, C + f(4.95));
+  // a thin light line flashes where the panel was, then shrinks to the middle and fades
+  var line = U.$('line');
+  tl.set(line, { opacity: 1 }, C + f(4.95));
+  tl.fromTo(line, { scaleX: 1 }, { scaleX: 0, duration: f(3.25), ease: 'power2.in', immediateRender: false }, C + f(5));
+  tl.to(line, { opacity: 0, duration: f(2.5), ease: 'power1.in' }, C + f(5.5));
+});
+</script>

@@ -1,0 +1,215 @@
+{
+ "id": "comment-drop",
+ "name": "Comment drop",
+ "what": "An empty comment box fades in, big letters pop in one by one above it, then each letter falls and shrinks into the box, types itself in, and the comment posts with a name line and a heart.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "overlay",
+ "tags": [
+  "overlay",
+  "ui",
+  "comment",
+  "cta",
+  "social",
+  "typing",
+  "kinetic-type",
+  "per-letter",
+  "pop",
+  "drop",
+  "color-swap",
+  "button"
+ ],
+ "fps": 30,
+ "duration_s": 0.8833,
+ "duration_from_params": "fall_at + 3 * stagger + 0.35 + hold",
+ "needs": [
+  "video"
+ ],
+ "trigger": {
+  "kind": "word",
+  "offset_s": 0.4,
+  "note": "In the original the box first shows at f589 (effect start f588), 0.42 s after the word 'comment' starts (f575.4), and the letters start falling on f601, just after 'drop' starts (f595.5). Place the effect at the start of the call-to-action word plus 0.4 s, or 0.25 s before the word you want the letters to drop on. The default length assumes a 4-letter word: each extra letter adds one stagger, so pass a longer duration for longer words."
+ },
+ "params": {
+  "word": {
+   "type": "string",
+   "default": "EDIT",
+   "label": "Word that pops in big and gets typed into the comment (short words work best)"
+  },
+  "name": {
+   "type": "string",
+   "default": "you",
+   "label": "Commenter name shown once the comment posts"
+  },
+  "when": {
+   "type": "string",
+   "default": "now",
+   "label": "Time label after the name"
+  },
+  "placeholder": {
+   "type": "string",
+   "default": "Add a comment...",
+   "label": "Grey hint text in the empty box"
+  },
+  "button": {
+   "type": "string",
+   "default": "Post",
+   "label": "Button text"
+  },
+  "avatar": {
+   "type": "string",
+   "default": "",
+   "label": "Avatar image (path to your own image; empty = a drawn default silhouette)"
+  },
+  "x": {
+   "type": "number",
+   "default": 0.0431,
+   "min": 0.0,
+   "max": 0.6,
+   "label": "Box left edge (fraction of frame width)"
+  },
+  "y": {
+   "type": "number",
+   "default": 0.25,
+   "min": 0.1,
+   "max": 0.9,
+   "label": "Box top edge (fraction of frame height); keep room above it for the big word"
+  },
+  "width": {
+   "type": "number",
+   "default": 0.5903,
+   "min": 0.4,
+   "max": 0.95,
+   "label": "Box width (fraction of frame width)"
+  },
+  "word_y": {
+   "type": "number",
+   "default": 0.2125,
+   "min": 0.05,
+   "max": 0.9,
+   "label": "Big word baseline (fraction of frame height); centred over the box"
+  },
+  "size": {
+   "type": "number",
+   "default": 0.0978,
+   "min": 0.03,
+   "max": 0.25,
+   "label": "Big word font size (fraction of frame height)"
+  },
+  "tracking": {
+   "type": "number",
+   "default": -0.02,
+   "min": -0.2,
+   "max": 0.3,
+   "label": "Extra space between the big letters (em)"
+  },
+  "typed_tracking": {
+   "type": "number",
+   "default": 0.01,
+   "min": -0.2,
+   "max": 0.3,
+   "label": "Extra space between the typed letters (em)"
+  },
+  "pop_at": {
+   "type": "number",
+   "default": 0.1333,
+   "min": 0.0667,
+   "max": 5,
+   "unit": "s",
+   "label": "When the first big letter pops in, after the effect starts"
+  },
+  "stagger": {
+   "type": "number",
+   "default": 0.0333,
+   "min": 0.0,
+   "max": 0.5,
+   "unit": "s",
+   "label": "Time between letters (pop-in and fall)"
+  },
+  "fall_at": {
+   "type": "number",
+   "default": 0.4333,
+   "min": 0.1,
+   "max": 10,
+   "unit": "s",
+   "label": "When the first letter starts falling into the box, after the effect starts"
+  },
+  "hold": {
+   "type": "number",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 10,
+   "unit": "s",
+   "label": "Extra time the posted comment stays on screen"
+  },
+  "swap_luma": {
+   "type": "number",
+   "default": 0.45,
+   "min": 0,
+   "max": 1,
+   "label": "Background brightness where big letters switch from light to dark (1 = always light)"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-surface",
+   "original": "#efebdf",
+   "used_for": "big letters over dark background"
+  },
+  {
+   "var": "--brand-primary",
+   "original": "#193626",
+   "used_for": "big letters over light background (the swap colour)"
+  },
+  {
+   "var": "--brand-secondary",
+   "original": "#274130",
+   "used_for": "Post button once text is typed"
+  },
+  {
+   "var": "--brand-text-inverse",
+   "original": "#deeee1",
+   "used_for": "text on the dark Post button"
+  },
+  {
+   "var": "--brand-accent",
+   "original": "#7c977e",
+   "used_for": "drawn avatar circle"
+  },
+  {
+   "var": "--brand-text",
+   "original": "#141414",
+   "used_for": "typed word, caret, name"
+  },
+  {
+   "var": "--brand-muted",
+   "original": "#a3a39e",
+   "used_for": "placeholder and time label"
+  },
+  {
+   "var": "--brand-font-heading",
+   "original": "Inter ExtraBold (closest bundled match to the original bold grotesque)",
+   "used_for": "big letters and the typed word"
+  },
+  {
+   "var": "--brand-font-body",
+   "original": "Inter",
+   "used_for": "placeholder, name line, button"
+  }
+ ],
+ "layers": [
+  "big letters: a copy of the clip cut to the letter shapes and recoloured light or dark by the brightness under each pixel",
+  "the white comment box (avatar, placeholder or typed word, caret, Post button or heart), drawn over the letters so they vanish behind its top edge"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 54,
+  "metrics": 54,
+  "failed": []
+ },
+ "variants": []
+}

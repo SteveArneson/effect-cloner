@@ -1,0 +1,51 @@
+{
+ "effect": "phone-frame-zoom",
+ "fps": 30,
+ "frames": {"start": 427, "end": 443, "refs": [426, 427, 443, 444]},
+ "trigger": {"kind": "time", "note": "starts on the cut out of the title card, lands full-frame as the word 'playing' starts (14.80 s)", "word_after": "playing", "refs": [426, 427, 444]},
+ "sound": {"cue": null, "note": "speech only, no separate sound effect", "refs": [423, 448, 450]},
+ "keyframes": [
+  {"what": "screen scale", "f0": 426.95, "f1": 435.25, "v0": 1.0, "v1": 0.5183, "ease": "power4.out", "refs": [427, 428, 429, 430, 431, 433]},
+  {"what": "phone centre x", "f0": 426.95, "f1": 435.25, "v0": 0.5, "v1": 0.3354, "ease": "power4.out", "refs": [428, 429, 431, 433]},
+  {"what": "phone centre y", "f0": 426.95, "f1": 435.25, "v0": 0.5, "v1": 0.4066, "ease": "power4.out", "refs": [428, 429, 431, 433]},
+  {"what": "push-in scale (about own centre)", "f0": 434.25, "f1": 440.0, "v0": 1.0, "v1": 1.0606, "ease": "expo.out", "rmse": 0.00025, "refs": [434, 435, 436, 437, 439]},
+  {"what": "screen scale", "f0": 438.9, "f1": 444.0, "v0": 0.5497, "v1": 1.0, "ease": "power2.in", "refs": [439, 440, 441, 442, 443]},
+  {"what": "phone centre", "f0": 438.9, "f1": 444.0, "v0": [0.3361, 0.407], "v1": [0.5, 0.5], "ease": "power2.in", "refs": [439, 441, 442, 443]},
+  {"what": "player bar opacity", "f0": 431.5, "f1": 434.25, "v0": 0, "v1": 1, "ease": "power2.out", "rmse": 0.0036, "refs": [431, 432, 433, 434]},
+  {"what": "player bar opacity", "f0": 439.75, "f1": 443.25, "v0": 1, "v1": 0, "ease": "none", "rmse": 0.0199, "refs": [440, 441, 442, 443]},
+  {"what": "playhead x (screen coords)", "f0": 433, "f1": 440, "v0": 0.6632, "v1": 0.6722, "ease": "none", "refs": [433, 436, 440]}
+ ],
+ "layers": [
+  {"order": 1, "what": "flat background", "refs": [436]},
+  {"order": 2, "what": "phone body: side buttons, cream body with soft shadow, black rim", "refs": [436]},
+  {"order": 3, "what": "the clip scaled whole into the screen, rounded corners", "refs": [427, 436]},
+  {"order": 4, "what": "player bar clipped to the screen", "refs": [436]},
+  {"order": 5, "what": "reference's checklist panel (not part of the effect)", "refs": [428, 443]}
+ ],
+ "geometry": {
+  "body_per_side_w": {"value": 0.0611, "cream_w": 0.042, "rim_w": 0.019, "refs": [429, 430, 433]},
+  "radii_w": {"body": 0.147, "rim": 0.105, "screen": 0.086, "refs": [434, 437]},
+  "side_buttons": {"protrude_w": 0.023, "tops_h": [0.2217, 0.332], "heights_h": [0.0815, 0.1316], "refs": [436]},
+  "shadow": {"dip_luma": 8, "fade_w": 0.1, "refs": [436]},
+  "bar_band": {"top_h": 0.8535, "black_alpha": 0.46, "refs": [436]},
+  "time_text": {"digit_h": 0.023, "baseline_h": 0.903, "x_w": 0.069, "refs": [433, 436, 440]},
+  "track": {"x0_w": 0.063, "x1_w": 0.922, "y_h": 0.935, "thick_w": 0.009, "refs": [436]},
+  "knob": {"diameter_w": 0.033, "refs": [433, 436, 440]}
+ },
+ "colors": {
+  "background": {"hex": "#173626", "refs": [436]},
+  "body": {"hex": "#eeebe0", "refs": [436]},
+  "rim": {"hex": "#11110e", "refs": [436]},
+  "side_buttons": {"hex": "#b9b0a5", "refs": [436]},
+  "time_bright": {"hex": "#f6e9dd", "refs": [434, 440]},
+  "time_dim": {"note": "same cream at about 60%", "hex_seen": "#bab4ab", "refs": [434, 440]},
+  "track_fill": {"hex": "#f2eae2", "refs": [436]},
+  "knob": {"hex": "#f3ebe0", "refs": [436]}
+ },
+ "font": {"guess": "JetBrains Mono", "weight": 400, "tracking_em": 0.05, "confidence": "inferred", "refs": [436]},
+ "brand_slots": [
+  {"var": "--brand-primary", "role": "background", "refs": [436]},
+  {"var": "--brand-surface", "role": "phone body, side buttons (darker mix)", "refs": [436]},
+  {"var": "--brand-font-mono", "role": "player bar time", "refs": [436]}
+ ]
+}

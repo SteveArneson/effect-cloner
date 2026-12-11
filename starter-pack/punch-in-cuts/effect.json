@@ -1,0 +1,106 @@
+{
+ "id": "punch-in-cuts",
+ "name": "Punch-in cuts",
+ "what": "At each cut time the shot jumps to a tighter or wider crop of the same clip, so one locked-off talking-head shot looks like two camera angles.",
+ "version": 1,
+ "status": "draft",
+ "recipe": "treatment",
+ "tags": [
+  "treatment",
+  "zoom",
+  "punch-in",
+  "jump-cut",
+  "reframe",
+  "crop",
+  "talking-head"
+ ],
+ "fps": 30,
+ "duration_s": 2.4,
+ "duration_from_params": "length",
+ "needs": [
+  "video"
+ ],
+ "trigger": {
+  "kind": "time",
+  "offset_s": 0.0,
+  "note": "Place it at the first cut. Each entry in 'cuts' is a time from the effect start (put cuts on word starts or on the jump cuts in your edit). The candidate frames in the reference reel were f229, f264 and f299 (0, 35 and 70 frames apart), but measured on the room behind the speaker the reference shot never changes framing there (scale 1.000 within 0.2%): the tight/wide look comes from the speaker leaning in and out. The default zoom levels are therefore a common editing choice, not a measurement."
+ },
+ "params": {
+  "cuts": {
+   "type": "json",
+   "default": [
+    {
+     "at": 0,
+     "scale": 1.15,
+     "cx": 0.5,
+     "cy": 0.45
+    },
+    {
+     "at": 1.1667,
+     "scale": 1.0,
+     "cx": 0.5,
+     "cy": 0.5
+    },
+    {
+     "at": 2.3333,
+     "scale": 1.15,
+     "cx": 0.5,
+     "cy": 0.45
+    }
+   ],
+   "label": "List of cuts: at = seconds from the effect start, scale = zoom (1 = the clip's own frame, 1.15 = 15% tighter, max 4), cx/cy = the point of the clip (fractions of width/height) that sits at the frame centre. A cut at 0 sets the opening framing; before the first cut the clip is at scale 1. cx/cy are clamped so the clip's edges never show."
+  },
+  "length": {
+   "type": "number",
+   "default": 2.4,
+   "min": 0.1,
+   "max": 600,
+   "unit": "s",
+   "label": "How long the effect runs (the last framing holds until the end, then the clip underneath shows unscaled)"
+  },
+  "ease_s": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 2,
+   "unit": "s",
+   "label": "0 = hard cut (framing switches on the exact frame). Above 0 = an eased zoom of this length starting at each cut time"
+  },
+  "ease": {
+   "type": "string",
+   "default": "power2.inOut",
+   "label": "GSAP ease for the eased zoom (only used when ease_s > 0)"
+  },
+  "settle": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 0.2,
+   "label": "Hard cuts only: overshoot on the cut frame (0.04 = lands 4% tighter, then settles to the cut's scale). 0 = none"
+  },
+  "settle_s": {
+   "type": "number",
+   "default": 0.2,
+   "min": 0.0333,
+   "max": 2,
+   "unit": "s",
+   "label": "How long the settle takes (power2.out)"
+  }
+ },
+ "brand_slots": [],
+ "layers": [
+  "re-framed copy of the clip (scale and shift per cut)"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 17,
+  "metrics": 17,
+  "failed": []
+ },
+ "variants": [],
+ "draft_note": "Known issue: the zoom in the reference may be the speaker leaning in, not a real camera zoom, so the timing is a best guess."
+}

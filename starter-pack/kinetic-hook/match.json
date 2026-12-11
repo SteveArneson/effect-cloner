@@ -1,0 +1,349 @@
+{
+ "effect": "kinetic-hook",
+ "pass": true,
+ "round": 1,
+ "orig_frames": [
+  6,
+  32
+ ],
+ "timing": {
+  "fit": "line 1 letters expo.out from +0.095 H, 6.5 f, start f7.0 + 0.6 f per letter | line 2 cuts in f14.5, scale 2.14->1 power4.out f13.75->f20.25 (origin 50% 68% of the text box) | line 1 knock +0.0055 H f16-f17 power2.out, back f17-f19 power2.in | push 1->1.03 linear f20.25->f26.25 | exit line 1 up 0.11 H power2.in 2 f from f26.5 + 0.2 f per letter; line 2 down 0.13 H power2.in 2.5 f from f26.25 + 0.3 f per letter"
+ },
+ "summary": {
+  "metrics": 30,
+  "passed": 30,
+  "failed": []
+ },
+ "metrics": [
+  {
+   "name": "line 1 letters: visible height (worst letter)",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0078,
+   "mean": 0.0023,
+   "frames": 27,
+   "note": "per letter, the rows showing inside its column; shows the staggered rise / drop through the line box"
+  },
+  {
+   "name": "line 1 letters: visible centre y (worst letter)",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0035,
+   "mean": 0.0009,
+   "frames": 27,
+   "note": "slivers under 0.006 H count as hidden (-1)"
+  },
+  {
+   "name": "line 2 letters: visible height (worst letter)",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0156,
+   "mean": 0.0013,
+   "frames": 27,
+   "note": "per letter, the rows showing inside its column; shows the staggered rise / drop through the line box"
+  },
+  {
+   "name": "line 2 letters: visible centre y (worst letter)",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.007,
+   "mean": 0.0005,
+   "frames": 27,
+   "note": "slivers under 0.006 H count as hidden (-1)"
+  },
+  {
+   "name": "line 1 left x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 16,
+   "note": ""
+  },
+  {
+   "name": "line 1 right x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0042,
+   "mean": 0.003,
+   "frames": 16,
+   "note": ""
+  },
+  {
+   "name": "line 1 top y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0008,
+   "mean": 0.0001,
+   "frames": 16,
+   "note": "includes the knock down at f17-f18"
+  },
+  {
+   "name": "line 1 baseline y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0008,
+   "mean": 0.0007,
+   "frames": 16,
+   "note": ""
+  },
+  {
+   "name": "line 2 left x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0028,
+   "mean": 0.0009,
+   "frames": 13,
+   "note": "f15 the H runs off the left edge in both"
+  },
+  {
+   "name": "line 2 right x",
+   "unit": "frac W",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0014,
+   "mean": 0.0003,
+   "frames": 10,
+   "note": "f15-f16 the K runs under the reel's own panel at x 0.645, skipped"
+  },
+  {
+   "name": "line 2 top y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0008,
+   "mean": 0.0004,
+   "frames": 13,
+   "note": ""
+  },
+  {
+   "name": "line 2 H baseline y",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0008,
+   "mean": 0.0001,
+   "frames": 13,
+   "note": "bottom of the H column (left of the head)"
+  },
+  {
+   "name": "line 2 scale (H height / settled)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0096,
+   "mean": 0.0015,
+   "frames": 13,
+   "note": "slam-in 1.39 -> 1 (f15-f18) then push-in to 1.03; settled H height orig 0.0805 rebuild 0.0805"
+  },
+  {
+   "name": "line 2 width / settled (push-in)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0025,
+   "mean": 0.0008,
+   "frames": 10,
+   "note": "settled width orig 0.5667 rebuild 0.5653"
+  },
+  {
+   "name": "line 2 size vs line 1 (cap height ratio)",
+   "unit": "ratio",
+   "tol": 0.03,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0132,
+   "mean": 0.0132,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "line 1 cap height (absolute)",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0008,
+   "mean": 0.0008,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "line 1 tilt",
+   "unit": "deg",
+   "tol": 2.0,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.1443,
+   "mean": 0.0223,
+   "frames": 16,
+   "note": "slope through the bottoms of all 7 letters"
+  },
+  {
+   "name": "line 2 tilt",
+   "unit": "deg",
+   "tol": 2.0,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.1944,
+   "mean": 0.159,
+   "frames": 10,
+   "note": "H, first O and K bottoms (the second O is cut by the cap)"
+  },
+  {
+   "name": "line 1 appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "line 1 disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "line 2 appears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "line 2 disappears (frame)",
+   "unit": "frames",
+   "tol": 1,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0,
+   "mean": 0.0,
+   "frames": 1,
+   "note": ""
+  },
+  {
+   "name": "letter coverage / settled (opacity stand-in)",
+   "unit": "opacity",
+   "tol": 0.35,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0348,
+   "mean": 0.0046,
+   "frames": 27,
+   "note": "0 = nothing shown, 1 = both lines fully shown"
+  },
+  {
+   "name": "line 2 hidden by the person (share of its letters)",
+   "unit": "share",
+   "tol": 0.05,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0001,
+   "mean": 0.0,
+   "frames": 13,
+   "note": "(full-letter pixels on the head - visible ones) / all full-letter pixels; full letters from the rebuild rendered with behind=false; head from the f31 matte. Stricter than the 0.35 opacity limit"
+  },
+  {
+   "name": "text shown inside the head (layer order)",
+   "unit": "share",
+   "tol": 0.05,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0226,
+   "mean": 0.0051,
+   "frames": 13,
+   "note": "0 = behind the person, 1 = in front"
+  },
+  {
+   "name": "line 2 second O: visible bottom over the cap",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0008,
+   "mean": 0.0002,
+   "frames": 10,
+   "note": "where the cap cuts the letter off"
+  },
+  {
+   "name": "line 2 K: visible bottom over the cap",
+   "unit": "frac H",
+   "tol": 0.02,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0008,
+   "mean": 0.0005,
+   "frames": 10,
+   "note": "where the cap cuts the letter off"
+  },
+  {
+   "name": "cream letters dE",
+   "unit": "dE",
+   "tol": 6.0,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.2146,
+   "mean": 0.2146,
+   "frames": 1,
+   "note": "orig #eeeade rebuild #ede9dd; f19-f25 median of the eroded mask"
+  },
+  {
+   "name": "green letters (over light background) dE",
+   "unit": "dE",
+   "tol": 6.0,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.8065,
+   "mean": 0.8065,
+   "frames": 1,
+   "note": "orig #193626 rebuild #173423; f19-f25 median of the eroded mask"
+  },
+  {
+   "name": "two-tone: share of letter pixels in green",
+   "unit": "share",
+   "tol": 0.05,
+   "method": "feature",
+   "pass": true,
+   "worst": 0.0097,
+   "mean": 0.0097,
+   "frames": 1,
+   "note": "same background, so the threshold must agree"
+  }
+ ]
+}

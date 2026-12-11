@@ -1,0 +1,566 @@
+{
+ "effect": "video-card",
+ "fps": 30,
+ "frames": {
+  "start": 514,
+  "end": 546,
+  "effect_t0": 513,
+  "refs": [
+   513,
+   514,
+   546,
+   547
+  ]
+ },
+ "trigger": {
+  "kind": "word",
+  "word": "video",
+  "offset_s": 0.11,
+  "second_word": "card",
+  "note": "'video' starts f509.7, dot shows f514, 'card' at f524",
+  "refs": [
+   510,
+   514,
+   524
+  ]
+ },
+ "sound": {
+  "cue": null,
+  "note": "speech only; hits at f504 (1.35), f520 (2.15), f530 (1.26) are syllables",
+  "refs": [
+   504,
+   520,
+   530
+  ]
+ },
+ "keyframes": [
+  {
+   "what": "card mask scale (about the centre)",
+   "f0": 513.75,
+   "f1": 522.25,
+   "v0": 0,
+   "v1": 1,
+   "ease": "expo.out",
+   "rmse": 0.0092,
+   "refs": [
+    514,
+    515,
+    516,
+    517,
+    518,
+    519
+   ]
+  },
+  {
+   "what": "title offset px (rises into its window)",
+   "f0": 516.25,
+   "f1": 522.75,
+   "v0": 36,
+   "v1": 0,
+   "ease": "power2.out",
+   "rmse": 0.15,
+   "refs": [
+    517,
+    518,
+    519,
+    520,
+    521,
+    522
+   ]
+  },
+  {
+   "what": "play button scale",
+   "f0": 518.25,
+   "f1": 525,
+   "v0": 0.5,
+   "v1": 1,
+   "ease": "back.out(1.7)",
+   "refs": [
+    519,
+    520,
+    521,
+    522,
+    525
+   ]
+  },
+  {
+   "what": "play button opacity in",
+   "f0": 518.25,
+   "f1": 521,
+   "v0": 0,
+   "v1": 1,
+   "ease": "power1.out",
+   "refs": [
+    519,
+    520,
+    521
+   ]
+  },
+  {
+   "what": "intro line offset px (rises in)",
+   "f0": 519.5,
+   "f1": 524.75,
+   "v0": 20,
+   "v1": 0,
+   "ease": "power2.out",
+   "rmse": 0.18,
+   "refs": [
+    520,
+    521,
+    522,
+    523,
+    524
+   ]
+  },
+  {
+   "what": "intro line offset px (leaves up)",
+   "f0": 525,
+   "f1": 529.25,
+   "v0": 0,
+   "v1": -20,
+   "ease": "power3.in",
+   "rmse": 0.03,
+   "refs": [
+    527,
+    528,
+    529
+   ]
+  },
+  {
+   "what": "play button press scale",
+   "f0": 529,
+   "f1": 530,
+   "v0": 1,
+   "v1": 0.85,
+   "ease": "none",
+   "refs": [
+    529,
+    530
+   ]
+  },
+  {
+   "what": "play button swell scale and fade (opacity 1 to 0)",
+   "f0": 530,
+   "f1": 533,
+   "v0": 0.85,
+   "v1": 1.31,
+   "ease": "sine.out",
+   "refs": [
+    530,
+    531,
+    532,
+    533
+   ]
+  },
+  {
+   "what": "knob x on track 1 (px, from the track's left end, 18.74 px/frame)",
+   "f0": 530,
+   "f1": 537,
+   "v0": 40.5,
+   "v1": 171.5,
+   "ease": "none",
+   "refs": [
+    530,
+    531,
+    532,
+    533,
+    534,
+    535,
+    536,
+    537
+   ]
+  },
+  {
+   "what": "chapter 1 line offset px (rises in)",
+   "f0": 530,
+   "f1": 533.25,
+   "v0": 20,
+   "v1": 0,
+   "ease": "sine.out",
+   "rmse": 0.28,
+   "refs": [
+    531,
+    532,
+    533
+   ]
+  },
+  {
+   "what": "chapter 1 line offset px (leaves up)",
+   "f0": 533,
+   "f1": 537.25,
+   "v0": 0,
+   "v1": -20,
+   "ease": "power3.in",
+   "refs": [
+    536,
+    537
+   ]
+  },
+  {
+   "what": "knob x on track 2 (px, 15.96 px/frame)",
+   "f0": 538,
+   "f1": 546,
+   "v0": 244,
+   "v1": 369.5,
+   "ease": "none",
+   "refs": [
+    538,
+    539,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546
+   ]
+  },
+  {
+   "what": "chapter 2 line offset px (rises in)",
+   "f0": 538,
+   "f1": 541.25,
+   "v0": 20,
+   "v1": 0,
+   "ease": "sine.out",
+   "rmse": 0.28,
+   "refs": [
+    539,
+    540,
+    541
+   ]
+  },
+  {
+   "what": "card mask scale (exit, square corners)",
+   "f0": 543.5,
+   "f1": 546.7,
+   "v0": 1,
+   "v1": 0,
+   "ease": "expo.in",
+   "rmse": 0.006,
+   "refs": [
+    544,
+    545,
+    546,
+    547
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "order": 1,
+   "what": "clip (plate)",
+   "refs": [
+    513
+   ]
+  },
+  {
+   "order": 2,
+   "what": "card back: green panel and dark picture well, masked",
+   "refs": [
+    525
+   ]
+  },
+  {
+   "order": 3,
+   "what": "the picture (the user's clip or media) in the 16:9 well, masked",
+   "refs": [
+    525,
+    541
+   ]
+  },
+  {
+   "order": 4,
+   "what": "UI: tracks, fill, knob, play button, title and small line in clip windows, masked",
+   "refs": [
+    525,
+    533,
+    541
+   ]
+  },
+  {
+   "order": 5,
+   "what": "reference's own list on the right (not part of the effect)",
+   "refs": [
+    525
+   ]
+  }
+ ],
+ "geometry": {
+  "card": {
+   "cx": 0.3375,
+   "cy": 0.2762,
+   "w": 0.5944,
+   "h_of_w": 0.764,
+   "radius_of_w": 0.0374,
+   "box_px": [
+    29,
+    190,
+    457,
+    517
+   ],
+   "refs": [
+    525,
+    533
+   ]
+  },
+  "well": {
+   "h_of_w": 0.5607,
+   "y_px": [
+    190,
+    430
+   ],
+   "refs": [
+    525,
+    541
+   ]
+  },
+  "tracks": {
+   "rows_px": [
+    415,
+    418
+   ],
+   "track1_x_px": [
+    40,
+    239
+   ],
+   "track2_x_px": [
+    244,
+    447
+   ],
+   "refs": [
+    525,
+    541
+   ]
+  },
+  "knob": {
+   "d_px": 12,
+   "cy_px": 417,
+   "refs": [
+    533,
+    540
+   ]
+  },
+  "play": {
+   "c_px": [
+    243.5,
+    310
+   ],
+   "r_px": 32,
+   "triangle_px": [
+    12,
+    13.5
+   ],
+   "triangle_dx_px": 2,
+   "refs": [
+    522,
+    525
+   ]
+  },
+  "title": {
+   "ink_px": [
+    49,
+    444,
+    180,
+    472
+   ],
+   "window_bottom_px": 481,
+   "refs": [
+    517,
+    525
+   ]
+  },
+  "small_line": {
+   "ink_left_px": 49,
+   "cap_top_px": 489,
+   "window_px": [
+    487,
+    509
+   ],
+   "word_gap_px": 10,
+   "refs": [
+    520,
+    525,
+    528,
+    531,
+    533
+   ]
+  }
+ },
+ "colors": {
+  "panel": {
+   "hex": "#1f3d2b",
+   "refs": [
+    525
+   ]
+  },
+  "title": {
+   "hex": "#ecfff2",
+   "note": "brightest 6% of ink",
+   "refs": [
+    525
+   ]
+  },
+  "kicker": {
+   "hex": "#abb591",
+   "refs": [
+    525
+   ]
+  },
+  "count_text": {
+   "hex": "#93b2a0",
+   "refs": [
+    525
+   ]
+  },
+  "chapter_number": {
+   "hex": "#92a784",
+   "refs": [
+    533
+   ]
+  },
+  "chapter_name": {
+   "hex": "#c4ddca",
+   "refs": [
+    533
+   ]
+  },
+  "play_disc": {
+   "hex": "#f1ebdf",
+   "refs": [
+    525
+   ]
+  },
+  "play_triangle": {
+   "hex": "#232e1d",
+   "refs": [
+    525
+   ]
+  },
+  "knob": {
+   "hex": "#b0b063",
+   "refs": [
+    533
+   ]
+  },
+  "fill": {
+   "hex": "#f0f0e4",
+   "refs": [
+    541
+   ]
+  },
+  "track": {
+   "hex": "#5f5c58",
+   "note": "about 36% white over the black bottom of the picture",
+   "refs": [
+    525,
+    541
+   ]
+  }
+ },
+ "font": {
+  "serif": {
+   "guess": "condensed high-contrast serif",
+   "bundled": "EB Garamond",
+   "size_of_w": 0.0911,
+   "squeeze": 0.825,
+   "refs": [
+    525
+   ]
+  },
+  "body": {
+   "guess": "neutral grotesque",
+   "bundled": "Inter",
+   "weights": {
+    "kicker": 600,
+    "count": 400,
+    "chapter": 500
+   },
+   "refs": [
+    525,
+    533
+   ]
+  },
+  "mono": {
+   "guess": "monospace, slashed zero",
+   "bundled": "JetBrains Mono",
+   "refs": [
+    533,
+    541
+   ]
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-primary",
+   "original": "#1f3d2b",
+   "used_for": "card panel and the play button's triangle (chapter numbers and names mix it in)",
+   "refs": [
+    525,
+    533
+   ]
+  },
+  {
+   "var": "--brand-text-inverse",
+   "original": "#ecfff2",
+   "used_for": "title (chapter names are an 82% mix of it with the panel green)",
+   "refs": [
+    525,
+    533
+   ]
+  },
+  {
+   "var": "--brand-accent",
+   "original": "#b0b063",
+   "used_for": "progress knob, kicker word (its own fallback #b6bf92 without a brand), chapter numbers (mixed with --brand-muted and --brand-primary)",
+   "refs": [
+    525,
+    533
+   ]
+  },
+  {
+   "var": "--brand-muted",
+   "original": "#9dbfab",
+   "used_for": "count text after the kicker",
+   "refs": [
+    525,
+    533
+   ]
+  },
+  {
+   "var": "--brand-surface",
+   "original": "#f1ebdf",
+   "used_for": "play button disc",
+   "refs": [
+    525,
+    533
+   ]
+  },
+  {
+   "var": "--brand-font-serif",
+   "original": "EB Garamond, squeezed (closest bundled match to the condensed serif)",
+   "used_for": "title",
+   "refs": [
+    525,
+    533
+   ]
+  },
+  {
+   "var": "--brand-font-body",
+   "original": "Inter (closest bundled match)",
+   "used_for": "kicker, count text, chapter names",
+   "refs": [
+    525,
+    533
+   ]
+  },
+  {
+   "var": "--brand-font-mono",
+   "original": "JetBrains Mono (closest bundled match)",
+   "used_for": "chapter numbers",
+   "refs": [
+    525,
+    533
+   ]
+  }
+ ]
+}

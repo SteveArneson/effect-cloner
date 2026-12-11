@@ -24,7 +24,7 @@ def main():
     for f in L.effects(lib):
         m = L.load(f)
         items.append({
-            "id": m["id"], "name": m["name"], "what": m.get("what", ""), "status": m["status"],
+            "id": m["id"], "name": m["name"], "what": m.get("what", ""), "status": m["status"], "note": m.get("draft_note", "") if m["status"] == "draft" else "",
             "recipe": m.get("recipe", ""), "tags": m.get("tags", []), "dur": m["duration_s"],
             "needs": m.get("needs", []), "match": m.get("match"),
             "params": {k: v.get("default") for k, v in (m.get("params") or {}).items() if v.get("type") != "json"},

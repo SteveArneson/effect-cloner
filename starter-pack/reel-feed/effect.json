@@ -1,0 +1,185 @@
+{
+ "id": "reel-feed",
+ "name": "Reel feed",
+ "what": "The clip flicks up out of frame into a fast scroll through a phone-style feed of full-screen reel cards, each held for a frame or two with heavy up-down motion blur between them, then whips back to the speaker.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "treatment",
+ "tags": [
+  "treatment",
+  "transition",
+  "scroll",
+  "feed",
+  "reels",
+  "motion-blur",
+  "whip",
+  "montage",
+  "b-roll",
+  "phone-ui",
+  "full-frame"
+ ],
+ "fps": 30,
+ "duration_s": 0.7773,
+ "duration_from_params": "back_at + back_time + 0.0333",
+ "needs": [
+  "video"
+ ],
+ "trigger": {
+  "kind": "word",
+  "offset_s": 0.1,
+  "note": "In the original the speaker says 'reel feed' (word 'reel' starts at 16.04 s, f481) and the clip starts scrolling up at f484.3, 0.10 s after the word start. The first card is fully on screen at f486 and the speaker is back at f507, as 'feed,' ends. Place it at the word start + 0.10 s. No sound effect in the original (only speech near f504)."
+ },
+ "params": {
+  "fill": {
+   "type": "string",
+   "default": "clip",
+   "label": "What the cards show when no media is given: 'clip' = your own clip, each card from a later moment; 'placeholder' = plain drawn cards"
+  },
+  "media": {
+   "type": "list",
+   "default": [],
+   "label": "Your own videos or images for the cards, in scroll order (up to 8; a shorter list repeats). Local paths are copied into the project"
+  },
+  "clip_step": {
+   "type": "number",
+   "default": 1.0,
+   "min": 0,
+   "max": 10,
+   "unit": "s",
+   "label": "Clip mode: card n plays your clip n x this many seconds later than the effect start"
+  },
+  "starts": {
+   "type": "list",
+   "default": [
+    0,
+    0.0972,
+    0.1964,
+    0.295,
+    0.3613,
+    0.4613,
+    0.528,
+    0.5948
+   ],
+   "unit": "s",
+   "label": "When each card-to-card scroll starts, from the effect start (one per card, up to 8). The first one scrolls your clip away. Move back_at too if you change the count"
+  },
+  "scroll_time": {
+   "type": "number",
+   "default": 0.0533,
+   "min": 0.0333,
+   "max": 0.5,
+   "unit": "s",
+   "label": "How long each card-to-card scroll takes (straight line, no ease)"
+  },
+  "back_at": {
+   "type": "number",
+   "default": 0.6767,
+   "min": 0.05,
+   "max": 10,
+   "unit": "s",
+   "label": "When the last card scrolls away and your clip comes back up from below, from the effect start"
+  },
+  "back_time": {
+   "type": "number",
+   "default": 0.0673,
+   "min": 0.0333,
+   "max": 1,
+   "unit": "s",
+   "label": "How long the whip back to your clip takes"
+  },
+  "back_ease": {
+   "type": "string",
+   "default": "circ.out",
+   "label": "Ease of the whip back (GSAP name)"
+  },
+  "blur": {
+   "type": "number",
+   "default": 0.0613,
+   "min": 0,
+   "max": 0.3,
+   "label": "Motion blur strength: up-down blur radius (Gaussian sigma) as a share of the distance moved in 1/30 s. 0.0613 = the original (about 0.038 of the frame height mid-scroll); 0 = no blur"
+  },
+  "chrome": {
+   "type": "bool",
+   "default": true,
+   "label": "Draw generic reel chrome on every card (back arrow, search, icon column with counts, avatar, handle, follow button)"
+  },
+  "handle": {
+   "type": "string",
+   "default": "@yourhandle",
+   "label": "Handle shown on every card"
+  },
+  "counts": {
+   "type": "list",
+   "default": [
+    "12.4K",
+    "1,024",
+    "318",
+    "2,051",
+    "1,507"
+   ],
+   "label": "Numbers under the heart, bubble, loop, send and save icons (empty string hides one)"
+  },
+  "follow_label": {
+   "type": "string",
+   "default": "Follow",
+   "label": "Text in the outlined button after the handle (empty hides it)"
+  },
+  "scrim": {
+   "type": "number",
+   "default": 0.3,
+   "min": 0,
+   "max": 0.8,
+   "label": "Dark fade behind the chrome at the bottom (and lighter at the top) so white icons read on bright clips"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-text-inverse",
+   "original": "#ffffff (white icons and text of the app chrome)",
+   "used_for": "chrome icons, counts, handle, follow button"
+  },
+  {
+   "var": "--brand-font-body",
+   "original": "system UI sans (Inter is the closest bundled font)",
+   "used_for": "counts, handle, follow button"
+  },
+  {
+   "var": "--brand-primary",
+   "original": "none (the original shows third-party avatars)",
+   "used_for": "avatar circle and placeholder card 1"
+  },
+  {
+   "var": "--brand-accent",
+   "original": "none (the original cards show third-party reels)",
+   "used_for": "placeholder card 2"
+  },
+  {
+   "var": "--brand-secondary",
+   "original": "none",
+   "used_for": "placeholder card 3"
+  },
+  {
+   "var": "--brand-muted",
+   "original": "none",
+   "used_for": "placeholder card 4"
+  }
+ ],
+ "layers": [
+  "the clip (plate)",
+  "a copy of the clip that scrolls up and out at the start and back in from below at the end, motion-blurred",
+  "up to 8 full-frame feed cards stacked below each other (your clip at later moments, your own media, or drawn placeholders), all scrolling up together with vertical motion blur",
+  "generic reel chrome on each card (back arrow, search, heart/bubble/loop/send/save column with counts, avatar, handle, follow button), scrolling and blurring with its card"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 18,
+  "metrics": 18,
+  "failed": []
+ },
+ "variants": []
+}

@@ -1,0 +1,42 @@
+{
+ "effect": "kinetic-hook",
+ "fps": 30,
+ "frames": {"start": 8, "end": 29, "refs": [7, 8, 29, 30]},
+ "trigger": {"kind": "word", "word": "Kinetic", "offset_s": 0.21, "second_word": "hook", "second_word_lead_s": -0.2, "refs": [7, 8, 15, 21]},
+ "sound": {"cue": null, "note": "speech only, no separate sound effect", "refs": [5, 12, 22]},
+ "keyframes": [
+  {"what": "line 1 letter y offset", "f0": 7.0, "f1": 17.1, "v0": 0.095, "v1": 0, "ease": "expo.out", "duration_f": 6.5, "stagger_f": 0.6, "rmse": 0.0011, "refs": [8, 9, 10, 11, 12, 13]},
+  {"what": "line 2 visible", "f0": 14.5, "note": "hard cut in", "refs": [14, 15]},
+  {"what": "line 2 scale", "f0": 13.75, "f1": 20.25, "v0": 2.14, "v1": 1.0, "ease": "power4.out", "rmse": 0.0019, "refs": [15, 16, 17, 18]},
+  {"what": "line 1 knock y", "f0": 16, "f1": 17, "v0": 0, "v1": 0.0055, "ease": "power2.out", "refs": [16, 17, 18]},
+  {"what": "line 1 knock y", "f0": 17, "f1": 19, "v0": 0.0055, "v1": 0, "ease": "power2.in", "refs": [17, 18, 19]},
+  {"what": "line 2 scale (push)", "f0": 20.25, "f1": 26.25, "v0": 1.0, "v1": 1.03, "ease": "none", "rmse": 0.0002, "refs": [20, 22, 24, 26]},
+  {"what": "line 2 letter y offset (exit, down)", "f0": 26.25, "f1": 29.65, "v0": 0, "v1": 0.13, "ease": "power2.in", "duration_f": 2.5, "stagger_f": 0.3, "rmse": 0.0014, "refs": [27, 28, 29]},
+  {"what": "line 1 letter y offset (exit, up)", "f0": 26.5, "f1": 29.7, "v0": 0, "v1": -0.11, "ease": "power2.in", "duration_f": 2.0, "stagger_f": 0.2, "rmse": 0.0021, "refs": [27, 28, 29, 30]}
+ ],
+ "layers": [
+  {"order": 1, "what": "the clip", "refs": [20]},
+  {"order": 2, "what": "both lines, each cut to its line box (line 1 y 0.166 to 0.261, line 2 open above, bottom y 0.371)", "refs": [9, 28, 29]},
+  {"order": 3, "what": "the person cutout, over line 2 (about 6.8% of line 2 hidden)", "refs": [15, 20, 27]},
+  {"order": 4, "what": "reference's checklist panel over the text (not part of the effect)", "refs": [15, 16]}
+ ],
+ "geometry": {
+  "line1": {"x0": 0.050, "x1": 0.618, "cap_top": 0.185, "baseline": 0.244, "cap_h": 0.059, "refs": [20]},
+  "line2": {"x0": 0.057, "x1": 0.618, "cap_top": 0.280, "baseline": 0.359, "cap_h": 0.080, "refs": [20]},
+  "line2_scale_origin": {"x": 0.3375, "y": 0.344, "refs": [15, 17, 26]},
+  "line1_box": {"top": 0.166, "bottom": 0.261, "refs": [9, 28]},
+  "line2_box": {"bottom": 0.371, "refs": [28]},
+  "rotation": {"deg": 0, "refs": [12, 20, 27]}
+ },
+ "colors": {
+  "cream": {"hex": "#efebdf", "refs": [19, 25]},
+  "green": {"hex": "#193626", "refs": [19, 25]},
+  "two_tone_threshold": {"luma_between": [46, 113], "default": 0.33, "confidence": "inferred", "refs": [20, 26, 31]}
+ },
+ "font": {"guess": "Inter", "weight": 900, "tracking_em": -0.023, "confidence": "inferred", "refs": [20]},
+ "brand_slots": [
+  {"var": "--brand-surface", "role": "letters over dark background", "refs": [20]},
+  {"var": "--brand-primary", "role": "letters over light background", "refs": [20]},
+  {"var": "--brand-font-heading", "role": "both lines", "refs": [20]}
+ ]
+}

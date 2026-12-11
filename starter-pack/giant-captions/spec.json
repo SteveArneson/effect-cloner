@@ -1,0 +1,45 @@
+{
+ "effect": "giant-captions",
+ "fps": 30,
+ "frames": {"start": 67, "end": 94, "refs": [66, 67, 94, 95]},
+ "trigger": {"kind": "word", "word": "giant", "offset_s": 0.233, "second_word": "captions", "second_offset_s": 0.267, "refs": [60, 67, 74, 82]},
+ "sound": {"cue": null, "note": "speech only; hits at f67 (2.9) and f76 (4.0) are syllables, f76 does not line up with line 2", "refs": [67, 76, 82]},
+ "keyframes": [
+  {"what": "line 1 centre x, centre y, size", "f0": 67.0, "f1": 75.75, "v0": [0.398, 0.420, 0.665], "v1": [0.325, 0.1785, 1.0], "ease": "expo.out", "rmse": 0.002, "refs": [67, 68, 69, 70, 71, 72]},
+  {"what": "line 2 cut in (plate 1.5x, words 1.5x wide 1.25x tall)", "f0": 81.75, "refs": [81, 82]},
+  {"what": "line 2 plate scale and word squash", "f0": 82.0, "f1": 86.0, "v0": [1.5, 1.25], "v1": [1.0, 1.0], "ease": "power2.out", "refs": [82, 83, 84, 85, 86]},
+  {"what": "both lines y knock", "f0": 84.0, "f1": 87.0, "v0": 0, "peak": 0.0065, "v1": 0, "ease": "none then power1.out", "refs": [84, 85, 86, 87]},
+  {"what": "both lines push-in scale", "f0": 86.0, "f1": 95.0, "v0": 1.0, "v1": 1.03, "ease": "none", "refs": [86, 88, 93]},
+  {"what": "line 2 wipe from right", "f0": 92.44, "f1": 94.39, "ease": "power1.in", "refs": [92, 93, 94]},
+  {"what": "line 1 wipe from right", "f0": 93.38, "f1": 94.98, "ease": "power1.in", "refs": [93, 94, 95]}
+ ],
+ "layers": [
+  {"order": 1, "what": "line 1: cream heavy sans on dark green plate", "refs": [76]},
+  {"order": 2, "what": "line 2: gold italic serif on dark green plate, over line 1's plate", "refs": [82, 83]}
+ ],
+ "geometry": {
+  "line1_plate": {"x0": 0.045, "x1": 0.603, "y0": 0.1375, "y1": 0.2225, "refs": [76]},
+  "line1_text": {"x0": 0.081, "x1": 0.569, "y0": 0.146, "y1": 0.214, "refs": [76]},
+  "line2_plate": {"x0": 0.086, "x1": 0.631, "y0": 0.218, "y1": 0.305, "refs": [88]},
+  "line2_text": {"x0": 0.122, "x1": 0.576, "y0": 0.227, "y1": 0.296, "refs": [88]},
+  "line2_scale_origin": {"x": "plate right edge (0.631)", "y": "plate middle (0.2615)", "refs": [82, 83, 84]},
+  "push_origin": {"x": 0.34, "y": 0.22, "refs": [87, 93]},
+  "rotation_deg": {"value": 0, "refs": [67, 76, 93]}
+ },
+ "colors": {
+  "plate": {"hex": "#183626", "refs": [86, 91]},
+  "line1_text": {"hex": "#eeece0", "refs": [86, 91]},
+  "line2_text": {"hex": "#bbae72", "refs": [86, 91]}
+ },
+ "font": {
+  "line1": {"guess": "Inter", "weight": 900, "tracking_em": -0.036, "confidence": "inferred", "refs": [76]},
+  "line2": {"guess": "Playfair Display", "style": "italic", "weight": 400, "tracking_em": -0.05, "confidence": "inferred", "refs": [88]}
+ },
+ "brand_slots": [
+  {"var": "--brand-primary", "role": "both plates", "refs": [76, 88]},
+  {"var": "--brand-surface", "role": "line 1 text", "refs": [76]},
+  {"var": "--brand-accent", "role": "line 2 text", "refs": [88]},
+  {"var": "--brand-font-heading", "role": "line 1 font", "refs": [76]},
+  {"var": "--brand-font-serif", "role": "line 2 font", "refs": [88]}
+ ]
+}

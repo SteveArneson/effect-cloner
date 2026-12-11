@@ -1,0 +1,52 @@
+{
+ "effect": "jiggle-delete",
+ "fps": 30,
+ "frames": {"start": 269, "end": 297, "t0": 268.5, "refs": [268, 269, 297, 298]},
+ "trigger": {"kind": "word", "word": "delete", "offset_s": -0.08, "note": "panel starts f268.5 (8.95 s), word 'delete' starts 9.03 s (f271) in 'jiggle delete'", "refs": [269, 271]},
+ "sound": {"cue": null, "note": "speech only; audio hit at f271 (3.98) is the start of 'delete'", "refs": [271]},
+ "keyframes": [
+  {"what": "panel opacity", "f0": 268.5, "f1": 273.5, "v0": 0, "v1": 1, "ease": "power4.out", "rmse": 0.008, "values": {"269": 0.42, "270": 0.83, "271": 0.95, "272": 0.99}, "refs": [268, 269, 270, 271, 272]},
+  {"what": "panel scale and y offset (same progress)", "f0": 268.5, "f1": 273.5, "v0": {"scale": 0.958, "y_frac_h": 0.0113}, "v1": {"scale": 1, "y_frac_h": 0}, "ease": "power4.out", "values": {"269": [0.976, 8.5], "270": [0.991, 2.5], "271": [0.998, 1.0]}, "refs": [269, 270, 271]},
+  {"what": "app pop-in (icon + name): scale 0.6 -> 1, opacity 0 -> 1", "f0": 269, "duration_f": 2, "stagger_f": [0, 1, 1, 2], "ease": "power1.out", "inferred": true, "values": {"icon1_f270": 0.55, "icon2_f271": 0.56, "icon3_f271": 0.55, "icon4_f272": 0.59, "size_mid": 0.88}, "refs": [270, 271, 272, 273]},
+  {"what": "header + count opacity", "f0": 271.2, "f1": 272.8, "v0": 0, "v1": 1, "ease": "power1.out", "values": {"271": 0, "272": 0.7, "273": 1}, "refs": [271, 272, 273]},
+  {"what": "badge pop scale", "f0": 271.9, "duration_f": 4.75, "stagger_f": [0, 1, 1, 2], "v0": 0, "v1": 1, "ease": "back.out(2.1)", "max_err": 0.01, "values": {"273": 0.84, "274": 1.11, "275": 1.13, "276": 1.04, "277": 1.01}, "refs": [273, 274, 275, 276, 277]},
+  {"what": "jiggle rotation (deg) = A sin(2 pi ((f - 268.5)/4 + phase))", "period_f": 4.0, "amplitude_deg": [2.56, 2.18, 2.83, 2.58], "phase_cycles": [0.65, 0.878, 0.395, 0.633], "rmse_deg": [0.26, 0.37, 0.26, 0.30], "used": {"amplitude_deg": 2.5}, "ramp_in": "linear over 1.5 f, from badge start - 1 f", "refs": [273, 274, 275, 276, 277, 280, 284, 288, 289]},
+  {"what": "press: badge grows and turns pink", "f0": 287.92, "per_icon_f": 1, "pink_at": 288.5, "v1": 1.27, "values": {"288": 1.03, "289": 1.27, "290": 1.2}, "ease": "back.out(1.7)", "inferred": true, "refs": [288, 289, 290, 291, 292]},
+  {"what": "delete: icon scale 1 -> 0, name opacity 1 -> 0", "f0": 288.0, "f1": 291.75, "per_icon_f": 1, "ease": "power4.in", "rmse": 0.0015, "values": {"290+i": 0.955, "291+i": 0.67, "292+i": 0}, "refs": [290, 291, 292, 293, 294, 295]},
+  {"what": "count drops by one", "frames": [291, 292, 293, 294], "refs": [291, 292, 293, 294]},
+  {"what": "panel out: opacity 1 -> 0, scale -> 0.958, y +14 px", "f0": 296.8, "f1": 297.95, "ease": "none", "inferred": true, "values": {"297": {"opacity": 0.83, "scale": 0.995, "y_px": 2.5}, "298": {"opacity": 0}}, "refs": [296, 297, 298]}
+ ],
+ "layers": [
+  {"what": "panel", "note": "light rounded rectangle, faint light inner edge, soft shadow", "refs": [272, 280]},
+  {"what": "header EDIT MODE (top left) and count 'N apps' (top right)", "refs": [272, 280, 291]},
+  {"what": "apps: rounded icon tile with soft shadow, minus badge on its top-left corner, name under it", "refs": [273, 280]}
+ ],
+ "geometry": {
+  "panel": {"x0": 0.0549, "x1": 0.8507, "y0": 0.6066, "y1": 0.7574, "radius_w": 0.033, "refs": [272, 280]},
+  "panel_width": {"formula": "2 * 0.1215 W + (apps - 1) * spacing", "refs": [280]},
+  "icons": {"size_w": 0.1389, "radius_pct": 23, "centres_x_px": [127, 260, 393, 526], "spacing_w": 0.1847, "centre_y_px": 872, "refs": [272, 280]},
+  "badge": {"diameter_w": 0.034, "offset_px": [-45, -45], "rotates_with_icon": true, "refs": [277, 279, 281, 287]},
+  "header": {"x_px": [66, 149], "cap_top_px": 794, "cap_h_px": 10, "refs": [280]},
+  "count": {"right_px": 585, "refs": [280]},
+  "labels": {"cap_top_px": 934, "cap_h_px": 12.5, "refs": [280]},
+  "gap_closing": {"value": false, "note": "remaining icons keep their slots after a delete", "refs": [292, 293, 294]}
+ },
+ "colors": {
+  "panel": {"hex": "#efebdf", "refs": [280]},
+  "header_ink_measured": {"hex": "#9f7c79", "drawn": "#b2847f", "refs": [280]},
+  "count_ink_measured": {"hex": "#787468", "refs": [280]},
+  "label_ink": {"hex": "#292519", "refs": [280]},
+  "badge_dark": {"hex": "#141210", "refs": [276, 280, 284]},
+  "badge_pink": {"hex": "#bd5a6f", "refs": [289, 290, 291]}
+ },
+ "font": {"header": "monospace, uppercase, letter-spaced (JetBrains Mono 500 used)", "labels": "semibold sans (Inter 600 used)", "inferred": true, "refs": [280]},
+ "brand_slots": [
+  {"var": "--brand-surface", "original": "#efebdf", "refs": [280]},
+  {"var": "--brand-accent", "original": "#b2847f (measures #9f7c79)", "refs": [280]},
+  {"var": "--brand-muted", "original": "#7d796d (measures #787468)", "refs": [280]},
+  {"var": "--brand-text", "original": "#26231a", "refs": [280]},
+  {"var": "--brand-alert", "original": "#bd5a6f", "refs": [289]},
+  {"var": "--brand-font-mono", "original": "monospace", "refs": [280]},
+  {"var": "--brand-font-body", "original": "semibold sans", "refs": [280]}
+ ]
+}

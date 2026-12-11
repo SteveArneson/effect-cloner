@@ -1,0 +1,237 @@
+{
+ "id": "gravity-drop",
+ "name": "Gravity drop",
+ "what": "A small italic word slides up, then big serif letters drop in one by one behind the person's head with a squash and bounce, thump on the spoken word, and fall away behind the person.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "cutout",
+ "tags": [
+  "cutout",
+  "behind-person",
+  "kinetic-type",
+  "title",
+  "text",
+  "drop",
+  "bounce",
+  "squash",
+  "per-letter",
+  "color-swap"
+ ],
+ "fps": 30,
+ "duration_s": 0.98,
+ "duration_from_params": "exit_at + 0.2",
+ "needs": [
+  "matte",
+  "video"
+ ],
+ "trigger": {
+  "kind": "word",
+  "offset_s": -0.067,
+  "note": "In the original the small word starts sliding up at f34, 0.07 s before the whisper start of 'gravity' (f37), and the first big letter lands on f37. The word thump peaks one frame before the spoken 'drop' (f49). Place the effect at the first word's start minus 0.07 s; set thump_at to the second word's start minus the placement time minus 0.03 s."
+ },
+ "params": {
+  "word": {
+   "type": "string",
+   "default": "DROP",
+   "label": "Big word (each letter drops in on its own)"
+  },
+  "kicker": {
+   "type": "string",
+   "default": "gravity",
+   "label": "Small italic word above it"
+  },
+  "center_x": {
+   "type": "number",
+   "default": 0.335,
+   "min": 0.05,
+   "max": 0.95,
+   "label": "Centre of both words (fraction of frame width)"
+  },
+  "baseline_y": {
+   "type": "number",
+   "default": 0.3655,
+   "min": 0.1,
+   "max": 0.95,
+   "label": "Where the big letters stand (baseline, fraction of frame height)"
+  },
+  "size": {
+   "type": "number",
+   "default": 0.16,
+   "min": 0.04,
+   "max": 0.4,
+   "label": "Big letter font size (fraction of frame height)"
+  },
+  "squeeze": {
+   "type": "number",
+   "default": 0.742,
+   "min": 0.4,
+   "max": 1.5,
+   "label": "Horizontal scale of the big word (1 = the font's own width)"
+  },
+  "tracking": {
+   "type": "number",
+   "default": 0.0,
+   "min": -0.2,
+   "max": 0.5,
+   "label": "Extra space between big letters (em)"
+  },
+  "kicker_size": {
+   "type": "number",
+   "default": 0.0433,
+   "min": 0.015,
+   "max": 0.15,
+   "label": "Small word font size (fraction of frame height)"
+  },
+  "kicker_y": {
+   "type": "number",
+   "default": 0.226,
+   "min": 0.03,
+   "max": 0.95,
+   "label": "Small word baseline (fraction of frame height)"
+  },
+  "kicker_clip": {
+   "type": "number",
+   "default": 0.015,
+   "min": 0,
+   "max": 0.1,
+   "label": "How far below its baseline the small word's slide line sits (fraction of frame height)"
+  },
+  "kicker_drop": {
+   "type": "number",
+   "default": 0.06,
+   "min": 0.01,
+   "max": 0.2,
+   "label": "How far the small word slides in and out (fraction of frame height)"
+  },
+  "kicker_in": {
+   "type": "number",
+   "default": 0.0,
+   "min": 0,
+   "max": 5,
+   "unit": "s",
+   "label": "When the small word starts sliding up, after the effect starts"
+  },
+  "first_land": {
+   "type": "number",
+   "default": 0.1,
+   "min": 0.08,
+   "max": 5,
+   "unit": "s",
+   "label": "When the first big letter lands, after the effect starts"
+  },
+  "stagger": {
+   "type": "number",
+   "default": 0.0667,
+   "min": 0,
+   "max": 1,
+   "unit": "s",
+   "label": "Time between letter landings"
+  },
+  "drop_height": {
+   "type": "number",
+   "default": 0.42,
+   "min": 0.1,
+   "max": 1.2,
+   "label": "How far above its spot each letter falls from (fraction of frame height)"
+  },
+  "squash": {
+   "type": "number",
+   "default": 0.81,
+   "min": 0.4,
+   "max": 1,
+   "label": "Letter height on the landing frame (1 = no squash)"
+  },
+  "stretch": {
+   "type": "number",
+   "default": 0.04,
+   "min": 0,
+   "max": 0.3,
+   "label": "Extra letter height on the rebound"
+  },
+  "thump_at": {
+   "type": "number",
+   "default": 0.4667,
+   "min": 0,
+   "max": 10,
+   "unit": "s",
+   "label": "When the whole word dips (bottom of the dip), after the effect starts"
+  },
+  "thump": {
+   "type": "number",
+   "default": 0.0125,
+   "min": 0,
+   "max": 0.1,
+   "label": "How far the word's baseline dips on the thump (fraction of frame height, 0 = off); it squashes a little too"
+  },
+  "exit_at": {
+   "type": "number",
+   "default": 0.78,
+   "min": 0.3,
+   "max": 20,
+   "unit": "s",
+   "label": "When the first letter starts falling away, after the effect starts"
+  },
+  "exit_order": {
+   "type": "string",
+   "default": "1,0,1,2",
+   "label": "Frame delay before each letter falls away (comma list, repeats for longer words)"
+  },
+  "exit_frames": {
+   "type": "number",
+   "default": 3.7,
+   "min": 1,
+   "max": 20,
+   "label": "Frames for a letter to fall one frame height on exit"
+  },
+  "swap_luma": {
+   "type": "number",
+   "default": 0.45,
+   "min": 0,
+   "max": 1,
+   "label": "Background brightness where letters switch from light to dark (1 = always light)"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-surface",
+   "original": "#f0ece0",
+   "used_for": "big letters over dark background"
+  },
+  {
+   "var": "--brand-primary",
+   "original": "#1a3423",
+   "used_for": "big letters over light background (the swap colour)"
+  },
+  {
+   "var": "--brand-accent",
+   "original": "#b6a96f",
+   "used_for": "small italic word"
+  },
+  {
+   "var": "--brand-font-display",
+   "original": "Playfair Display, squeezed to 0.74 width (closest bundled match to the original condensed high-contrast serif)",
+   "used_for": "big letters"
+  },
+  {
+   "var": "--brand-font-serif",
+   "original": "Playfair Display Italic (closest bundled match to the original italic serif)",
+   "used_for": "small word"
+  }
+ ],
+ "layers": [
+  "small italic word (behind the person)",
+  "big letters: a copy of the clip cut to the letter shapes and recoloured light or dark by the brightness under each pixel (behind the person)",
+  "the person cutout on top"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 36,
+  "metrics": 36,
+  "failed": []
+ },
+ "variants": []
+}

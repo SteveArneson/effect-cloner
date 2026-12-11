@@ -1,0 +1,41 @@
+<style>
+  #{{UID}}-v { transform-origin: 50% 50%; will-change: transform; }
+</style>
+<video id="{{UID}}-v" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}"
+  data-track-index="{{TRACK0}}" muted playsinline></video>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // A copy of the clip is re-framed at each cut. Each cut: {at: seconds from the effect start, scale: zoom
+  // (1 = the clip's own frame, 1.2 = 20% tighter), cx, cy: the point of the clip (fractions) that sits at the
+  // frame centre}. With ease_s = 0 the framing switches on the exact frame (a hard punch-in).
+  var W = U.W, H = U.H, fps = U.fps, v = U.$('v');
+  var cuts = (P.cuts || []).slice().sort(function (a, b) { return a.at - b.at; });
+  function state(c) {
+    var s = Math.max(1, Math.min(4, +c.scale || 1));
+    var lo = 0.5 / s, hi = 1 - 0.5 / s;                       // keep the clip's edges outside the frame
+    var cx = Math.max(lo, Math.min(hi, c.cx == null ? 0.5 : +c.cx));
+    var cy = Math.max(lo, Math.min(hi, c.cy == null ? 0.5 : +c.cy));
+    return { scale: s, x: s * (0.5 - cx) * W, y: s * (0.5 - cy) * H };
+  }
+  var cur = { scale: 1, x: 0, y: 0 };
+  if (cuts.length && cuts[0].at <= 1e-6) { cur = state(cuts[0]); cuts = cuts.slice(1); }
+  tl.set(v, cur, 0);
+  var settle = Math.max(0, +P.settle || 0), settleS = Math.max(U.f(1), +P.settle_s || 0);
+  var easeS = Math.max(0, +P.ease_s || 0);
+  // fromTo with explicit start values everywhere, so any seek order renders the same frame
+  cuts.forEach(function (c) {
+    var n = Math.round(c.at * fps);                            // the frame the new framing first shows on
+    var t = n / fps, st = state(c);
+    if (easeS < 0.5 / fps) {
+      var first = settle > 0 ? { scale: st.scale * (1 + settle), x: st.x * (1 + settle), y: st.y * (1 + settle) } : st;
+      tl.set(v, first, Math.max(0, t - U.f(0.5)));
+      if (settle > 0) tl.fromTo(v, first, { scale: st.scale, x: st.x, y: st.y, duration: settleS, ease: 'power2.out',
+                                            immediateRender: false }, t);
+    } else {
+      tl.fromTo(v, { scale: cur.scale, x: cur.x, y: cur.y },
+        { scale: st.scale, x: st.x, y: st.y, duration: easeS, ease: P.ease || 'power2.inOut', immediateRender: false }, t);
+    }
+    cur = st;
+  });
+});
+</script>

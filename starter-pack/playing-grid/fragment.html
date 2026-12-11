@@ -1,0 +1,117 @@
+<style>
+  /* six cards: a video copy each (clip mode or a video in `media`), or a drawn card (placeholder mode or an image) */
+  #root > video.{{UID}}-tile, [data-fx="{{UID}}"] .card {
+    position: absolute; inset: auto; left: 0; top: 0; width: 10px; height: 10px; box-sizing: border-box;
+    object-fit: cover; object-position: 50% 40%;
+    border: calc({{W}}px * 0.005) solid var(--brand-surface, #f3f3ec);
+    padding: calc({{W}}px * 0.0015); background: #121212;
+    border-radius: calc({{W}}px * 0.0125);
+    transform-origin: 50% 50%; overflow: hidden; }
+  #{{UID}}-shadows { position: absolute; inset: 0; pointer-events: none; }
+  [data-fx="{{UID}}"] .sh { position: absolute; left: 0; top: 0; width: 10px; height: 10px; transform-origin: 50% 50%;
+    border-radius: calc({{W}}px * 0.0125);
+    box-shadow: 0 0 0 calc({{W}}px * 0.0015) rgba(0, 0, 0, 0.55), 0 calc({{W}}px * 0.006) calc({{W}}px * 0.012) rgba(0, 0, 0, 0.45); }
+  #{{UID}}-cards { position: absolute; inset: 0; pointer-events: none; }
+  [data-fx="{{UID}}"] .card { display: none; }
+  [data-fx="{{UID}}"] .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* placeholder art: a soft two-tone gradient, a round play badge and two caption bars */
+  [data-fx="{{UID}}"] .ph { position: absolute; inset: 0; }
+  [data-fx="{{UID}}"] .ph .badge { position: absolute; left: 50%; top: 42%; width: 34%; aspect-ratio: 1; border-radius: 50%;
+    transform: translate(-50%, -50%); background: rgba(255, 255, 255, 0.82); }
+  [data-fx="{{UID}}"] .ph .badge::after { content: ""; position: absolute; left: 40%; top: 30%; width: 0; height: 0;
+    border-top: calc({{W}}px * 0.017) solid transparent; border-bottom: calc({{W}}px * 0.017) solid transparent;
+    border-left: calc({{W}}px * 0.026) solid rgba(30, 34, 32, 0.78); }
+  [data-fx="{{UID}}"] .ph .bar { position: absolute; left: 12%; height: 5%; border-radius: calc({{W}}px * 0.006);
+    background: rgba(255, 255, 255, 0.72); }
+  [data-fx="{{UID}}"] .ph .b1 { top: 74%; width: 70%; }
+  [data-fx="{{UID}}"] .ph .b2 { top: 83%; width: 46%; background: rgba(255, 255, 255, 0.5); }
+  [data-fx="{{UID}}"] .p0 { background: linear-gradient(160deg, var(--brand-primary, #3d5a50), color-mix(in srgb, var(--brand-primary, #3d5a50) 55%, #000)); }
+  [data-fx="{{UID}}"] .p1 { background: linear-gradient(160deg, var(--brand-muted, #9a9388), color-mix(in srgb, var(--brand-muted, #9a9388) 55%, #000)); }
+  [data-fx="{{UID}}"] .p2 { background: linear-gradient(160deg, var(--brand-secondary, #5a6b7d), color-mix(in srgb, var(--brand-secondary, #5a6b7d) 55%, #000)); }
+  [data-fx="{{UID}}"] .p3 { background: linear-gradient(160deg, var(--brand-accent, #b07a5a), color-mix(in srgb, var(--brand-accent, #b07a5a) 55%, #000)); }
+  [data-fx="{{UID}}"] .p4 { background: linear-gradient(160deg, #6f7d62, #34402c); }
+  [data-fx="{{UID}}"] .p5 { background: linear-gradient(160deg, #4b4f58, #1f2127); }
+</style>
+<!-- soft shadows under the cards (the renderer does not draw box-shadow on a video), one per slot -->
+<div id="{{UID}}-shadows" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}">
+  <div class="sh" id="{{UID}}-s0"></div><div class="sh" id="{{UID}}-s1"></div><div class="sh" id="{{UID}}-s2"></div>
+  <div class="sh" id="{{UID}}-s3"></div><div class="sh" id="{{UID}}-s4"></div><div class="sh" id="{{UID}}-s5"></div>
+</div>
+<!-- tiles by slot, row by row: row 2 (t3..t5) sits on a higher track than row 1, so a lower tile draws over the one above -->
+<video id="{{UID}}-t0" class="{{UID}}-tile" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK1}}" muted playsinline></video>
+<video id="{{UID}}-t1" class="{{UID}}-tile" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK2}}" muted playsinline></video>
+<video id="{{UID}}-t2" class="{{UID}}-tile" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK3}}" muted playsinline></video>
+<video id="{{UID}}-t3" class="{{UID}}-tile" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK4}}" muted playsinline></video>
+<video id="{{UID}}-t4" class="{{UID}}-tile" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK5}}" muted playsinline></video>
+<video id="{{UID}}-t5" class="{{UID}}-tile" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK6}}" muted playsinline></video>
+<div id="{{UID}}-cards" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK7}}">
+  <div class="card" id="{{UID}}-c0"></div><div class="card" id="{{UID}}-c1"></div><div class="card" id="{{UID}}-c2"></div>
+  <div class="card" id="{{UID}}-c3"></div><div class="card" id="{{UID}}-c4"></div><div class="card" id="{{UID}}-c5"></div>
+</div>
+<!-- the person, cut out, on top: every tile passes behind the speaker -->
+<video id="{{UID}}-person" src="{{MATTE}}" data-start="{{AT}}" data-media-start="{{MATTE_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK8}}" muted playsinline></video>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // Measured on the original at 30 fps (spec.md). Effect time 0 = original f443.375 (first tile starts its fall).
+  var W = U.W, H = U.H, fps = U.fps;
+  var E = function (n) { return gsap.parseEase(n); };
+  var seg = function (t, t0, t1, v0, v1, ease) {
+    if (t <= t0) return v0;
+    if (t >= t1) return v1;
+    return v0 + (v1 - v0) * E(ease)((t - t0) / (t1 - t0));
+  };
+  var DUR = P.exit_at + P.exit_time + 0.0667;   // same as effect.json duration_from_params
+  var tw = P.tile_w * W, th = P.tile_h * H;
+  var order = P.order || [0, 5, 2, 3, 4, 1];
+  var media = P.media || [];
+  var isVid = function (s) { return /\.(mp4|mov|m4v|webm)$/i.test(s); };
+  var f = function (n) { return n / fps; };
+  for (var i = 0; i < 6; i++) {
+    var slot = order[i], col = slot % 3, row = Math.floor(slot / 3);
+    var left = P.x * W + col * (tw + P.gap_x * W), top = P.y * H + row * (th + P.gap_y * H);
+    var vid = U.$('t' + slot), card = U.$('c' + slot);
+    var m = media[i] || '';
+    var useVid = m ? isVid(m) : (P.fill !== 'placeholder');
+    var el = useVid ? vid : card;
+    (useVid ? card : vid).style.visibility = 'hidden';
+    if (useVid) {
+      if (m) { vid.setAttribute('src', m); vid.setAttribute('data-media-start', '0'); }
+      else { vid.setAttribute('data-media-start', (parseFloat(vid.getAttribute('data-media-start')) + i * P.clip_step).toFixed(4)); }
+    } else {
+      card.style.display = 'block';
+      card.innerHTML = m ? '<img src="' + m.replace(/"/g, '&quot;') + '">'
+        : '<div class="ph p' + (i % 6) + '"><div class="badge"></div><div class="bar b1"></div><div class="bar b2"></div></div>';
+    }
+    var sh = U.$('s' + slot);
+    gsap.set([el, sh], { left: left, top: top, width: tw, height: th });
+    // path of the tile centre (px, relative to its slot) and its tilt, as functions of effect time
+    var t0 = P.delays[i] || 0, land = t0 + P.drop_time;
+    var r0 = (P.tilt && P.tilt[i] !== undefined) ? P.tilt[i] : 0;
+    var yFrom = P.drop_from * H - (top + th / 2);      // start: centre at drop_from (above the frame)
+    var settle = P.settle * H;
+    var x0 = P.exit_at + (P.exit_delays[i] || 0);
+    var yExit = P.exit_to * H - top;                   // exit: tile top ends at exit_to
+    var yPath = (function (t0, land, yFrom, settle, x0, yExit) {
+      return function (t) {
+        if (t < x0) {
+          if (t < land) return seg(t, t0, land, yFrom, -settle, 'circ.in');
+          return seg(t, land + f(3.5), land + f(6.5), -settle, 0, 'sine.inOut');
+        }
+        return seg(t, x0, x0 + P.exit_time, 0, yExit, 'power2.in');
+      };
+    })(t0, land, yFrom, settle, x0, yExit);
+    var rx = (P.exit_tilt && P.exit_tilt[i] !== undefined) ? P.exit_tilt[i] : 0;
+    var rPath = (function (land, r0, x0, rx) {
+      return function (t) {
+        return t < x0 ? seg(t, land - f(2.5), land + f(2.5), r0, 0, 'none') : seg(t, x0, x0 + P.exit_time, 0, rx, 'none');
+      };
+    })(land, r0, x0, rx);
+    // one linear tween per channel; the custom ease maps tween progress to the measured path (runs one frame past the end)
+    var D = DUR + f(1);
+    tl.fromTo([el, sh], { y: 0 }, { y: 100, duration: D, immediateRender: true,
+      ease: (function (yp) { return function (p) { return yp(p * D) / 100; }; })(yPath) }, 0);
+    tl.fromTo([el, sh], { rotation: 0 }, { rotation: 100, duration: D, immediateRender: true,
+      ease: (function (rp) { return function (p) { return rp(p * D) / 100; }; })(rPath) }, 0);
+  }
+});
+</script>

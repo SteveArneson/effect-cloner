@@ -1,0 +1,174 @@
+{
+ "id": "kinetic-hook",
+ "name": "Kinetic hook",
+ "what": "A heavy headline types in letter by letter, then a bigger second word slams down behind the speaker's head, holds with a slow push-in, and both lines slide out of their boxes.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "cutout",
+ "tags": [
+  "cutout",
+  "behind-person",
+  "kinetic-type",
+  "title",
+  "headline",
+  "text",
+  "stagger",
+  "two-tone",
+  "hook"
+ ],
+ "fps": 30,
+ "duration_s": 0.7667,
+ "duration_from_params": "exit_at + 0.1167",
+ "needs": [
+  "video",
+  "matte"
+ ],
+ "trigger": {
+  "kind": "word",
+  "offset_s": 0.2,
+  "note": "In the original the first letter starts rising at 0.23 s (f7), 0.21 s after the whisper start of 'Kinetic' (0.02 s), and the second word lands at f14.5, 0.27 s before the spoken 'hook' (0.70 s). Place the effect about 0.2 s after the first word starts and set hook_at so the second word lands just before it is spoken."
+ },
+ "params": {
+  "text": {
+   "type": "string",
+   "default": "HOOK",
+   "label": "Big word that sits behind the person's head (line 2)"
+  },
+  "top_text": {
+   "type": "string",
+   "default": "KINETIC",
+   "label": "Headline that types in above it (line 1)"
+  },
+  "top_x": {
+   "type": "number",
+   "default": 0.041,
+   "min": -0.2,
+   "max": 0.8,
+   "label": "Line 1 left edge (fraction of frame width)"
+  },
+  "x": {
+   "type": "number",
+   "default": 0.0467,
+   "min": -0.2,
+   "max": 0.8,
+   "label": "Line 2 left edge (fraction of frame width)"
+  },
+  "top_y": {
+   "type": "number",
+   "default": 0.2436,
+   "min": 0.05,
+   "max": 0.95,
+   "label": "Line 1 baseline (fraction of frame height)"
+  },
+  "y": {
+   "type": "number",
+   "default": 0.3589,
+   "min": 0.05,
+   "max": 0.95,
+   "label": "Line 2 baseline (fraction of frame height). Put it just below the top of the head"
+  },
+  "top_size": {
+   "type": "number",
+   "default": 0.0821,
+   "min": 0.02,
+   "max": 0.3,
+   "label": "Line 1 font size (fraction of frame height)"
+  },
+  "size": {
+   "type": "number",
+   "default": 0.1096,
+   "min": 0.02,
+   "max": 0.4,
+   "label": "Line 2 font size (fraction of frame height). Default fills the same width as KINETIC"
+  },
+  "tracking": {
+   "type": "number",
+   "default": -0.023,
+   "min": -0.2,
+   "max": 0.5,
+   "unit": "em",
+   "label": "Letter spacing for both lines"
+  },
+  "hook_at": {
+   "type": "number",
+   "default": 0.25,
+   "min": 0,
+   "max": 5,
+   "unit": "s",
+   "label": "When line 2 slams in, after the effect starts"
+  },
+  "exit_at": {
+   "type": "number",
+   "default": 0.65,
+   "min": 0.3,
+   "max": 10,
+   "unit": "s",
+   "label": "When the letters start sliding out, after the effect starts (the effect ends 0.117 s later)"
+  },
+  "land_scale": {
+   "type": "number",
+   "default": 2.14,
+   "min": 1,
+   "max": 4,
+   "label": "Line 2 size at the start of its landing tween (1 = final size); it first shows at about 1.4x"
+  },
+  "push": {
+   "type": "number",
+   "default": 1.03,
+   "min": 1,
+   "max": 1.3,
+   "label": "Line 2 size at the end of the slow push-in"
+  },
+  "two_tone": {
+   "type": "boolean",
+   "default": true,
+   "label": "Letters turn dark green where the background behind them is light (off = always cream)"
+  },
+  "threshold": {
+   "type": "number",
+   "default": 0.33,
+   "min": 0.05,
+   "max": 0.95,
+   "label": "Background brightness (0 to 1) above which the letters flip to green"
+  },
+  "behind": {
+   "type": "boolean",
+   "default": true,
+   "label": "Line 2 sits behind the person (off = the person cutout is hidden and the text sits on top)"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-surface",
+   "original": "#efebdf",
+   "used_for": "letters over dark background"
+  },
+  {
+   "var": "--brand-primary",
+   "original": "#193626",
+   "used_for": "letters over light background (two-tone)"
+  },
+  {
+   "var": "--brand-font-heading",
+   "original": "Inter Black 900 (closest bundled match to the original heavy grotesque)",
+   "used_for": "both lines"
+  }
+ ],
+ "layers": [
+  "thresholded copy of the clip, cut to the letter shapes (two-tone)",
+  "cream multiply layer, cut to the letters",
+  "green screen layer, cut to the letters",
+  "the person, cut out, on top of line 2"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 30,
+  "metrics": 30,
+  "failed": []
+ },
+ "variants": []
+}

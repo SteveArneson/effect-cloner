@@ -1,0 +1,48 @@
+{
+ "effect": "gravity-drop",
+ "fps": 30,
+ "frames": {"start": 35, "end": 60, "effect_t0": 34, "refs": [34, 35, 60, 61]},
+ "trigger": {"kind": "word", "word": "gravity", "offset_s": -0.067, "second_word": "drop", "thump_before_word_frames": 1, "refs": [35, 37, 48, 49]},
+ "sound": {"cue": null, "note": "speech only; hits at f43 (1.05) and f47 (2.84) are syllables", "refs": [43, 47]},
+ "keyframes": [
+  {"what": "kicker slide up (offset frac H)", "f0": 34.0, "f1": 40.5, "v0": 0.06, "v1": 0.0, "ease": "expo.out", "rmse": 0.0018, "refs": [35, 36, 37, 41]},
+  {"what": "letter fall to landing (baseline offset frac H)", "f0": "land - 2.3", "f1": "land", "v0": -0.42, "v1": 0.003, "ease": "power1.in", "confidence": "inferred from one frame per letter at the top edge", "refs": [36, 38, 40, 42]},
+  {"what": "landing frames D, R, O, P", "values": [37, 39, 41, 43], "refs": [37, 39, 41, 43]},
+  {"what": "landing squash (height, width)", "at": "land", "v": [0.81, 1.05], "refs": [37, 39, 41, 43]},
+  {"what": "rebound baseline offset, frames after landing 0..8", "values": [0.003, 0, -0.004, -0.008, -0.003, 0.001, 0.002, 0.001, 0], "refs": [37, 38, 39, 40, 41, 42, 43, 44, 45]},
+  {"what": "rebound height, frames after landing 0..3", "values": [0.81, 1.0, 1.04, 1.0], "refs": [37, 38, 39, 40]},
+  {"what": "word thump baseline offset f46..f51", "values": [0, 0.002, 0.0125, 0.001, -0.004, 0], "refs": [46, 47, 48, 49, 50, 51]},
+  {"what": "word thump height", "at": 48, "v": 0.955, "refs": [48]},
+  {"what": "letter exit fall (offset frac H)", "starts": {"R": 57.4, "D": 58.4, "O": 58.4, "P": 59.4}, "frames_per_H": 3.7, "ease": "power1.in", "fit_note": "fit_motion R power4.in rmse 0.0022, D power2.in rmse 0.0008; two moving frames per letter", "refs": [58, 59, 60]},
+  {"what": "kicker slide down", "f0": 57.9, "f1": 59.9, "v0": 0, "v1": 0.06, "ease": "power1.in", "refs": [58, 59, 60]}
+ ],
+ "layers": [
+  {"order": 1, "what": "clip", "refs": [52]},
+  {"order": 2, "what": "kicker word, clipped by a line under its baseline", "refs": [35, 59]},
+  {"order": 3, "what": "big letters: clip copy recoloured by luma, cut to the letter shapes", "refs": [40, 52]},
+  {"order": 4, "what": "person cutout on top (letters behind the cap and face)", "refs": [41, 52, 60]}
+ ],
+ "geometry": {
+  "word": {"center_x": 0.335, "baseline_y": 0.3655, "cap_height": 0.112, "refs": [52]},
+  "letters_at_rest": {"D": [0.060, 0.189], "R": [0.206, 0.339], "O": [0.353, 0.479], "P": [0.496, 0.611], "refs": [52]},
+  "kicker": {"center_x": 0.334, "top": 0.192, "bottom": 0.234, "width": 0.235, "slide_line": 0.241, "refs": [35, 52, 59]},
+  "rotation_deg": {"value": 0, "refs": [37, 59, 60]}
+ },
+ "colors": {
+  "letters_over_dark": {"hex": "#efeadf", "refs": [50, 56]},
+  "letters_over_light": {"hex": "#1b3322", "refs": [50, 56]},
+  "kicker": {"hex": "#bcae75", "refs": [50, 56]},
+  "swap_threshold_luma": {"value": 0.45, "note": "wall about 30, ceiling about 160, mat about 195 (0-255)", "refs": [40, 42, 52]}
+ },
+ "font": {
+  "big": {"guess": "Playfair Display", "weight": 400, "squeeze": 0.742, "confidence": "inferred", "refs": [52]},
+  "kicker": {"guess": "Playfair Display", "style": "italic", "weight": 400, "confidence": "inferred", "refs": [52]}
+ },
+ "brand_slots": [
+  {"var": "--brand-surface", "role": "letters over dark", "refs": [52]},
+  {"var": "--brand-primary", "role": "letters over light", "refs": [40, 52]},
+  {"var": "--brand-accent", "role": "kicker", "refs": [52]},
+  {"var": "--brand-font-display", "role": "big word font", "refs": [52]},
+  {"var": "--brand-font-serif", "role": "kicker font", "refs": [52]}
+ ]
+}

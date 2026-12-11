@@ -1,0 +1,190 @@
+{
+ "id": "video-card",
+ "name": "Video card",
+ "what": "A dot at the card's centre opens into a dark green video card playing your clip, a serif title and a small line rise in, a play button pops and is pressed, then a two-chapter progress bar runs while the line under the title swaps to each chapter name, and the card shrinks away.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "overlay",
+ "tags": [
+  "overlay",
+  "ui",
+  "card",
+  "video-card",
+  "player",
+  "picture-in-picture",
+  "play-button",
+  "progress-bar",
+  "chapters",
+  "mask-reveal",
+  "title",
+  "rise"
+ ],
+ "fps": 30,
+ "duration_s": 1.1333,
+ "duration_from_params": "1.1333 + hold",
+ "needs": [
+  "video"
+ ],
+ "trigger": {
+  "kind": "word",
+  "offset_s": 0.11,
+  "note": "In the original the spoken words are 'video card' ('video' starts 16.99 s, f509.7). The card's dot first shows at f514; the effect's t = 0 is f513, 0.11 s after the start of 'video'. Place it at the start of the word you want it on plus about 0.1 s. No sound effect in the original (audio hits near it are speech, strength under 2.2)."
+ },
+ "params": {
+  "x": {
+   "type": "number",
+   "default": 0.3375,
+   "min": 0.3,
+   "max": 0.7,
+   "label": "Card centre x (fraction of frame width)"
+  },
+  "y": {
+   "type": "number",
+   "default": 0.2762,
+   "min": 0.12,
+   "max": 0.88,
+   "label": "Card centre y (fraction of frame height)"
+  },
+  "width": {
+   "type": "number",
+   "default": 0.5944,
+   "min": 0.3,
+   "max": 0.95,
+   "label": "Card width (fraction of frame width). Height is 0.764 of the width; everything inside scales with it"
+  },
+  "title": {
+   "type": "string",
+   "default": "Product walkthrough",
+   "label": "Serif title under the picture (one line, about 20 characters fit)"
+  },
+  "kicker": {
+   "type": "string",
+   "default": "WALKTHROUGH",
+   "label": "Small gold caps word on the first line under the title"
+  },
+  "count_text": {
+   "type": "string",
+   "default": "2 chapters",
+   "label": "Text after the kicker on the first line"
+  },
+  "chapter_1": {
+   "type": "string",
+   "default": "Getting started",
+   "label": "Chapter 1 name (shown as '01 ...' while the bar runs on the first track)"
+  },
+  "chapter_2": {
+   "type": "string",
+   "default": "The final result",
+   "label": "Chapter 2 name (shown as '02 ...' while the bar runs on the second track)"
+  },
+  "media": {
+   "type": "string",
+   "default": "",
+   "label": "Optional: a video or image file to show in the card instead of your own clip"
+  },
+  "clip_offset": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 60,
+   "unit": "s",
+   "label": "The card plays your clip (or the media video) starting this many seconds later"
+  },
+  "speed_1": {
+   "type": "number",
+   "default": 2.826,
+   "min": 0.5,
+   "max": 6,
+   "unit": "tracks/s",
+   "label": "How fast the knob runs along the chapter 1 track (share of the track per second; 2.826 reaches 76% before the chapter switch)"
+  },
+  "speed_2": {
+   "type": "number",
+   "default": 2.37,
+   "min": 0.2,
+   "max": 6,
+   "unit": "tracks/s",
+   "label": "How fast the knob runs along the chapter 2 track (it stops at the end of the track)"
+  },
+  "title_size": {
+   "type": "number",
+   "default": 0.0911,
+   "min": 0.05,
+   "max": 0.14,
+   "label": "Title font size (share of the card width)"
+  },
+  "title_squeeze": {
+   "type": "number",
+   "default": 0.825,
+   "min": 0.6,
+   "max": 1,
+   "label": "Horizontal squeeze of the title (the original serif is condensed)"
+  },
+  "hold": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "unit": "s",
+   "label": "Extra time chapter 2 plays before the card shrinks away"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-primary",
+   "original": "#1f3d2b",
+   "used_for": "card panel and the play button's triangle (chapter numbers and names mix it in)"
+  },
+  {
+   "var": "--brand-text-inverse",
+   "original": "#ecfff2",
+   "used_for": "title (chapter names are an 82% mix of it with the panel green)"
+  },
+  {
+   "var": "--brand-accent",
+   "original": "#b0b063",
+   "used_for": "progress knob, kicker word (its own fallback #b6bf92 without a brand), chapter numbers (mixed with --brand-muted and --brand-primary)"
+  },
+  {
+   "var": "--brand-muted",
+   "original": "#9dbfab",
+   "used_for": "count text after the kicker"
+  },
+  {
+   "var": "--brand-surface",
+   "original": "#f1ebdf",
+   "used_for": "play button disc"
+  },
+  {
+   "var": "--brand-font-serif",
+   "original": "EB Garamond, squeezed (closest bundled match to the condensed serif)",
+   "used_for": "title"
+  },
+  {
+   "var": "--brand-font-body",
+   "original": "Inter (closest bundled match)",
+   "used_for": "kicker, count text, chapter names"
+  },
+  {
+   "var": "--brand-font-mono",
+   "original": "JetBrains Mono (closest bundled match)",
+   "used_for": "chapter numbers"
+  }
+ ],
+ "layers": [
+  "card back: green panel with a dark well for the picture, clipped by the growing mask",
+  "the clip itself (or the media file), sized to the well and clipped by the same mask",
+  "UI on top, same mask: bottom shade, two chapter tracks with white fill and knob, play button, title and the swapping line under it"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 60,
+  "metrics": 60,
+  "failed": []
+ },
+ "variants": []
+}

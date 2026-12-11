@@ -1,0 +1,60 @@
+{
+ "effect": "eyedropper-grade",
+ "fps": 30,
+ "frames": {"start": 335, "end": 371, "refs": [335, 336, 371, 372]},
+ "trigger": {"kind": "word", "word": "eyedropper", "offset_s": 0.29, "note": "grade steps land on 'grade' (f354)", "refs": [326, 335, 354]},
+ "sound": {"cue": "hit at f338 (strength 4.15)", "note": "no sound file in the effect; smaller peaks at f340, f343, f347 may be speech", "refs": [338, 340, 343, 347]},
+ "keyframes": [
+  {"what": "panel x offset", "f0": 335.0, "f1": 342.75, "v0": -1.0, "v1": 0.0, "ease": "power4.out", "rmse": 0.0031, "refs": [336, 337, 338, 339, 340, 341]},
+  {"what": "cursor shows", "f0": 336.5, "v0": [0.1944, 0.2391], "refs": [336, 337]},
+  {"what": "cursor to first pick", "f0": 337.0, "f1": 338.75, "v0": [0.1944, 0.2391], "v1": [0.2722, 0.244], "ease": "power2.out", "refs": [337, 338, 339]},
+  {"what": "cursor clicks (scale 0.9 for one frame)", "frames": [339, 341, 343, 345, 347], "refs": [339, 341, 343, 345, 347]},
+  {"what": "cursor hop to next pick", "f0": "p", "f1": "p+1.75", "ease": "sine.inOut", "note": "60% of the way at p+1", "refs": [340, 342, 344, 346]},
+  {"what": "cursor leaves", "f0": 348.0, "f1": 352.0, "v1": "last pick + (-0.2766, -0.156)", "ease": "power2.in", "refs": [348, 349, 350, 351]},
+  {"what": "cursor opacity", "f0": 350.25, "f1": 351.75, "v0": 1, "v1": 0, "ease": "none", "refs": [350, 351, 352]},
+  {"what": "ring diameter", "f0": "p-0.5", "f1": "p+0.85", "v0": 0.0084, "v1": 0.058, "ease": "none", "note": "outer size in W; gone at p+1.5, last ring holds to p+2.5", "refs": [339, 340, 341, 347, 348, 349]},
+  {"what": "chip flight", "f0": "p+2", "f1": "p+5.25", "v0": "pick point", "v1": "swatch centre", "ease": "power1.in", "rmse": 0.013, "refs": [343, 344, 345, 346, 347, 348]},
+  {"what": "swatch fills", "frames": [345, 347, 349, 351, 353], "refs": [345, 347, 349, 351, 353]},
+  {"what": "hex typing", "f0": "p+8", "rate": "2 characters per frame", "note": "SHIRT one frame early", "refs": [347, 348, 349, 350, 353, 355]},
+  {"what": "grade steps (hard)", "frames": [352, 355, 358], "refs": [351, 352, 355, 358]},
+  {"what": "swatches shrink out", "f0": 366.1, "stagger_f": 0.55, "dur_f": 1.6, "ease": "power2.in", "refs": [367, 368, 369, 370]},
+  {"what": "panel x offset", "f0": 366.25, "f1": 370.75, "v0": 0.0, "v1": -0.95, "ease": "power4.in", "rmse": 0.0022, "refs": [368, 369, 370, 371]},
+  {"what": "grade cuts off", "f0": 372, "refs": [371, 372]}
+ ],
+ "layers": [
+  {"order": 1, "what": "ungraded clip", "refs": [349]},
+  {"order": 2, "what": "three graded copies, hard cut on per step", "refs": [352, 355, 358]},
+  {"order": 3, "what": "swatch panel (not graded)", "refs": [360]},
+  {"order": 4, "what": "rings, chips, eyedropper cursor", "refs": [346, 348]}
+ ],
+ "geometry": {
+  "panel": {"x0": 0.0375, "x1": 0.9028, "y0": 0.6125, "y1": 0.6703, "radius_w": 0.0167, "refs": [341, 360]},
+  "title": {"left": 0.0556, "cap_top": 0.6211, "refs": [360]},
+  "dots": {"w_w": 0.0139, "h_h": 0.0039, "gap_w": 0.0049, "right_inset_w": 0.0181, "refs": [360]},
+  "swatch": {"size_w": 0.0514, "radius_w": 0.0125, "left0": 0.0542, "pitch_w": 0.1667, "top": 0.6344, "refs": [341, 362]},
+  "hex": {"offset_w": 0.0639, "cap_top": 0.6383, "size_h": 0.0101, "refs": [360]},
+  "label": {"cap_top": 0.6527, "size_h": 0.0056, "refs": [360]},
+  "picks": {"WALL": [0.2722, 0.244], "MAT": [0.0861, 0.5182], "SHIRT": [0.2903, 0.5854], "CAP": [0.3736, 0.3932], "SKIN": [0.4111, 0.4745], "refs": [339, 341, 343, 345, 347]},
+  "cursor": {"length_w": 0.13, "angle_deg": 45, "refs": [337]},
+  "ring": {"diameter_w": 0.054, "border_w": 0.0042, "refs": [340, 342, 348]},
+  "chip": {"size_w": 0.042, "refs": [345, 349]}
+ },
+ "colors": {
+  "panel": {"hex": "#efebdf", "refs": [341, 360]},
+  "hex_text": {"hex": "#1d1a12", "refs": [360]},
+  "title": {"hex": "#9b968a", "refs": [360]},
+  "label": {"hex": "#a7a397", "refs": [360]},
+  "swatches": {"WALL": ["#231D13", "#171713", "#0F110F", "#090C0C"], "MAT": ["#D2BA9B", "#B0A392", "#94918A", "#7B8183"],
+               "SHIRT": ["#EBD7B3", "#CCBDA9", "#AFAAA0", "#949898"], "CAP": ["#EBDBC5", "#C6C0B4", "#ABADAA", "#919B9F"],
+               "SKIN": ["#C8968A", "#A6827F", "#887374", "#6D656D"], "note": "some digits inferred from chip colors, see spec.md", "refs": [350, 353, 356, 360]}
+ },
+ "font": {"hex": "JetBrains Mono 500", "labels": "Inter 600, tracked 0.14 to 0.16 em, uppercase", "confidence": "inferred", "refs": [360]},
+ "grade": {"assets": ["cool-fade-1.cube", "cool-fade-2.cube", "cool-fade-3.cube"], "fit_de_median": [1.49, 1.47, 1.42], "ungraded_de": [7.26, 11.5, 14.72], "refs": [349, 352, 355, 358, 372]},
+ "brand_slots": [
+  {"var": "--brand-surface", "role": "panel", "refs": [360]},
+  {"var": "--brand-text", "role": "hex codes, filled dots", "refs": [360]},
+  {"var": "--brand-muted", "role": "SAMPLED, GRADE, labels", "refs": [360]},
+  {"var": "--brand-font-mono", "role": "hex codes", "refs": [360]},
+  {"var": "--brand-font-body", "role": "labels", "refs": [360]}
+ ]
+}

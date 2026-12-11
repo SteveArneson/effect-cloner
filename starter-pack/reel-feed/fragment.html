@@ -1,0 +1,199 @@
+<style>
+  /* card videos: full frame (base CSS), moved by translateY and blurred by their own filter */
+  #root > video.{{UID}}-card, #root > video#{{UID}}-me { will-change: transform; }
+  #{{UID}}-feed { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  #{{UID}}-feed svg.defs { position: absolute; width: 0; height: 0; }
+  [data-fx="{{UID}}"] .card, [data-fx="{{UID}}"] .ui { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px;
+    visibility: hidden; overflow: hidden; }
+  [data-fx="{{UID}}"] .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* placeholder art: two-tone gradient, a soft disc and two caption bars */
+  [data-fx="{{UID}}"] .ph { position: absolute; inset: 0; }
+  [data-fx="{{UID}}"] .ph .disc { position: absolute; left: 50%; top: 40%; width: 46%; aspect-ratio: 1; border-radius: 50%;
+    transform: translate(-50%, -50%); background: rgba(255, 255, 255, 0.16); }
+  [data-fx="{{UID}}"] .ph .bar { position: absolute; left: 8%; height: 1.6%; border-radius: calc({{W}}px * 0.01); background: rgba(255, 255, 255, 0.55); }
+  [data-fx="{{UID}}"] .ph .b1 { top: 18%; width: 62%; }
+  [data-fx="{{UID}}"] .ph .b2 { top: 21.5%; width: 40%; background: rgba(255, 255, 255, 0.35); }
+  [data-fx="{{UID}}"] .p0 { background: linear-gradient(165deg, var(--brand-primary, #3d5a50), color-mix(in srgb, var(--brand-primary, #3d5a50) 45%, #000)); }
+  [data-fx="{{UID}}"] .p1 { background: linear-gradient(165deg, var(--brand-accent, #c4683f), color-mix(in srgb, var(--brand-accent, #c4683f) 45%, #000)); }
+  [data-fx="{{UID}}"] .p2 { background: linear-gradient(165deg, var(--brand-secondary, #4d5f8a), color-mix(in srgb, var(--brand-secondary, #4d5f8a) 45%, #000)); }
+  [data-fx="{{UID}}"] .p3 { background: linear-gradient(165deg, var(--brand-muted, #a39a8c), color-mix(in srgb, var(--brand-muted, #a39a8c) 45%, #000)); }
+  [data-fx="{{UID}}"] .p4 { background: linear-gradient(165deg, #7b4f8e, #2a1b33); }
+  [data-fx="{{UID}}"] .p5 { background: linear-gradient(165deg, #d9b45a, #5a4519); }
+  [data-fx="{{UID}}"] .p6 { background: linear-gradient(165deg, #3f8a86, #14302f); }
+  [data-fx="{{UID}}"] .p7 { background: linear-gradient(165deg, #b84d5c, #3d151c); }
+  /* generic reel chrome, drawn (no platform marks): top bar, icon column with counts, handle row */
+  [data-fx="{{UID}}"] .ui { color: var(--brand-text-inverse, #ffffff); font-family: var(--brand-font-body, "Inter"), sans-serif; }
+  [data-fx="{{UID}}"] .scrim-b { position: absolute; left: 0; right: 0; bottom: 0; height: 32%;
+    background: linear-gradient(to top, rgba(0, 0, 0, var(--scrim, 0.3)), rgba(0, 0, 0, 0)); }
+  [data-fx="{{UID}}"] .scrim-t { position: absolute; left: 0; right: 0; top: 0; height: 10%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, calc(var(--scrim, 0.3) * 0.6)), rgba(0, 0, 0, 0)); }
+  [data-fx="{{UID}}"] .ic { position: absolute; overflow: visible; transform: translate(-50%, -50%); }
+  [data-fx="{{UID}}"] .ic path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  [data-fx="{{UID}}"] .n { position: absolute; left: 93.0%; transform: translate(-50%, -50%); white-space: nowrap;
+    font-size: calc({{H}}px * 0.0113); font-weight: 600; line-height: 1; letter-spacing: 0.01em; }
+  [data-fx="{{UID}}"] .row { position: absolute; left: 3.6%; top: 96.25%; transform: translateY(-50%); display: flex; align-items: center;
+    gap: calc({{W}}px * 0.026); white-space: nowrap; }
+  [data-fx="{{UID}}"] .av { width: calc({{W}}px * 0.0806); height: calc({{W}}px * 0.0806); border-radius: 50%; flex: none; position: relative; overflow: hidden;
+    background: var(--brand-primary, #3d5a50); box-shadow: inset 0 0 0 calc({{W}}px * 0.003) rgba(255, 255, 255, 0.85); }
+  [data-fx="{{UID}}"] .av::before { content: ""; position: absolute; left: 50%; top: 24%; width: 36%; height: 36%; border-radius: 50%;
+    transform: translateX(-50%); background: rgba(255, 255, 255, 0.85); }
+  [data-fx="{{UID}}"] .av::after { content: ""; position: absolute; left: 50%; top: 66%; width: 66%; height: 60%; border-radius: 50%;
+    transform: translateX(-50%); background: rgba(255, 255, 255, 0.85); }
+  [data-fx="{{UID}}"] .hd { font-size: calc({{H}}px * 0.0141); font-weight: 700; margin-left: calc({{W}}px * -0.008); }
+  [data-fx="{{UID}}"] .fl { font-size: calc({{H}}px * 0.0122); font-weight: 600; height: calc({{H}}px * 0.026); box-sizing: border-box;
+    display: flex; align-items: center; padding: 0 calc({{W}}px * 0.019); border-radius: calc({{W}}px * 0.011);
+    border: calc({{W}}px * 0.0021) solid rgba(255, 255, 255, 0.78); }
+</style>
+<!-- 1. a copy of the clip: it scrolls up and out at the start and back in from below at the end, motion-blurred -->
+<video id="{{UID}}-me" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK0}}" muted playsinline
+  style="visibility:hidden; filter: url(#{{UID}}-f0)"></video>
+<!-- 2. up to 8 feed cards as videos (your clip at later moments, or your own videos from `media`); images and placeholders live in the top layer -->
+<video id="{{UID}}-v1" class="{{UID}}-card" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK1}}" muted playsinline style="visibility:hidden; filter: url(#{{UID}}-f1)"></video>
+<video id="{{UID}}-v2" class="{{UID}}-card" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK2}}" muted playsinline style="visibility:hidden; filter: url(#{{UID}}-f2)"></video>
+<video id="{{UID}}-v3" class="{{UID}}-card" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK3}}" muted playsinline style="visibility:hidden; filter: url(#{{UID}}-f3)"></video>
+<video id="{{UID}}-v4" class="{{UID}}-card" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK4}}" muted playsinline style="visibility:hidden; filter: url(#{{UID}}-f4)"></video>
+<video id="{{UID}}-v5" class="{{UID}}-card" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK5}}" muted playsinline style="visibility:hidden; filter: url(#{{UID}}-f5)"></video>
+<video id="{{UID}}-v6" class="{{UID}}-card" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK6}}" muted playsinline style="visibility:hidden; filter: url(#{{UID}}-f6)"></video>
+<video id="{{UID}}-v7" class="{{UID}}-card" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK7}}" muted playsinline style="visibility:hidden; filter: url(#{{UID}}-f7)"></video>
+<video id="{{UID}}-v8" class="{{UID}}-card" src="{{SRC}}" data-start="{{AT}}" data-media-start="{{SRC_AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK8}}" muted playsinline style="visibility:hidden; filter: url(#{{UID}}-f8)"></video>
+<!-- 3. top layer: the blur filters, image/placeholder cards, and each card's drawn chrome -->
+<div id="{{UID}}-feed" class="clip" data-fx="{{UID}}" data-start="{{AT}}" data-duration="{{DUR}}" data-track-index="{{TRACK9}}">
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs id="{{UID}}-defs"></defs></svg>
+  <div id="{{UID}}-cards"></div>
+  <div id="{{UID}}-uis"></div>
+</div>
+<script>
+FX.effect('{{UID}}', {{AT}}, {{PARAMS_JSON}}, function (tl, P, U) {
+  // Measured on the original at 30 fps (spec.md). Effect time 0 = original f484.28 (the first scroll starts).
+  var W = U.W, H = U.H, NS = 'http://www.w3.org/2000/svg';
+  var starts = (P.starts || []).slice(0, 8), N = starts.length;
+  var media = P.media || [];
+  var isVid = function (s) { return /\.(mp4|mov|m4v|webm)$/i.test(s); };
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  var backEase = gsap.parseEase(P.back_ease || 'power2.out');
+  var DUR = P.back_at + P.back_time + 0.0333;      // same as effect.json duration_from_params
+
+  // one blur filter per element: vertical-only Gaussian, then an alpha slope (1 = soft edge, 2 = edge held solid)
+  var defs = U.$('defs'), FILT = [];
+  function mkFilter(id) {
+    var f = document.createElementNS(NS, 'filter');
+    f.setAttribute('id', U.uid + '-' + id);
+    f.setAttribute('x', '0'); f.setAttribute('y', '-0.12'); f.setAttribute('width', '1'); f.setAttribute('height', '1.24');
+    f.setAttribute('color-interpolation-filters', 'sRGB');
+    var b = document.createElementNS(NS, 'feGaussianBlur'); b.setAttribute('stdDeviation', '0 0');
+    var ct = document.createElementNS(NS, 'feComponentTransfer');
+    var a = document.createElementNS(NS, 'feFuncA'); a.setAttribute('type', 'linear'); a.setAttribute('slope', '1'); a.setAttribute('intercept', '0');
+    ct.appendChild(a); f.appendChild(b); f.appendChild(ct); defs.appendChild(f);
+    return { blur: b, a: a };
+  }
+  for (var k = 0; k <= 8; k++) FILT.push(mkFilter('f' + k));   // f0 = the clip copy, f1..f8 = cards
+  var FC = mkFilter('fc');                                         // shared by all chrome layers (always soft)
+
+  // cards: element, z (draw order) and chrome layer
+  var cards = [], cardsBox = U.$('cards'), uisBox = U.$('uis');
+  var ICON = {
+    heart: ['2.2 3.6 19.6 17.4', 'M12 20.2C9 18.3 3.6 14.6 3.2 9.6 2.9 6.6 5 4.4 7.6 4.4c1.9 0 3.4 1 4.4 2.6 1-1.6 2.5-2.6 4.4-2.6 2.6 0 4.7 2.2 4.4 5.2-.4 5-5.8 8.7-8.8 10.6z'],
+    bubble: ['2.6 2.6 18.8 18.8', 'M20.4 20.4l-1.3-4.2A8.4 8.4 0 1 0 15.7 19.4z'],
+    loop: ['3.4 2.2 17.2 19.6', 'M4.4 11.2V9.4a3 3 0 0 1 3-3h11.6M15.6 3.2l3.4 3.2-3.4 3.2M19.6 12.8v1.8a3 3 0 0 1-3 3H5M8.4 20.8L5 17.6l3.4-3.2'],
+    send: ['3 4 18.2 16', 'M14.2 5l6 6.2-6 6.2M20.2 11.2H10.4A6.4 6.4 0 0 0 4 17.6V19'],
+    save: ['5.2 2.6 13.6 18.8', 'M6.2 3.6h11.6v16.8L12 16.2l-5.8 4.2z'],
+    search: ['2.8 2.8 18.4 18.4', 'M10.6 3.8a6.8 6.8 0 1 1 0 13.6 6.8 6.8 0 0 1 0-13.6zM15.6 15.6l4.6 4.6'],
+    back: ['6.4 3 9.2 18', 'M14.6 4L7.4 12l7.2 8']
+  };
+  function icon(name, cx, cy, w, h) {   // centre and size in fractions of the frame (white stroke extents, measured)
+    var d = ICON[name];
+    return '<svg class="ic" xmlns="' + NS + '" viewBox="' + d[0] + '" preserveAspectRatio="none" style="left:' + (cx * 100) + '%;top:' + (cy * 100) +
+      '%;width:' + (w * W) + 'px;height:' + (h * H) + 'px"><path d="' + d[1] + '" stroke-width="' + (0.005 * W).toFixed(2) + '"/></svg>';
+  }
+  var counts = P.counts || [];
+  var COL = [['heart', 0.5567, 0.0500, 0.0270], ['bubble', 0.6465, 0.0514, 0.0289], ['loop', 0.7359, 0.0486, 0.0359],
+             ['send', 0.8281, 0.0514, 0.0266], ['save', 0.9168, 0.0431, 0.0277]];
+  function chromeHTML() {
+    var s = '<div class="scrim-t"></div><div class="scrim-b"></div>';
+    s += icon('back', 0.0854, 0.0410, 0.0236, 0.0250) + icon('search', 0.9250, 0.0410, 0.0500, 0.0273);
+    COL.forEach(function (c, i) {
+      s += icon(c[0], 0.9301, c[1], c[2], c[3]);
+      if (counts[i] !== undefined && counts[i] !== '') s += '<div class="n" style="top:' + ((c[1] + 0.0359) * 100) + '%">' + esc(counts[i]) + '</div>';
+    });
+    s += '<div class="row"><div class="av"></div><div class="hd">' + esc(P.handle) + '</div>' +
+      (P.follow_label ? '<div class="fl">' + esc(P.follow_label) + '</div>' : '') + '</div>';
+    return s;
+  }
+  for (var i = 0; i < 8; i++) {
+    var vid = U.$('v' + (i + 1));
+    if (i >= N) { cards.push(null); continue; }
+    var m = media.length ? (media[i % media.length] || '') : '';
+    var useVid = m ? isVid(m) : (P.fill !== 'placeholder');
+    var el, z;
+    if (useVid) {
+      if (m) { vid.setAttribute('src', m); vid.setAttribute('data-media-start', '0'); }
+      else { vid.setAttribute('data-media-start', (parseFloat(vid.getAttribute('data-media-start')) + (i + 1) * P.clip_step).toFixed(4)); }
+      el = vid; z = i + 1;
+    } else {
+      el = document.createElement('div');
+      el.className = 'card';
+      el.style.filter = 'url(#' + U.uid + '-f' + (i + 1) + ')';
+      el.innerHTML = m ? '<img src="' + esc(m) + '">' : '<div class="ph p' + (i % 8) + '"><div class="disc"></div><div class="bar b1"></div><div class="bar b2"></div></div>';
+      cardsBox.appendChild(el);
+      z = 20 + i;
+    }
+    var ui = null;
+    if (P.chrome) {
+      ui = document.createElement('div');
+      ui.className = 'ui';
+      ui.style.setProperty('--scrim', String(P.scrim));
+      ui.style.filter = 'url(#' + U.uid + '-fc)';
+      ui.innerHTML = chromeHTML();
+      uisBox.appendChild(ui);
+    }
+    cards.push({ el: el, z: z, ui: ui, f: FILT[i + 1] });
+  }
+  var me = { el: U.$('me'), z: 0, ui: null, f: FILT[0] };
+
+  // scroll position S (in cards) and speed (cards per second) at effect time t
+  function scroll(t) {
+    var S = 0, v = 0, d = 1e-4;
+    for (var j = 0; j < N; j++) {
+      var u = (t - starts[j]) / P.scroll_time;
+      if (u >= 1) S += 1; else if (u > 0) { S += u; v += 1 / P.scroll_time; }
+    }
+    var ub = (t - P.back_at) / P.back_time;
+    if (ub >= 1) S += 1;
+    else if (ub > 0) {
+      S += backEase(ub);
+      v += (backEase(Math.min(1, ub + d)) - backEase(Math.max(0, ub - d))) / ((Math.min(1, ub + d) - Math.max(0, ub - d)) * P.back_time);
+    }
+    return { S: S, v: v };
+  }
+  var EPS = 0.5 / H;
+  function place(o, y, on, slope, sig) {
+    o.el.style.visibility = on ? 'visible' : 'hidden';
+    o.el.style.transform = 'translateY(' + y.toFixed(2) + 'px)';
+    if (o.ui) { o.ui.style.visibility = on ? 'visible' : 'hidden'; o.ui.style.transform = 'translateY(' + y.toFixed(2) + 'px)'; }
+    o.f.blur.setAttribute('stdDeviation', '0 ' + sig.toFixed(2));
+    o.f.a.setAttribute('slope', String(slope));
+  }
+  function draw(t) {
+    var r = scroll(t), S = r.S;
+    var sig = Math.min(0.1 * H, P.blur * r.v / 30 * H);   // up-down Gaussian sigma in px: blur x distance moved in 1/30 s (capped)
+    FC.blur.setAttribute('stdDeviation', '0 ' + sig.toFixed(2));
+    var vis = [];
+    var yMe = S <= 1 ? -S * H : (N + 1 - S) * H;
+    vis.push({ o: me, y: yMe, on: Math.abs(yMe) < H - 0.5 && (S <= 1 || S >= N) });
+    for (var j = 0; j < N; j++) {
+      var y = (j + 1 - S) * H;
+      vis.push({ o: cards[j], y: y, on: Math.abs(y) < H - 0.5 });
+    }
+    var shown = vis.filter(function (x) { return x.on; });
+    var zTop = Math.max.apply(null, shown.map(function (x) { return x.o.z; }).concat([-1]));
+    vis.forEach(function (x) {
+      place(x.o, x.y, x.on, (shown.length > 1 && x.o.z < zTop) ? 2 : 1, x.on ? sig : 0);
+    });
+  }
+  // one linear tween over the whole effect; the setter draws the frame for that effect time (deterministic on any seek)
+  var clock = { _t: -1 };
+  Object.defineProperty(clock, 't', { get: function () { return this._t; }, set: function (v) { this._t = v; draw(v); } });
+  draw(0);
+  tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: 'none', immediateRender: true }, 0);
+});
+</script>

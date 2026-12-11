@@ -1,0 +1,229 @@
+{
+ "id": "eyedropper-grade",
+ "name": "Eyedropper grade",
+ "what": "A swatch panel slides in, an eyedropper cursor picks five colors off the picture, each color flies into a swatch with its hex code typed out, then the whole frame shifts to a cool, faded grade in three hard steps.",
+ "version": 1,
+ "status": "verified",
+ "recipe": "treatment",
+ "tags": [
+  "treatment",
+  "color-grade",
+  "eyedropper",
+  "color-picker",
+  "swatches",
+  "hex-codes",
+  "ui",
+  "cursor",
+  "typing"
+ ],
+ "fps": 30,
+ "duration_s": 1.2167,
+ "duration_from_params": "grade_at + 2 * grade_step + hold + 0.175",
+ "needs": [
+  "video"
+ ],
+ "trigger": {
+  "kind": "word",
+  "offset_s": 0.29,
+  "note": "In the original the panel starts 0.29 s after the start of the word 'eyedropper' (f326 -> f335). The three grade steps land on 'grade' (f354)."
+ },
+ "params": {
+  "samples": {
+   "type": "json",
+   "default": [
+    {
+     "x": 0.2722,
+     "y": 0.244,
+     "label": "WALL",
+     "hex": [
+      "#231D13",
+      "#171713",
+      "#0F110F",
+      "#090C0C"
+     ]
+    },
+    {
+     "x": 0.0861,
+     "y": 0.5182,
+     "label": "MAT",
+     "hex": [
+      "#D2BA9B",
+      "#B0A392",
+      "#94918A",
+      "#7B8183"
+     ]
+    },
+    {
+     "x": 0.2903,
+     "y": 0.5854,
+     "label": "SHIRT",
+     "hex": [
+      "#EBD7B3",
+      "#CCBDA9",
+      "#AFAAA0",
+      "#949898"
+     ],
+     "type_shift": -1
+    },
+    {
+     "x": 0.3736,
+     "y": 0.3932,
+     "label": "CAP",
+     "hex": [
+      "#EBDBC5",
+      "#C6C0B4",
+      "#ABADAA",
+      "#919B9F"
+     ]
+    },
+    {
+     "x": 0.4111,
+     "y": 0.4745,
+     "label": "SKIN",
+     "hex": [
+      "#C8968A",
+      "#A6827F",
+      "#887374",
+      "#6D656D"
+     ]
+    }
+   ],
+   "label": "Up to 5 picks: where the cursor clicks (x, y as fractions of the frame), a short label, and the color. hex is either 4 codes (before grade, step 1, 2, 3) or one code (the 3 graded codes are worked out from the measured grade). Optional type_shift (frames) moves that hex code's typing earlier or later."
+  },
+  "pick_every": {
+   "type": "number",
+   "default": 0.0667,
+   "min": 0.0333,
+   "max": 0.5,
+   "unit": "s",
+   "label": "Time between picks"
+  },
+  "cursor_from": {
+   "type": "json",
+   "default": [
+    -0.0778,
+    -0.0049
+   ],
+   "label": "Where the cursor first shows, as an offset from the first pick (fractions of width, height)"
+  },
+  "grade_at": {
+   "type": "number",
+   "default": 0.5667,
+   "min": 0.1,
+   "max": 5,
+   "unit": "s",
+   "label": "When the first grade step lands (from the effect start)"
+  },
+  "grade_step": {
+   "type": "number",
+   "default": 0.1,
+   "min": 0.0333,
+   "max": 1,
+   "unit": "s",
+   "label": "Time between the three grade steps"
+  },
+  "hold": {
+   "type": "number",
+   "default": 0.275,
+   "min": 0,
+   "max": 10,
+   "unit": "s",
+   "label": "How long the panel stays after the last grade step before sliding out"
+  },
+  "panel_y": {
+   "type": "number",
+   "default": 0.6125,
+   "min": 0.05,
+   "max": 0.9,
+   "label": "Top of the swatch panel (fraction of frame height)"
+  },
+  "title": {
+   "type": "string",
+   "default": "SAMPLED",
+   "label": "Panel title (left)"
+  },
+  "grade_label": {
+   "type": "string",
+   "default": "GRADE",
+   "label": "Label next to the three step dots (right)"
+  },
+  "grade_1": {
+   "type": "json",
+   "default": {
+    "intensity": 1,
+    "lut": {
+     "src": "{{ASSET}}/cool-fade-1.cube",
+     "intensity": 1
+    }
+   },
+   "label": "HyperFrames color grading payload for step 1. Default: measured from the original."
+  },
+  "grade_2": {
+   "type": "json",
+   "default": {
+    "intensity": 1,
+    "lut": {
+     "src": "{{ASSET}}/cool-fade-2.cube",
+     "intensity": 1
+    }
+   },
+   "label": "Color grading payload for step 2"
+  },
+  "grade_3": {
+   "type": "json",
+   "default": {
+    "intensity": 1,
+    "lut": {
+     "src": "{{ASSET}}/cool-fade-3.cube",
+     "intensity": 1
+    }
+   },
+   "label": "Color grading payload for step 3 (the final look). Any preset works, e.g. {\"preset\":\"bright-pop\",\"intensity\":1}"
+  }
+ },
+ "brand_slots": [
+  {
+   "var": "--brand-surface",
+   "original": "#efebdf",
+   "used_for": "swatch panel"
+  },
+  {
+   "var": "--brand-text",
+   "original": "#1d1a12",
+   "used_for": "hex codes, filled grade dots"
+  },
+  {
+   "var": "--brand-muted",
+   "original": "#9b968a",
+   "used_for": "SAMPLED / GRADE / swatch labels"
+  },
+  {
+   "var": "--brand-font-mono",
+   "original": "JetBrains Mono (closest match to the original mono)",
+   "used_for": "hex codes"
+  },
+  {
+   "var": "--brand-font-body",
+   "original": "Inter (closest match to the original sans)",
+   "used_for": "panel labels"
+  }
+ ],
+ "layers": [
+  "graded copy 1 of the clip (hard cut on)",
+  "graded copy 2 of the clip (hard cut on)",
+  "graded copy 3 of the clip (hard cut on)",
+  "swatch panel (title, 5 slots, hex codes, labels, grade dots)",
+  "sample rings, flying chips, eyedropper cursor"
+ ],
+ "source": {
+  "credit_only": true,
+  "note": "Original rebuild of a common motion-graphics technique. Holds no footage, frames, audio or logos from any creator."
+ },
+ "match": {
+  "pass": true,
+  "passed": 104,
+  "metrics": 104,
+  "failed": []
+ },
+ "variants": []
+}
